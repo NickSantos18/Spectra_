@@ -1,0 +1,23 @@
+{
+  "name": "spectra-audiovisual",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Vídeo de apresentação do Spectra (Remotion + capturas reais com Playwright).",
+  "scripts": {
+    "capturar": "node scripts/capture/capturar.mjs",
+    "musica": "node scripts/render/musica.mjs",
+    "estudio": "remotion studio src/index.ts",
+    "renderizar": "remotion render src/index.ts Spectra output/spectra-apresentacao.mp4 --codec=h264 --audio-codec=aac --crf=18 --concurrency=4 --browser-executable=\"C:/Users/ferna/ferramentas/headless/chrome-headless-shell-win64/chrome-headless-shell.exe\"",
+    "quadros": "node scripts/validation/quadros.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
+    "@types/react": "^19.3.3",
+    "playwright-core": "^1.65.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.548",
+    "typescript": "^7.0.2"
+  }
+}

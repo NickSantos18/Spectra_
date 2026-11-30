@@ -592,8 +592,15 @@ function renderEvidencias(r) {
   } else {
     motoresValor.textContent = "sem dado";
     marcarAlerta(motoresValor, false);
-    $("motores-apoio").textContent =
-      "Nenhum motor consultado — falta a chave de API do VirusTotal no servidor.";
+    // O motivo real de não haver números: cada caso tem uma frase própria.
+    const omitida = !(r.reputacao || []).length && (r.achados || []).some((a) => ["segredo_na_url", "userinfo_no_host"].includes(a.codigo));
+    $("motores-apoio").textContent = omitida
+      ? "Consulta omitida para proteger dados presentes no endereço."
+      : !vt || vt.status === "nao_configurado"
+        ? "Nenhum motor consultado — falta a chave de API do VirusTotal no servidor."
+        : vt.status === "desconhecido"
+          ? "O VirusTotal ainda não tem relatório deste endereço."
+          : vt.mensagem || "O VirusTotal não respondeu a esta consulta.";
   }
 
   // e-mail e DNS

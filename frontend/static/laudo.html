@@ -61,6 +61,7 @@
     <li class="fonte" data-fonte="sintaxe"><span class="led" aria-hidden="true"></span>Estrutura da URL</li>
     <li class="fonte" data-fonte="tls"><span class="led" aria-hidden="true"></span>Certificado TLS</li>
     <li class="fonte" data-fonte="rede"><span class="led" aria-hidden="true"></span>RDAP / DNS</li>
+    <li class="fonte" data-fonte="visita"><span class="led" aria-hidden="true"></span>Visita controlada</li>
   </ul>
 </div>
 
@@ -70,6 +71,7 @@
   <a class="subnav-item" href="#q-checklist">Pontuação</a>
   <a class="subnav-item" href="#q-cadeia">Destino real</a>
   <a class="subnav-item" href="#q-evidencias">Evidências</a>
+  <a class="subnav-item" href="#q-visita">Visita</a>
   <a class="subnav-item" href="#q-sinais">Sinais</a>
 </nav>
 
@@ -96,7 +98,7 @@
       </div>
 
       <p id="verificacao-cobertura" class="verificacao-cobertura" hidden></p>
-      <p id="verificacao-cookies" class="verificacao-cobertura" hidden>Cookies do destino não são inspecionados. A análise verifica sinais de risco sem abrir a página.</p>
+      <p id="verificacao-cookies" class="verificacao-cobertura" hidden></p>
       <dl class="ficha" id="ficha" hidden>
         <div><dt>domínio</dt><dd class="mono copiavel" id="f-dominio">—</dd></div>
         <div><dt>host</dt><dd class="mono copiavel" id="f-host">—</dd></div>
@@ -229,6 +231,45 @@
     </article>
   </section>
 
+  <!-- ─────────────────────────────────── visita controlada -->
+  <section class="faixa faixa-visita" id="q-visita" hidden aria-labelledby="visita-titulo">
+    <h2 class="oculto" id="visita-titulo">Visita controlada</h2>
+    <article class="quadro ev">
+      <header class="quadro-topo">
+        <h3 class="quadro-titulo">Cookies</h3>
+        <span class="quadro-marca mono">o valor nunca é guardado</span>
+      </header>
+      <div class="quadro-corpo">
+        <p class="ev-valor" id="cookies-valor">—</p>
+        <p class="ev-apoio" id="cookies-apoio"></p>
+        <ul class="visita-lista" id="cookies-lista"></ul>
+      </div>
+    </article>
+
+    <article class="quadro ev">
+      <header class="quadro-topo">
+        <h3 class="quadro-titulo">Cabeçalhos de segurança</h3>
+      </header>
+      <div class="quadro-corpo">
+        <p class="ev-valor" id="cabecalhos-valor">—</p>
+        <p class="ev-apoio mono" id="cabecalhos-apoio"></p>
+        <ul class="visita-lista compacta" id="cabecalhos-lista"></ul>
+      </div>
+    </article>
+
+    <article class="quadro ev">
+      <header class="quadro-topo">
+        <h3 class="quadro-titulo">Conteúdo da página</h3>
+        <span class="quadro-marca mono">lido, nunca executado</span>
+      </header>
+      <div class="quadro-corpo">
+        <p class="ev-valor" id="pagina-valor">—</p>
+        <p class="ev-apoio" id="pagina-apoio"></p>
+        <ul class="visita-lista" id="pagina-lista"></ul>
+      </div>
+    </article>
+  </section>
+
   <!-- ─────────────────────────────────── sinais -->
   <section class="quadro q-sinais" id="q-sinais" hidden>
     <header class="quadro-topo">
@@ -248,7 +289,7 @@
         hoje ainda não foi denunciado por ninguém, tem certificado válido e domínio
         novo em folha e sai daqui com nota baixa.
       </p>
-      <p class="assinatura mono">Spectra · análise passiva · <span id="versao"></span></p>
+      <p class="assinatura mono">Spectra · análise passiva + visita controlada · <span id="versao"></span></p>
     </div>
   </footer>
 

@@ -332,6 +332,17 @@ function montarParecer(r) {
   } else if (limpos.length) {
     frases.push(`Nenhuma denúncia em ${limpos.length} lista${limpos.length === 1 ? "" : "s"} pública${limpos.length === 1 ? "" : "s"}.`);
   }
+  const h = r.http;
+  if (h && h.realizada) {
+    const saltos = (h.saltos || []).length - 1;
+    if (h.dominio_final && h.dominio_final !== r.dominio_registravel) {
+      frases.push(`Abrimos o link num ambiente controlado: ele leva, na verdade, para ${h.dominio_final}${saltos > 0 ? ` depois de ${saltos} redirecionamento${saltos === 1 ? "" : "s"}` : ""}.`);
+    } else {
+      frases.push(`Abrimos o link num ambiente controlado e lemos ${(h.cookies || []).length} cookie${(h.cookies || []).length === 1 ? "" : "s"}, os cabeçalhos e a página, sem executar nada.`);
+    }
+    const senha = (h.formularios || []).some((f) => f.campos_senha);
+    if (senha) frases.push("A página pede senha.");
+  }
   if(verificacaoLimitada(r))frases.push('As fontes de reputação não retornaram um resultado conclusivo. A nota indica os sinais encontrados; não confirma a segurança nem a autorização do conteúdo do site.');
 
   return frases.join(" ");
@@ -350,7 +361,15 @@ function renderVeredito(r) {
       ? 'Consulta de reputação omitida para proteger dados presentes no endereço.'
       : 'Reputação não confirmada: nenhum provedor retornou resultado conclusivo.')
     : '';
-  $('verificacao-cookies').hidden=false;
+  const visita = r.http;
+  $('verificacao-cookies').textContent = !visita
+    ? 'Visita controlada não realizada: cookies, cabeçalhos e conteúdo da página não foram inspecionados.'
+    : visita.motivo_omissao
+      ? visita.motivo_omissao
+      : !visita.realizada
+        ? `Visita controlada sem resposta (${visita.erro || 'destino inacessível'}). Cookies e conteúdo não foram inspecionados.`
+        : '';
+  $('verificacao-cookies').hidden = !$('verificacao-cookies').textContent;
   const sentenca = $("sentenca");
 
   const icone = $("veredito-icone");
@@ -404,11 +423,127 @@ function renderCadeia(r) {
     lista.append(elo("aparenta ir para", r.achados.find((a) => a.codigo === "userinfo_no_host").evidencia.antes_do_arroba));
   }
 
+  const saltos = (r.http && r.http.saltos) || [];
+  if (saltos.length > 1 || (r.http && r.http.realizada)) {
+    // Cadeia observada de verdade na visita controlada.
+    saltos.forEach((s, i) => {
+      const ultimo = i === saltos.length - 1;
+      const papel = i === 0 ? "quem responde" : s.tipo === "http" ? `salto ${i}` : `salto ${i} (${s.tipo})`;
+      const estado = s.erro ? ` · ${s.erro}` : s.status ? ` · ${s.status}` : "";
+      const classe = s.erro ? "oculto-destino" : ultimo ? "destino" : "";
+      lista.append(elo(ultimo && i > 0 ? "destino final" : papel, encurtar(`${s.url}${estado}`, 64), classe));
+    });
+    return;
+  }
+
   lista.append(elo("quem responde", r.host || "—", encurtado ? "" : "destino"));
 
   if (encurtado) {
     lista.append(elo("destino final", "oculto pelo encurtador", "oculto-destino"));
   }
+}
+
+/* ── visita controlada: cookies, cabeçalhos e página */
+
+const ROTULO_PROBLEMA_COOKIE = {
+  sem_secure: "sem Secure",
+  enviado_sem_https: "via HTTP",
+  sessao_sem_httponly: "sessão sem HttpOnly",
+  samesite_none_sem_secure: "SameSite=None",
+  dominio_alheio: "outro domínio",
+  validade_longa: "dura anos",
+  dado_pessoal_no_valor: "dado pessoal",
+};
+
+function etiqueta(texto, tipo) {
+  return elemento("span", `visita-etiqueta${tipo ? ` ${tipo}` : ""}`, texto);
+}
+
+function itemVisita(nome, etiquetas, ruim) {
+  const li = elemento("li", `visita-item${ruim ? " ruim" : ""}`);
+  li.append(elemento("span", "visita-nome", nome), ...etiquetas);
+  return li;
+}
+
+function renderVisita(r) {
+  const h = r.http;
+  const secao = $("q-visita");
+  const atalho = document.querySelector('.subnav-item[href="#q-visita"]');
+  secao.hidden = !(h && h.realizada);
+  if (atalho) atalho.hidden = secao.hidden;
+  if (secao.hidden) return;
+
+  // cookies
+  const cookies = h.cookies || [];
+  const ruins = cookies.filter((c) => c.problemas.length && !(c.problemas.length === 1 && c.problemas[0] === "validade_longa"));
+  const cookiesValor = $("cookies-valor");
+  cookiesValor.textContent = cookies.length
+    ? `${cookies.length} cookie${cookies.length === 1 ? "" : "s"}`
+    : "nenhum";
+  marcarAlerta(cookiesValor, ruins.length > 0, "cookies com problema");
+  $("cookies-apoio").textContent = cookies.length
+    ? (ruins.length ? `${ruins.length} com configuração arriscada` : "todos com as proteções básicas")
+    : "O site não gravou cookies na primeira visita.";
+  const listaCookies = $("cookies-lista");
+  listaCookies.replaceChildren();
+  for (const c of cookies.slice(0, 20)) {
+    const tags = [];
+    if (c.parece_sessao) tags.push(etiqueta("sessão"));
+    if (c.rastreador) tags.push(etiqueta(c.rastreador));
+    if (c.origem && h.host_final && c.origem !== h.host_final) tags.push(etiqueta(`de ${c.origem}`));
+    for (const p of c.problemas) tags.push(etiqueta(ROTULO_PROBLEMA_COOKIE[p] || p, "ruim"));
+    if (!c.problemas.length) tags.push(etiqueta([c.seguro && "Secure", c.http_only && "HttpOnly", c.same_site].filter(Boolean).join(" · ") || "ok", "ok"));
+    listaCookies.append(itemVisita(c.nome, tags, c.problemas.some((p) => p !== "validade_longa")));
+  }
+
+  // cabeçalhos
+  const cab = h.cabecalhos || {};
+  const csp = (cab.csp || "").toLowerCase();
+  const itens = [
+    ["HSTS", !!cab.hsts], ["CSP", !!cab.csp], ["nosniff", !!cab.nosniff],
+    ["Anti-frame", !!cab.anti_frame || csp.includes("frame-ancestors")],
+    ["Referrer-Policy", !!cab.referrer], ["Permissions-Policy", !!cab.permissions],
+  ];
+  const presentes = itens.filter(([, ok]) => ok).length;
+  const cabValor = $("cabecalhos-valor");
+  cabValor.textContent = `${presentes}/${itens.length}`;
+  marcarAlerta(cabValor, presentes <= 2, "poucos cabeçalhos de segurança");
+  $("cabecalhos-apoio").textContent = [h.status_final && `HTTP ${h.status_final}`, h.tipo_conteudo, h.servidor].filter(Boolean).join(" · ");
+  const listaCab = $("cabecalhos-lista");
+  listaCab.replaceChildren();
+  for (const [nome, ok] of itens) listaCab.append(itemVisita(nome, [etiqueta(ok ? "presente" : "ausente", ok ? "ok" : "ruim")], false));
+
+  // página
+  const forms = h.formularios || [];
+  const senha = forms.reduce((n, f) => n + f.campos_senha, 0);
+  const sensiveis = [...new Set(forms.flatMap((f) => f.campos_sensiveis))];
+  const paginaValor = $("pagina-valor");
+  const perigos = [];
+  if (h.baixa_arquivo) perigos.push("baixa arquivo");
+  if (senha) perigos.push("pede senha");
+  if (sensiveis.length) perigos.push("pede dados sensíveis");
+  if (h.script_ofuscado) perigos.push("script ofuscado");
+  if (h.minerador) perigos.push("minerador");
+  paginaValor.textContent = perigos.length ? perigos[0] : forms.length ? `${forms.length} formulário${forms.length === 1 ? "" : "s"}` : "sem formulários";
+  marcarAlerta(paginaValor, perigos.length > 0, "conteúdo sensível");
+  $("pagina-apoio").textContent = h.baixa_arquivo
+    ? `Entrega um arquivo (${h.nome_arquivo || h.tipo_conteudo || "desconhecido"}) — não foi baixado.`
+    : h.titulo ? `Título: “${h.titulo}”` : "Página sem título.";
+  const listaPag = $("pagina-lista");
+  listaPag.replaceChildren();
+  for (const f of forms.slice(0, 5)) {
+    const tags = [etiqueta(f.metodo.toUpperCase())];
+    if (f.campos_senha) tags.push(etiqueta("senha", "ruim"));
+    for (const s of f.campos_sensiveis.slice(0, 3)) tags.push(etiqueta(s, "ruim"));
+    if (f.envia_para_terceiro) tags.push(etiqueta(`envia p/ ${f.destino_host}`, "ruim"));
+    if (f.envio_inseguro) tags.push(etiqueta("sem criptografia", "ruim"));
+    listaPag.append(itemVisita(`formulário → ${encurtar(f.acao, 40)}`, tags, f.envia_para_terceiro || f.envio_inseguro || f.campos_senha > 0));
+  }
+  if (h.scripts_externos.length) listaPag.append(itemVisita("scripts de terceiros", h.scripts_externos.slice(0, 4).map((s) => etiqueta(s)), false));
+  if (h.rastreadores.length) listaPag.append(itemVisita("rastreadores", h.rastreadores.slice(0, 5).map((s) => etiqueta(s)), false));
+  if (h.iframes_ocultos.length) listaPag.append(itemVisita("iframe oculto", h.iframes_ocultos.slice(0, 3).map((s) => etiqueta(s, "ruim")), true));
+  if (h.links_executaveis.length) listaPag.append(itemVisita("oferece executável", h.links_executaveis.slice(0, 3).map((s) => etiqueta(s, "ruim")), true));
+  if (h.script_ofuscado) listaPag.append(itemVisita("JavaScript embaralhado", [etiqueta("eval/atob", "ruim")], true));
 }
 
 function renderEvidencias(r) {
@@ -499,6 +634,10 @@ function renderFontes(r) {
   if (reg || dns) marcarFonte("rede", "consultada", "consultada");
   else if (r.registro || r.hospedagem) marcarFonte("rede", "indisponivel", "sem resposta");
   else marcarFonte("rede", "ocioso", "não consultada");
+
+  if (!r.http || r.http.motivo_omissao) marcarFonte("visita", "ocioso", "não realizada");
+  else if (r.http.realizada) marcarFonte("visita", "consultada", "realizada");
+  else marcarFonte("visita", "indisponivel", "sem resposta");
 }
 
 function renderSinais(r) {
@@ -671,6 +810,7 @@ async function periciar(url) {
     renderVeredito(dados);
     renderCadeia(dados);
     renderEvidencias(dados);
+    renderVisita(dados);
     renderSinais(dados);
     renderChecklist(dados);
     renderGrafico(dados);
@@ -865,6 +1005,22 @@ function respostaSobreLaudo(pergunta) {
     const comPalavra = /(?:detalh|explic|passo|item|n[úu]mero)\D{0,14}(\d{1,2})/.exec(p);
     const escolhido = soNumero || comPalavra;
     if (escolhido) return detalharMelhoria(Number(escolhido[1]));
+  }
+
+  // Perguntas sobre o que a visita controlada viu (cookies e redirecionamentos).
+  if (/cookie|rastre|redirecion|para onde|destino final/.test(p)) {
+    const h = r.http;
+    if (!h || !h.realizada) return h && h.motivo_omissao ? h.motivo_omissao : "A visita controlada não foi feita nesta análise, então não sei o que a página grava nem para onde ela leva.";
+    if (/redirecion|para onde|destino final/.test(p)) {
+      const n = (h.saltos || []).length - 1;
+      return n > 0
+        ? `O link passou por ${n} redirecionamento${n === 1 ? "" : "s"} e terminou em ${h.url_final} (${h.dominio_final}).`
+        : `Não houve redirecionamento: quem responde é o próprio ${h.host_final}.`;
+    }
+    const cookies = h.cookies || [];
+    const ruins = cookies.filter((c) => c.problemas.some((x) => x !== "validade_longa"));
+    if (!cookies.length) return "Na primeira visita o site não gravou nenhum cookie.";
+    return `O site gravou ${cookies.length} cookie${cookies.length === 1 ? "" : "s"}${ruins.length ? `, ${ruins.length} com configuração arriscada (${ruins.slice(0, 3).map((c) => c.nome).join(", ")})` : ", todos com as proteções básicas"}.${h.rastreadores.length ? ` Rastreadores carregados sem pedir consentimento: ${h.rastreadores.join(", ")}.` : ""} O Spectra nunca guarda o valor dos cookies.`;
   }
 
   // Conselho para o DONO do site. Vem antes da intenção genérica de "o que

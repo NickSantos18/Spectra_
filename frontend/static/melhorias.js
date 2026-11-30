@@ -388,6 +388,37 @@ function deDNS(r) {
     );
   }
 
+  // Achados da visita controlada (cookies e cabeçalhos realmente observados).
+  const visto = r.http && r.http.realizada ? r.http : null;
+  if (visto && (tem("cookie_sessao_exposto") || tem("cookie_sem_secure") || tem("cookie_samesite_inseguro"))) {
+    const nomes = (visto.cookies || []).filter((c) => c.problemas.some((p) => p !== "validade_longa")).map((c) => c.nome);
+    fora.push(
+      sugestao(
+        tem("cookie_sessao_exposto") ? "alta" : "media",
+        "Proteger os cookies com Secure, HttpOnly e SameSite",
+        "Cookie sem Secure viaja em HTTP; sem HttpOnly, qualquer script injetado lê a sessão do seu cliente e sequestra a conta.",
+        ["Set-Cookie: nome=valor; Secure; HttpOnly; SameSite=Lax; Path=/", "Use SameSite=None só quando precisar, e sempre com Secure."],
+        `cookies afetados: ${nomes.slice(0, 4).join(", ")}`
+      )
+    );
+  }
+  if (visto && (tem("sem_hsts") || tem("cabecalhos_seguranca_ausentes"))) {
+    const ausentes = (r.achados.find((a) => a.codigo === "cabecalhos_seguranca_ausentes") || {}).evidencia?.ausentes || [];
+    fora.push(
+      sugestao(
+        "media",
+        "Configurar os cabeçalhos de segurança",
+        "São poucas linhas no servidor e fecham clickjacking, sniffing de tipo, vazamento de Referer e rebaixamento para HTTP.",
+        [
+          "Strict-Transport-Security: max-age=31536000; includeSubDomains",
+          "Content-Security-Policy: default-src 'self'; frame-ancestors 'self'",
+          "X-Content-Type-Options: nosniff · Referrer-Policy: strict-origin-when-cross-origin",
+        ],
+        `ausentes: ${[tem("sem_hsts") ? "HSTS" : null, ...ausentes].filter(Boolean).join(", ")}`
+      )
+    );
+  }
+
   if (r.registro && r.registro.dnssec === false) {
     fora.push(
       sugestao(
@@ -406,18 +437,22 @@ function deDNS(r) {
 /* ── o que a análise passiva não consegue ver ──────────────────────────── */
 
 function limites(r) {
+  const visitou = !!(r.http && r.http.realizada);
   return sugestao(
     "media",
     "O que esta análise não conseguiu verificar",
-    "A verificação é passiva: ela lê o endereço, o certificado e registros públicos, mas não busca o conteúdo do site. Então nada aqui diz respeito a cabeçalhos, cookies, CORS, formulários ou código.",
+    visitou
+      ? "A visita controlada abriu a página como um navegador anônimo: leu cabeçalhos, cookies da primeira visita e o HTML, sem executar scripts nem enviar formulários. O que só aparece depois do login ou por JavaScript fica de fora."
+      : "A visita controlada não foi feita: a análise leu o endereço, o certificado e registros públicos, mas não o conteúdo do site. Cabeçalhos, cookies e formulários não foram observados.",
     [
-      "Verificado: certificado, registro do domínio, DNS, SPF, DMARC, CAA e listas públicas.",
-      "Não verificado: HSTS, Content-Security-Policy, X-Content-Type-Options.",
-      "Não verificado: flags HttpOnly/Secure/SameSite nos cookies de sessão.",
+      visitou
+        ? "Verificado: certificado, registro, DNS, listas públicas, redirecionamentos, cabeçalhos, cookies da primeira visita e formulários."
+        : "Verificado: certificado, registro do domínio, DNS, SPF, DMARC, CAA e listas públicas.",
+      "Não verificado: cookies criados depois do login ou por JavaScript.",
       "Não verificado: CORS, rotas administrativas expostas, injeção, XSS.",
-      "Para cobrir isso é preciso uma varredura ativa, com autorização do dono do site.",
+      "Para cobrir isso é preciso uma avaliação com autorização do dono do site.",
     ],
-    "escopo da análise passiva"
+    visitou ? "escopo da visita controlada" : "escopo da análise passiva"
   );
 }
 

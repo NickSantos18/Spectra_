@@ -155,6 +155,7 @@ class AnaliseLink:
     registro: Any | None = None       # RegistroDominio (RDAP), ver rede.py
     hospedagem: Any | None = None     # Hospedagem (DNS + RDAP do IP)
     dns: Any | None = None            # DNS (MX, SPF, DMARC, CAA, NS)
+    http: Any | None = None           # ObservacaoHTTP (visita controlada), ver visita.py
     risco: int = 0
     nivel: NivelRisco = NivelRisco.SEGURO
     resumo: str = ""
@@ -195,5 +196,6 @@ class AnaliseLink:
             "registro": self.registro.to_dict() if self.registro else None,
             "hospedagem": self.hospedagem.to_dict() if self.hospedagem else None,
             "dns": self.dns.to_dict() if self.dns else None,
+            "http": self.http.to_dict() if self.http else None,
             "analisado_em": self.analisado_em,
         }

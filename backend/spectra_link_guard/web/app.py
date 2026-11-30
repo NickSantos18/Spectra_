@@ -176,7 +176,8 @@ async def analisar(pedido: PedidoAnalise, request: Request) -> dict[str, Any]:
 
     if pedido.offline:
         config = ConfiguracaoLinkGuard.do_ambiente(
-            verificar_tls=False, verificar_reputacao=False, verificar_registro=False
+            verificar_tls=False, verificar_reputacao=False, verificar_registro=False,
+            verificar_http=False,
         )
         relatorio = await LinkGuard(config).analisar(pedido.url)
     else:
@@ -298,6 +299,7 @@ async def saude() -> dict[str, Any]:
         "modo": "online",
         "verificar_tls": cfg.verificar_tls,
         "verificar_reputacao": cfg.verificar_reputacao,
+        "visita_controlada": cfg.verificar_http,
         # Apenas se a chave existe — o valor nunca é exposto.
         "provedores": {
             "google_safe_browsing": bool(cfg.chave_gsb),

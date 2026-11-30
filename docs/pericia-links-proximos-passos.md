@@ -1,6 +1,19 @@
 # Como ampliar a perícia de links do Spectra
 
-Revisão do código em 24/10/2026. Esta lista descreve o motor atual e uma proposta de evolução; não afirma que as novas verificações já foram implementadas.
+Revisão do código em 24/10/2026. Esta lista descreve o motor atual e uma proposta de evolução.
+
+## Atualização de 29/11/2026 — visita controlada implementada
+
+Os itens 1 e 3 da "Ordem recomendada" (saída protegida e modo de observação HTTP) foram implementados em `backend/spectra_link_guard/visita.py`:
+
+- **Redirecionamentos:** seguidos manualmente (até 6 saltos, orçamento de 15 s), cada salto revalidado — só `http`/`https`, só portas 80/443, só IPs públicos, conexão no IP já validado com SNI preservado. Sinais: destino em outro domínio, HTTPS→HTTP, loop, excesso de saltos, salto para rede interna/esquema perigoso, redirecionamento por meta-refresh/JavaScript. O domínio final passa de novo pela perícia de sintaxe ("No destino final: …").
+- **Cookies:** Secure, HttpOnly, SameSite, Domain, validade, cookies de intermediários, rastreadores sem consentimento (LGPD), domínio alheio (cookie stuffing) e dado pessoal no valor. **O valor nunca é guardado.**
+- **Cabeçalhos:** HSTS, CSP, nosniff, anti-frame, Referrer-Policy, Permissions-Policy e versão do servidor exposta. Peso baixo: ausência não comprova fraude.
+- **HTML (até 512 KB, lido como texto):** formulários que enviam para outro domínio ou sem HTTPS, campo de senha em HTTP, campos de cartão/CPF/token, título que imita marca fora do domínio oficial (crítico quando há senha), iframe oculto, script ofuscado, minerador, conteúdo misto, links para executáveis e download automático.
+- **Limites mantidos:** sem executar JavaScript, sem enviar formulários, sem baixar arquivos, sem cookies do visitante. Links com credencial/token não são visitados (podem ser de uso único).
+- Desligável com `SPECTRA_VISITA=0`. Na classe `ConfiguracaoLinkGuard` nasce desligada para que testes e scripts fiquem offline.
+
+A tabela abaixo é a análise original de 24/10, mantida como histórico.
 
 ## O que já é observado
 

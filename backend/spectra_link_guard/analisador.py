@@ -1,8 +1,9 @@
 """Orquestrador do Spectra Link Guard.
 
-Junta as três etapas passivas — sintaxe (offline), protocolo/certificado
-(um handshake TLS) e reputação (leitura de listas públicas) — em um único
-relatório serializável.
+Junta as etapas — sintaxe (offline), protocolo/certificado (um handshake
+TLS), reputação (listas públicas), registro/DNS e a visita controlada (um GET
+anônimo que segue redirecionamentos e lê cookies, cabeçalhos e o HTML sem
+executar nada) — em um único relatório serializável.
 
     from spectra_link_guard import analisar_url
     relatorio = analisar_url("https://itau.seguranca-cliente.top/login")
@@ -17,10 +18,10 @@ from __future__ import annotations
 
 import asyncio
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .dados import ESQUEMAS_PERIGOSOS
-from .models import AnaliseLink, CertificadoTLS, ResultadoReputacao
+from .models import Achado, AnaliseLink, CertificadoTLS, ResultadoReputacao, Severidade
 from .pontuacao import calcular
 from .rede import (
     DNS,
@@ -33,6 +34,7 @@ from .rede import (
 from .reputacao import achados_de_reputacao, consultar_reputacao
 from .sintaxe import ContextoURL, analisar_sintaxe, checklist_heuristico
 from .tls import achados_de_tls, inspecionar_tls
+from .visita import ObservacaoHTTP, achados_da_visita, rebaixa_sem_https, visitar
 
 
 @dataclass
@@ -40,6 +42,10 @@ class ConfiguracaoLinkGuard:
     """Parâmetros de execução. Chaves de API vêm de variáveis de ambiente.
 
     As chaves nunca são registradas em log nem devolvidas no relatório.
+
+    ``verificar_http`` (visita controlada) nasce desligado na classe para que
+    testes e scripts continuem offline por padrão; o servidor liga via
+    ``do_ambiente`` (desligável com ``SPECTRA_VISITA=0``).
     """
 
     chave_gsb: str | None = None
@@ -48,6 +54,7 @@ class ConfiguracaoLinkGuard:
     verificar_tls: bool = True
     verificar_reputacao: bool = True
     verificar_registro: bool = True
+    verificar_http: bool = False
     timeout_tls: float = 6.0
     timeout_http: float = 8.0
 
@@ -57,6 +64,7 @@ class ConfiguracaoLinkGuard:
             chave_gsb=os.getenv("SPECTRA_GSB_API_KEY") or None,
             chave_vt=os.getenv("SPECTRA_VT_API_KEY") or None,
             chave_phishtank=os.getenv("SPECTRA_PHISHTANK_APP_KEY") or None,
+            verificar_http=os.getenv("SPECTRA_VISITA", "1").strip() not in ("0", "false", "nao", "não"),
         )
         for nome, valor in sobrescritas.items():
             setattr(base, nome, valor)
@@ -70,6 +78,45 @@ def _url_para_consulta(ctx: ContextoURL) -> str:
     autoridade = ctx.host_ascii + (f":{ctx.porta}" if ctx.porta else "")
     cauda = ctx.caminho + (f"?{ctx.query}" if ctx.query else "")
     return f"https://{autoridade}{cauda}"
+
+
+def _integrar_visita(ctx: ContextoURL, visita: ObservacaoHTTP, achados: list[Achado]) -> list[Achado]:
+    """Soma os achados da visita e reavalia o destino final, se ele mudou."""
+    achados = list(achados)
+
+    # Link http:// que o próprio site sobe para https:// no primeiro salto: o
+    # risco existe (o primeiro pedido vai em claro), mas é bem menor.
+    if rebaixa_sem_https(ctx, visita):
+        achados = [
+            replace(
+                a,
+                severidade=Severidade.BAIXA,
+                titulo="Link em HTTP, mas o site redireciona para HTTPS",
+                detalhe=(
+                    "O endereço começa com http://, e o próprio site leva o navegador para a versão "
+                    "com cadeado logo no primeiro salto. Só esse primeiro pedido viaja sem criptografia."
+                ),
+                recomendacao="Prefira salvar e usar o endereço com https://.",
+            ) if a.codigo == "sem_https" else a
+            for a in achados
+        ]
+
+    achados += achados_da_visita(ctx, visita)
+
+    # O domínio que de fato responde é outro: passa pela mesma perícia de
+    # sintaxe (marca imitada, TLD de risco, typosquatting...). Só os sinais
+    # relevantes entram, com o título deixando claro que são do destino.
+    if visita.url_final and visita.dominio_final and visita.dominio_final != ctx.dominio_registravel:
+        _, do_destino = analisar_sintaxe(visita.url_final.replace("?…", ""))
+        ja_vistos = {a.codigo for a in achados}
+        for a in do_destino:
+            if a.severidade in (Severidade.MEDIA, Severidade.ALTA, Severidade.CRITICA) and a.codigo not in ja_vistos:
+                achados.append(replace(
+                    a,
+                    titulo=f"No destino final: {a.titulo}",
+                    evidencia={**a.evidencia, "destino_final": visita.dominio_final},
+                ))
+    return achados
 
 
 class LinkGuard:
@@ -125,7 +172,21 @@ class LinkGuard:
                 ctx.dominio_registravel, ctx.host_ascii, timeout=cfg.timeout_http
             )
 
-        info_tls, reputacao, rede = await asyncio.gather(_tls(), _reputacao(), _rede())
+        # A visita segue a mesma regra de privacidade da reputação: um link com
+        # credencial/token pode ser de uso único (redefinição de senha, login
+        # mágico) e abri-lo consumiria o acesso do próprio usuário.
+        async def _visita() -> ObservacaoHTTP | None:
+            if not cfg.verificar_http:
+                return None
+            if ctx.usuario is not None or ctx.segredo_na_query:
+                return ObservacaoHTTP(
+                    motivo_omissao="Visita omitida: o link carrega credencial ou token, e abri-lo poderia consumir um acesso de uso único."
+                )
+            if ctx.porta not in (None, 80, 443):
+                return ObservacaoHTTP(motivo_omissao=f"Visita omitida: porta {ctx.porta} fora da política (somente 80 e 443).")
+            return await visitar(ctx, timeout=cfg.timeout_tls)
+
+        info_tls, reputacao, rede, visita = await asyncio.gather(_tls(), _reputacao(), _rede(), _visita())
 
         if info_tls is not None:
             relatorio.tls = info_tls
@@ -138,6 +199,9 @@ class LinkGuard:
             relatorio.registro, relatorio.hospedagem, relatorio.dns = rede
             achados += achados_de_registro(relatorio.registro)
             achados += achados_de_dns(relatorio.dns, relatorio.registro)
+        if visita is not None:
+            relatorio.http = visita
+            achados = _integrar_visita(ctx, visita, achados)
 
         relatorio.achados = achados
         relatorio.risco, relatorio.nivel, relatorio.resumo = calcular(achados)

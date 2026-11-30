@@ -36,11 +36,16 @@
   <p>Ao usar o Spectra, você concorda com os termos abaixo.</p>
 
   <h2>1. O que o Spectra faz</h2>
-  <p>O Spectra realiza uma análise passiva de risco de um link informado pelo
+  <p>O Spectra realiza uma análise de risco de um link informado pelo
   usuário: lê a estrutura do endereço, faz um handshake TLS para ler o
-  certificado público e consulta listas públicas de reputação. O serviço não
-  realiza varredura de portas, exploração de vulnerabilidades, força bruta
-  nem qualquer ação invasiva.</p>
+  certificado público, consulta registros e listas públicas de reputação e
+  faz uma <strong>visita controlada</strong> ao link — um acesso anônimo, como o
+  de um navegador sem cookies, que segue os redirecionamentos e lê os
+  cabeçalhos, os cookies da primeira visita e o HTML da página. A visita não
+  executa scripts, não envia formulários, não baixa arquivos, nunca guarda o
+  valor dos cookies e não é feita quando o link carrega senha ou token. O
+  serviço não realiza varredura de portas, exploração de vulnerabilidades,
+  força bruta nem qualquer ação invasiva.</p>
 
   <h2>2. Isenção de responsabilidade</h2>
   <p>A ausência de sinal de risco <strong>não é garantia</strong> de que um site

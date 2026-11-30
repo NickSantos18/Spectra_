@@ -197,7 +197,7 @@ def test_sinais_informativos_nao_entram_na_contagem():
 def test_rotulos_cobrem_todos_os_codigos_de_achado():
     raiz = Path(analises.__file__).resolve().parents[1]
     codigos = {"certificado_invalido"}  # vem de um if/else em tls.py
-    for nome in ("sintaxe.py", "tls.py", "reputacao.py", "rede.py"):
+    for nome in ("sintaxe.py", "tls.py", "reputacao.py", "rede.py", "visita.py"):
         fonte = (raiz / nome).read_text(encoding="utf-8")
         codigos |= set(re.findall(r'Achado\(\s*codigo="([a-z_]+)"', fonte))
     faltando = codigos - set(ROTULOS_SINAIS)

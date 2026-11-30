@@ -304,7 +304,8 @@ async def saude() -> dict[str, Any]:
         "provedores": {
             "google_safe_browsing": bool(cfg.chave_gsb),
             "virustotal": bool(cfg.chave_vt),
-            "phishtank": bool(cfg.chave_phishtank),
+            "phishtank": bool(cfg.chave_phishtank or cfg.phishtank_sem_chave),
+            "urlhaus": bool(cfg.chave_urlhaus),
         },
         "assistente_ia": assistente.disponivel(),
     }

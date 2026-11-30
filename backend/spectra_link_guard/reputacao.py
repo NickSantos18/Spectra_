@@ -1,14 +1,16 @@
 """Etapa 3 — Consulta a listas públicas de reputação.
 
 ESCOPO: apenas **leitura** de bases públicas mantidas por terceiros
-(Google Safe Browsing, VirusTotal, PhishTank). Enviamos a URL a ser checada e
+(Google Safe Browsing, VirusTotal, PhishTank, URLhaus). Enviamos a URL a ser checada e
 lemos o veredito já publicado. Em nenhum momento pedimos a esses serviços que
 *visitem*, *baixem* ou *analisem ativamente* o alvo — o cliente do VirusTotal,
 por exemplo, usa deliberadamente o endpoint de consulta (``GET /urls/{id}``) e
 nunca o de submissão (``POST /urls``), que dispararia uma coleta no site.
 
 Sem chave de API configurada, cada provedor devolve ``NAO_CONFIGURADO`` e a
-análise segue normalmente com as etapas 1 e 2.
+análise segue normalmente com as etapas 1 e 2. A exceção é o PhishTank, cuja
+consulta funciona sem chave (com limite menor de requisições) quando
+``phishtank_sem_chave`` está ligado.
 """
 
 from __future__ import annotations
@@ -26,6 +28,7 @@ from .models import Achado, ResultadoReputacao, Severidade, StatusReputacao
 _GSB_URL = "https://safebrowsing.googleapis.com/v4/threatMatches:find"
 _VT_URL = "https://www.virustotal.com/api/v3/urls/{id}"
 _PHISHTANK_URL = "https://checkurl.phishtank.com/checkurl/"
+_URLHAUS_URL = "https://urlhaus-api.abuse.ch/v1/url/"
 
 
 # --------------------------------------------------------------------------- #
@@ -190,47 +193,114 @@ async def consultar_virustotal(
     )
 
 
+def _sim(valor) -> bool:
+    """O PhishTank devolve ``true`` em XML e ``'y'`` em JSON/PHP: aceita os dois."""
+    if isinstance(valor, bool):
+        return valor
+    return str(valor).strip().lower() in ("y", "yes", "true", "1")
+
+
 async def consultar_phishtank(
-    cliente: httpx.AsyncClient, url: str, chave_app: str | None
+    cliente: httpx.AsyncClient, url: str, chave_app: str | None, sem_chave: bool = False
 ) -> ResultadoReputacao:
     """PhishTank — base colaborativa de páginas de phishing confirmadas.
 
-    A API exige uma ``app_key`` (cadastro em phishtank.org). Sem chave, o
-    provedor é simplesmente ignorado.
+    A ``app_key`` é opcional na API ``checkurl``: sem ela o limite de consultas
+    é menor (o cache de 15 minutos ajuda). Sem chave e com ``sem_chave``
+    desligado, o provedor é ignorado — é assim que os testes ficam offline.
     """
     provedor = "phishtank"
-    if not chave_app:
+    if not chave_app and not sem_chave:
         return ResultadoReputacao(
             provedor, StatusReputacao.NAO_CONFIGURADO,
-            mensagem="Defina SPECTRA_PHISHTANK_APP_KEY para habilitar.",
+            mensagem="Defina SPECTRA_PHISHTANK_APP_KEY ou SPECTRA_PHISHTANK_SEM_CHAVE=1 para habilitar.",
         )
     dados = {
         "url": base64.b64encode(url.encode("utf-8")).decode("ascii"),
         "format": "json",
-        "app_key": chave_app,
     }
+    if chave_app:
+        dados["app_key"] = chave_app
     try:
         resp = await cliente.post(
             _PHISHTANK_URL, data=dados, headers={"User-Agent": "phishtank/spectra-link-guard"}
         )
+        if resp.status_code in (429, 509):
+            return ResultadoReputacao(
+                provedor, StatusReputacao.ERRO,
+                mensagem=f"Limite de consultas do PhishTank atingido ({resp.status_code}).",
+            )
         resp.raise_for_status()
         resultado = resp.json().get("results", {})
-    except (httpx.HTTPError, ValueError) as exc:
-        return _erro_provedor(provedor, exc)
+    except (httpx.HTTPError, ValueError, AttributeError) as exc:
+        # AttributeError: o corpo não era um objeto JSON — tratado como resposta inválida.
+        return _erro_provedor(provedor, ValueError() if isinstance(exc, AttributeError) else exc)
 
-    if not resultado.get("in_database"):
+    if not _sim(resultado.get("in_database")):
+        # Lista de denúncias: não constar é o resultado da consulta, não falta dela.
         return ResultadoReputacao(
-            provedor, StatusReputacao.DESCONHECIDO, mensagem="URL não consta na base."
+            provedor, StatusReputacao.LIMPO, mensagem="URL não consta na base de phishing."
         )
-    if resultado.get("valid"):
+    if _sim(resultado.get("valid")):
         return ResultadoReputacao(
             provedor, StatusReputacao.MALICIOSO,
             categorias=["phishing"],
             mensagem="Phishing confirmado por revisores do PhishTank.",
             referencia=resultado.get("phish_detail_page"),
         )
+    if not _sim(resultado.get("verified", True)):
+        return ResultadoReputacao(
+            provedor, StatusReputacao.DESCONHECIDO,
+            mensagem="Denunciada e ainda aguardando revisão no PhishTank.",
+            referencia=resultado.get("phish_detail_page"),
+        )
     return ResultadoReputacao(
-        provedor, StatusReputacao.LIMPO, mensagem="Consta na base, mas não confirmado."
+        provedor, StatusReputacao.LIMPO, mensagem="Foi denunciada, mas os revisores não confirmaram phishing."
+    )
+
+
+async def consultar_urlhaus(
+    cliente: httpx.AsyncClient, url: str, chave_auth: str | None
+) -> ResultadoReputacao:
+    """URLhaus (abuse.ch) — base de URLs usadas para distribuir malware.
+
+    Só a consulta (``POST /v1/url/``). A consulta por host foi deixada de fora
+    de propósito: domínios enormes (github.com, drive.google.com) aparecem lá
+    por arquivos de terceiros e virariam falso positivo.
+    Chave gratuita em https://auth.abuse.ch/.
+    """
+    provedor = "urlhaus"
+    if not chave_auth:
+        return ResultadoReputacao(
+            provedor, StatusReputacao.NAO_CONFIGURADO,
+            mensagem="Defina SPECTRA_URLHAUS_AUTH_KEY para habilitar.",
+        )
+    try:
+        resp = await cliente.post(_URLHAUS_URL, data={"url": url}, headers={"Auth-Key": chave_auth})
+        resp.raise_for_status()
+        dados = resp.json()
+    except (httpx.HTTPError, ValueError) as exc:
+        return _erro_provedor(provedor, exc)
+
+    status = dados.get("query_status")
+    if status in ("no_results", "invalid_url"):
+        return ResultadoReputacao(
+            provedor, StatusReputacao.LIMPO, mensagem="URL não consta na base de malware do URLhaus."
+        )
+    if status != "ok":
+        return ResultadoReputacao(
+            provedor, StatusReputacao.ERRO, mensagem="O URLhaus recusou a consulta (confira a Auth-Key)."
+        )
+    online = dados.get("url_status") == "online"
+    categorias = sorted({str(dados.get("threat") or "malware_download"), *(str(t) for t in (dados.get("tags") or [])[:5])})
+    return ResultadoReputacao(
+        provedor, StatusReputacao.MALICIOSO,
+        categorias=categorias,
+        mensagem=(
+            "Distribui malware agora (URLhaus)." if online
+            else "Já foi usada para distribuir malware (URLhaus); hoje está fora do ar."
+        ),
+        referencia=dados.get("urlhaus_reference"),
     )
 
 
@@ -289,6 +359,8 @@ async def consultar_reputacao(
     chave_gsb: str | None = None,
     chave_vt: str | None = None,
     chave_phishtank: str | None = None,
+    chave_urlhaus: str | None = None,
+    phishtank_sem_chave: bool = False,
     timeout: float = 8.0,
     cache: _CacheTTL | None = None,
 ) -> list[ResultadoReputacao]:
@@ -297,7 +369,11 @@ async def consultar_reputacao(
     tarefas: dict[str, tuple] = {
         "google_safe_browsing": (consultar_google_safe_browsing, chave_gsb),
         "virustotal": (consultar_virustotal, chave_vt),
-        "phishtank": (consultar_phishtank, chave_phishtank),
+        "phishtank": (
+            lambda cliente, url, chave: consultar_phishtank(cliente, url, chave, phishtank_sem_chave),
+            chave_phishtank,
+        ),
+        "urlhaus": (consultar_urlhaus, chave_urlhaus),
     }
 
     resultados: list[ResultadoReputacao] = []

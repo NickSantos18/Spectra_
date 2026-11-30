@@ -242,6 +242,7 @@ const NOME_PROVEDOR = {
   google_safe_browsing: "Google Safe Browsing",
   virustotal: "VirusTotal",
   phishtank: "PhishTank",
+  urlhaus: "URLhaus",
 };
 
 const ORDEM_GRAU = ["critica", "alta", "media", "baixa", "info"];

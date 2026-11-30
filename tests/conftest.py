@@ -6,7 +6,15 @@ testes de cadastro passariam uma vez só — na segunda o e-mail já existiria.
 
 from __future__ import annotations
 
+import os
+
 import pytest
+
+# O servidor liga a visita controlada e o PhishTank sem chave por padrão. Na
+# suíte, o LinkGuard global do app nasce com os dois desligados: nenhum teste
+# pode depender da internet. (Precisa valer antes de o app ser importado.)
+os.environ["SPECTRA_VISITA"] = "0"
+os.environ["SPECTRA_PHISHTANK_SEM_CHAVE"] = "0"
 
 
 @pytest.fixture(autouse=True)

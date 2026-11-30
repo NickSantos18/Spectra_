@@ -1,49 +1,67 @@
 # Configurar os provedores de reputação do Spectra
 
-O Spectra consulta fontes externas para verificar se uma URL aparece em listas de ameaças. As três integrações são independentes. Você pode ativar uma por vez.
+O Spectra consulta fontes externas para saber se uma URL já foi denunciada. As integrações são independentes: ative só as que quiser.
 
-| Provedor | Variável de ambiente |
-| --- | --- |
-| Google Safe Browsing | `SPECTRA_GSB_API_KEY` |
-| VirusTotal | `SPECTRA_VT_API_KEY` |
-| PhishTank | `SPECTRA_PHISHTANK_APP_KEY` |
+| Provedor | O que cobre | Variável de ambiente | Precisa de chave? |
+| --- | --- | --- | --- |
+| VirusTotal | ~90 motores de antivírus/URL (inclui o próprio Google Safe Browsing) | `SPECTRA_VT_API_KEY` | Sim, gratuita |
+| PhishTank | Páginas de phishing confirmadas pela comunidade | `SPECTRA_PHISHTANK_APP_KEY` (opcional) | **Não** — já vem ligado sem chave |
+| URLhaus (abuse.ch) | Links que distribuem malware | `SPECTRA_URLHAUS_AUTH_KEY` | Sim, gratuita |
+| Google Safe Browsing | Listas do Google | `SPECTRA_GSB_API_KEY` | Sim (Google Cloud) — **opcional**, dispensável com o VirusTotal |
+
+A configuração recomendada para o projeto é **VirusTotal + PhishTank (sem chave) + URLhaus**. Nenhuma delas exige cartão de crédito nem projeto no Google Cloud.
 
 ## Obter as credenciais
 
-### Google Safe Browsing
+### VirusTotal (recomendado)
 
-1. Crie ou selecione um projeto no Google Cloud Console.
-2. Em **APIs e serviços → Biblioteca**, habilite **Safe Browsing API**.
-3. Em **APIs e serviços → Credenciais**, selecione **Criar credenciais → Chave de API**.
-4. Na configuração da chave, restrinja o acesso à **Safe Browsing API**. Use a chave desse projeto na variável `SPECTRA_GSB_API_KEY`.
+1. Crie uma conta em <https://www.virustotal.com/gui/join-us> e confirme o e-mail.
+2. Logado, abra <https://www.virustotal.com/gui/my-apikey>.
+3. Copie a **API Key** para `SPECTRA_VT_API_KEY`.
 
-O Spectra usa a API v4, cujo uso é destinado a projetos não comerciais. [Configuração da API](https://developers.google.com/safe-browsing/v4/get-started) · [Condições de uso](https://developers.google.com/safe-browsing/v4/usage-limits)
+Plano gratuito: 4 consultas por minuto e 500 por dia. Se estourar, o laudo mostra "Cota da API excedida (429)" e a análise segue com as outras fontes. O Spectra só **lê** relatórios existentes (`GET /urls/{id}`) e nunca submete o link para varredura. [Condições da API](https://docs.virustotal.com/docs/api-overview)
 
-### VirusTotal
+### PhishTank (já funciona sem chave)
 
-1. Crie uma conta na comunidade do VirusTotal e entre nela.
-2. Abra **API Key** no menu do perfil.
-3. Copie a chave para `SPECTRA_VT_API_KEY`.
+A consulta `checkurl` do PhishTank aceita pedidos sem `app_key`, só que com limite menor. O Spectra já consulta assim por padrão (`SPECTRA_PHISHTANK_SEM_CHAVE=1`), e o cache de 15 minutos evita repetir consultas.
 
-A API pública tem cotas e restrições de uso comercial. [Minha chave no VirusTotal](https://www.virustotal.com/gui/my-apikey) · [Condições da API](https://docs.virustotal.com/docs/api-overview)
+- Se um dia você tiver uma **Application Key**, coloque em `SPECTRA_PHISHTANK_APP_KEY` para ganhar um limite maior. Em novembro de 2026 o cadastro de contas novas estava fechado.
+- Quando o limite estoura, o laudo mostra "Limite de consultas do PhishTank atingido (509)".
+- Para desligar o PhishTank, use `SPECTRA_PHISHTANK_SEM_CHAVE=0`.
 
-### PhishTank
+[Documentação da API](https://www.phishtank.org/api_info.php)
 
-Se você já tem uma conta, consulte a área de desenvolvedores para obter uma **Application Key** e configure `SPECTRA_PHISHTANK_APP_KEY`. Em 27 de novembro de 2026, a página de cadastro informava que novas contas estavam temporariamente desativadas. Se você ainda não tem acesso, deixe essa variável sem preencher. [Cadastro do PhishTank](https://phishtank.org/register.php) · [Informações para desenvolvedores](https://www.phishtank.org/developer_info.php)
+### URLhaus / abuse.ch (recomendado)
+
+1. Acesse <https://auth.abuse.ch/> e entre com uma conta do GitHub, Google, X ou LinkedIn.
+2. No painel, gere ou copie a sua **Auth-Key**.
+3. Coloque em `SPECTRA_URLHAUS_AUTH_KEY`.
+
+O Spectra consulta só a URL exata (`POST /v1/url/`). A consulta por domínio ficou de fora de propósito: domínios grandes como github.com aparecem no URLhaus por arquivos de terceiros e virariam falso positivo. O uso gratuito é para fins não comerciais. [Documentação da API](https://urlhaus-api.abuse.ch/)
+
+### Google Safe Browsing (opcional)
+
+Só se quiser. Exige projeto no Google Cloud Console com a **Safe Browsing API** habilitada e uma chave restrita a ela em `SPECTRA_GSB_API_KEY`. [Configuração](https://developers.google.com/safe-browsing/v4/get-started)
 
 ## Configurar no Render
 
-1. Abra o serviço **Spectra** no painel do Render e entre em **Environment**.
-2. Selecione **Add Environment Variable** para cada provedor que quiser ativar. Em **Key**, coloque o nome exato da tabela. Em **Value**, cole a chave correspondente.
-3. Selecione **Save, rebuild, and deploy**. Aguarde a publicação do backend.
-4. Em **Deploys**, confirme que a revisão publicada inclui o commit `6ae2702`, que remove credenciais e URLs dos erros exibidos no laudo.
+1. Abra <https://dashboard.render.com>, entre no serviço do **Spectra** e clique em **Environment** no menu da esquerda.
+2. Clique em **Add Environment Variable** para cada chave:
+   - `SPECTRA_VT_API_KEY` → chave do VirusTotal
+   - `SPECTRA_URLHAUS_AUTH_KEY` → Auth-Key do abuse.ch
+3. Clique em **Save, rebuild, and deploy** e espere o deploy terminar.
 
-Guarde os valores nas variáveis do servidor. Mantenha as chaves fora do GitHub, do JavaScript do navegador e de capturas de tela. [Variáveis de ambiente no Render](https://render.com/docs/configure-environment-variables) · [Correção do Spectra](https://github.com/NickSantos18/Spectra_/commit/6ae2702981d6c1c62e1b405c0bb3474e79cd022b)
+O PhishTank não precisa de variável. Guarde as chaves só no Render: nunca no GitHub, no JavaScript do navegador ou em capturas de tela. [Variáveis de ambiente no Render](https://render.com/docs/configure-environment-variables)
 
 ## Confirmar que funcionou
 
-1. Abra [o estado do serviço](https://spectra-jo6j.onrender.com/api/saude) e procure o objeto `provedores`. `true` indica que o servidor carregou a chave. Se aparecer `false`, confira o nome da variável, o serviço selecionado e se o deploy terminou.
-2. Analise `https://example.com` no modo online. No laudo, abra a seção de reputação. Um resultado como **limpo**, **malicioso** ou **desconhecido** mostra que houve retorno da fonte. **Desconhecido** indica ausência de registro naquela fonte.
-3. Se aparecer **erro**, confira no laudo o código devolvido pelo provedor. Para `403`, confira as permissões da chave e a API habilitada. Para `429`, confira a cota. URLs com possíveis credenciais podem ter a consulta externa omitida para proteger seus dados.
+1. Abra <https://spectra-jo6j.onrender.com/api/saude>. Em `provedores`, `true` indica que o servidor carregou a fonte. Se aparecer `false`, confira o nome exato da variável e se o deploy terminou.
+2. Analise um link qualquer. O card **Motores de ameaça** passa a mostrar algo como `0/94` (VirusTotal), e o aviso de "verificação limitada" some quando pelo menos uma fonte responde.
+3. Se aparecer **erro** na reputação:
+   - `401`/`403` → chave errada ou sem permissão;
+   - `429` → cota do VirusTotal;
+   - `509` → limite do PhishTank.
 
-Leia o resultado de reputação junto das demais evidências do laudo. Ausência de denúncia em uma lista não confirma a segurança do endereço.
+Links que carregam senha ou token não são enviados a nenhuma fonte externa, para proteger quem está analisando.
+
+Leia o resultado de reputação junto das demais evidências do laudo. Não constar em uma lista não confirma que o endereço é seguro.

@@ -272,7 +272,7 @@ def test_estatisticas_tem_o_formato_do_dashboard(cliente):
 
 def test_saude_nao_vaza_chaves(cliente):
     corpo = cliente.get("/api/saude").json()
-    assert set(corpo["provedores"]) == {"google_safe_browsing", "virustotal", "phishtank"}
+    assert set(corpo["provedores"]) == {"google_safe_browsing", "virustotal", "phishtank", "urlhaus"}
     # Só booleanos: nunca o valor da chave.
     assert all(isinstance(v, bool) for v in corpo["provedores"].values())
 

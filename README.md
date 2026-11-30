@@ -98,7 +98,8 @@ Listas públicas de ameaça (opcionais — sem elas o provedor é ignorado):
 ```bash
 export SPECTRA_GSB_API_KEY=...        # Google Safe Browsing v4
 export SPECTRA_VT_API_KEY=...         # VirusTotal v3
-export SPECTRA_PHISHTANK_APP_KEY=...  # PhishTank
+export SPECTRA_PHISHTANK_APP_KEY=...  # PhishTank (opcional: sem chave já consulta, com limite menor)
+export SPECTRA_URLHAUS_AUTH_KEY=...   # URLhaus (abuse.ch)
 ```
 
 Acesso e banco:

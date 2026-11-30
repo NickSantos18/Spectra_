@@ -11,6 +11,7 @@ from spectra_link_guard.reputacao import (
     achados_de_reputacao,
     consultar_google_safe_browsing,
     consultar_phishtank,
+    consultar_urlhaus,
     consultar_virustotal,
 )
 
@@ -146,9 +147,88 @@ def test_phishtank_confirmado():
 
 
 def test_phishtank_fora_da_base():
+    # Lista de denúncias consultada com sucesso: não constar é resultado, não lacuna.
     handler = lambda req: httpx.Response(200, json={"results": {"in_database": False}})  # noqa: E731
     r = rodar(_chamar(handler, consultar_phishtank))
-    assert r.status is StatusReputacao.DESCONHECIDO
+    assert r.status is StatusReputacao.LIMPO
+
+
+def test_phishtank_sem_chave_consulta_sem_mandar_app_key():
+    vistos = []
+
+    def handler(request):
+        vistos.append(request.content.decode())
+        return httpx.Response(200, json={"results": {"in_database": "y", "verified": "y", "valid": "y"}})
+
+    async def chamar():
+        async with cliente_falso(handler) as cliente:
+            return await consultar_phishtank(cliente, URL, None, sem_chave=True)
+
+    r = rodar(chamar())
+    assert r.status is StatusReputacao.MALICIOSO  # 'y' em JSON vale como verdadeiro
+    assert "app_key" not in vistos[0]
+
+
+def test_phishtank_sem_chave_e_desligado_nao_acessa_rede():
+    def handler(request):  # pragma: no cover - não deve ser chamado
+        raise AssertionError("acessou a rede")
+
+    r = rodar(_chamar(handler, consultar_phishtank, chave=None))
+    assert r.status is StatusReputacao.NAO_CONFIGURADO
+
+
+def test_phishtank_valid_n_nao_vira_malicioso():
+    handler = lambda req: httpx.Response(200, json={"results": {"in_database": "y", "verified": "y", "valid": "n"}})  # noqa: E731
+    assert rodar(_chamar(handler, consultar_phishtank)).status is StatusReputacao.LIMPO
+
+
+def test_phishtank_aguardando_revisao():
+    handler = lambda req: httpx.Response(200, json={"results": {"in_database": True, "verified": False, "valid": False}})  # noqa: E731
+    assert rodar(_chamar(handler, consultar_phishtank)).status is StatusReputacao.DESCONHECIDO
+
+
+def test_phishtank_limite_de_consultas():
+    handler = lambda req: httpx.Response(509)  # noqa: E731
+    r = rodar(_chamar(handler, consultar_phishtank))
+    assert r.status is StatusReputacao.ERRO and "509" in r.mensagem
+
+
+# --------------------------------------------------------------------------- #
+# URLhaus
+# --------------------------------------------------------------------------- #
+
+
+def test_urlhaus_sem_chave_nao_acessa_rede():
+    def handler(request):  # pragma: no cover - não deve ser chamado
+        raise AssertionError("acessou a rede")
+
+    assert rodar(_chamar(handler, consultar_urlhaus, chave=None)).status is StatusReputacao.NAO_CONFIGURADO
+
+
+def test_urlhaus_url_de_malware():
+    def handler(request):
+        assert request.headers["Auth-Key"] == "chave-de-teste"
+        assert request.url.path == "/v1/url/"
+        return httpx.Response(200, json={
+            "query_status": "ok", "url_status": "online", "threat": "malware_download",
+            "tags": ["elf", "mozi"], "urlhaus_reference": "https://urlhaus.abuse.ch/url/1/",
+        })
+
+    r = rodar(_chamar(handler, consultar_urlhaus))
+    assert r.status is StatusReputacao.MALICIOSO
+    assert "malware_download" in r.categorias and r.referencia.endswith("/url/1/")
+
+
+def test_urlhaus_fora_da_base():
+    handler = lambda req: httpx.Response(200, json={"query_status": "no_results"})  # noqa: E731
+    assert rodar(_chamar(handler, consultar_urlhaus)).status is StatusReputacao.LIMPO
+
+
+def test_urlhaus_chave_recusada_nao_vaza_chave():
+    handler = lambda req: httpx.Response(401, json={"query_status": "unknown_auth_key"})  # noqa: E731
+    r = rodar(_chamar(handler, consultar_urlhaus))
+    assert r.status is StatusReputacao.ERRO
+    assert "chave-de-teste" not in (r.mensagem or "")
 
 
 # --------------------------------------------------------------------------- #

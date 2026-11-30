@@ -51,6 +51,10 @@ class ConfiguracaoLinkGuard:
     chave_gsb: str | None = None
     chave_vt: str | None = None
     chave_phishtank: str | None = None
+    chave_urlhaus: str | None = None
+    #: PhishTank aceita consulta sem chave (limite menor). Desligado na classe
+    #: para testes ficarem offline; o servidor liga via ``do_ambiente``.
+    phishtank_sem_chave: bool = False
     verificar_tls: bool = True
     verificar_reputacao: bool = True
     verificar_registro: bool = True
@@ -64,6 +68,8 @@ class ConfiguracaoLinkGuard:
             chave_gsb=os.getenv("SPECTRA_GSB_API_KEY") or None,
             chave_vt=os.getenv("SPECTRA_VT_API_KEY") or None,
             chave_phishtank=os.getenv("SPECTRA_PHISHTANK_APP_KEY") or None,
+            chave_urlhaus=os.getenv("SPECTRA_URLHAUS_AUTH_KEY") or None,
+            phishtank_sem_chave=os.getenv("SPECTRA_PHISHTANK_SEM_CHAVE", "1").strip() not in ("0", "false", "nao", "não"),
             verificar_http=os.getenv("SPECTRA_VISITA", "1").strip() not in ("0", "false", "nao", "não"),
         )
         for nome, valor in sobrescritas.items():
@@ -162,6 +168,8 @@ class LinkGuard:
                 chave_gsb=cfg.chave_gsb,
                 chave_vt=cfg.chave_vt,
                 chave_phishtank=cfg.chave_phishtank,
+                chave_urlhaus=cfg.chave_urlhaus,
+                phishtank_sem_chave=cfg.phishtank_sem_chave,
                 timeout=cfg.timeout_http,
             )
 

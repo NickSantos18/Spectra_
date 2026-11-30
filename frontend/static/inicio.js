@@ -552,7 +552,6 @@ const MOTIVOS = {
   google_vinculo_necessario: 'Já existe uma conta com este e-mail. Entre com sua senha e conecte o Google no seu perfil.',
   google_vinculo_invalido: 'Não foi possível conectar esta conta Google. Use a mesma conta de e-mail do perfil.',
   google_reautenticar: 'Entre novamente com sua senha e conecte o Google pelo perfil em até dez minutos.',
-  entre_primeiro: "Para analisar links, entre na sua conta ou cadastre-se.",
   google_indisponivel: "O login com Google não está configurado neste servidor.",
   google_cancelado: "Login com Google cancelado.",
   google_estado: "A volta do Google não confere. Tente entrar de novo.",
@@ -562,12 +561,13 @@ const MOTIVOS = {
 };
 
 const motivo = new URLSearchParams(location.search).get("erro");
+// Quem chega de uma tela protegida (?erro=entre_primeiro) vê a página inicial
+// normal, sem faixa e sem janela: o acesso só abre quando a pessoa clica em
+// "Entrar" ou "Cadastrar-se". A faixa fica só para erros do login com Google.
 if (motivo && MOTIVOS[motivo]) {
   const faixa = $("faixa-erro");
   faixa.textContent = MOTIVOS[motivo];
   faixa.hidden = false;
-  // O aviso fica na faixa; a janela de acesso só abre quando a pessoa clica
-  // em "Entrar" ou "Cadastrar-se".
 }
 
 // Quem já tem sessão não precisa ver a porta de entrada.

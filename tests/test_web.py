@@ -71,7 +71,9 @@ def test_login_so_abre_quando_pedido():
     # Vindo de uma tela protegida, a faixa avisa, mas a janela não abre sozinha.
     from pathlib import Path
     js = (Path(__file__).resolve().parents[1] / "frontend/static/inicio.js").read_text(encoding="utf-8")
-    assert 'abrirModal("entrar");\n' not in js.replace("\r\n", "\n").split("const motivo")[1]
+    trecho = js.replace("\r\n", "\n").split("const motivo")[1]
+    assert 'abrirModal("entrar");\n' not in trecho
+    assert "entre_primeiro:" not in js  # sem faixa vermelha ao voltar de tela protegida
 
 
 @pytest.mark.parametrize("rota", ["/privacidade", "/termos"])

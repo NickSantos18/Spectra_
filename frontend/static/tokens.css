@@ -48,35 +48,37 @@
   color-scheme: dark;
 }
 
-/* Tema claro. Teal, sálvia, amarelo e vermelho escurecem: como texto sobre
-   fundo claro, os tons do tema escuro ficam abaixo de 4.5:1. */
+/* Tema claro, em tons de "papel" cinza-azulado. Nada de branco puro: as
+   superfícies ficam entre 76% e 83% de luminância (antes 92% e 100%), o que
+   tira o ofuscamento sem perder contraste. Contrastes medidos contra
+   --base-2 (cartões); todo texto fica acima de 4.5:1 também em --base-3. */
 :root[data-tema="claro"] {
-  --base: #F3F6FA;            --base-rgb: 243 246 250;
-  --base-2: #FFFFFF;          --base-2-rgb: 255 255 255;
-  --base-3: #EAF0F6;          --base-3-rgb: 234 240 246;
-  --base-4: #DFE7F0;          --base-4-rgb: 223 231 240;
-  --linha: #D5DEE8;           --linha-rgb: 213 222 232;
-  --linha-forte: #BCC9D8;     --linha-forte-rgb: 188 201 216;
+  --base: #DDE3EA;            --base-rgb: 221 227 234;
+  --base-2: #E7ECF1;          --base-2-rgb: 231 236 241;
+  --base-3: #D3DAE3;          --base-3-rgb: 211 218 227;
+  --base-4: #C8D1DC;          --base-4-rgb: 200 209 220;
+  --linha: #BCC6D2;           --linha-rgb: 188 198 210;
+  --linha-forte: #A3AFBF;     --linha-forte-rgb: 163 175 191;
 
-  --texto: #0D1626;           --texto-rgb: 13 22 38;
-  --texto-2: #3A4A63;         --texto-2-rgb: 58 74 99;
-  --texto-3: #56657E;         --texto-3-rgb: 86 101 126;        /* 5.5:1 */
+  --texto: #0F1828;           --texto-rgb: 15 24 40;            /* 14.9:1 */
+  --texto-2: #2F3E55;         --texto-2-rgb: 47 62 85;          /*  9.1:1 */
+  --texto-3: #465570;         --texto-3-rgb: 70 85 112;         /*  6.3:1 */
 
-  --primaria-clara: #0B6E73;  --primaria-clara-rgb: 11 110 115; /* 6.0:1 */
-  --secundaria: #3D6E5F;      --secundaria-rgb: 61 110 95;      /* 5.4:1 */
-  --terciaria: #806500;       --terciaria-rgb: 128 101 0;       /* 5.1:1 */
-  --perigo: #C62E24;          --perigo-rgb: 198 46 36;          /* 5.1:1 */
-  --astro: #C77700;           --astro-rgb: 199 119 0;           /* sol: ícone, 3.5:1 */
+  --primaria-clara: #0A6469;  --primaria-clara-rgb: 10 100 105; /*  5.8:1 */
+  --secundaria: #335F51;      --secundaria-rgb: 51 95 81;       /*  6.1:1 */
+  --terciaria: #6B5400;       --terciaria-rgb: 107 84 0;        /*  6.1:1 */
+  --perigo: #B0261D;          --perigo-rgb: 176 38 29;          /*  5.6:1 */
+  --astro: #A86400;           --astro-rgb: 168 100 0;           /* sol: ícone, 3.9:1 */
 
-  /* atenção fica a 2.7:1 no branco: a legenda sempre traz nome e número */
-  --nivel-seguro: #0E9254;    --nivel-seguro-rgb: 14 146 84;
-  --nivel-baixo: #2663C9;     --nivel-baixo-rgb: 38 99 201;
-  --nivel-atencao: #C69612;   --nivel-atencao-rgb: 198 150 18;
-  --nivel-alto: #993F00;      --nivel-alto-rgb: 153 63 0;
-  --nivel-critico: #E22767;   --nivel-critico-rgb: 226 39 103;
+  /* marcas dos gráficos: >= 3:1 contra os cartões; a legenda sempre traz nome e número */
+  --nivel-seguro: #0B8049;    --nivel-seguro-rgb: 11 128 73;
+  --nivel-baixo: #2159B5;     --nivel-baixo-rgb: 33 89 181;
+  --nivel-atencao: #A97F0C;   --nivel-atencao-rgb: 169 127 12;
+  --nivel-alto: #8F3A00;      --nivel-alto-rgb: 143 58 0;
+  --nivel-critico: #C91F58;   --nivel-critico-rgb: 201 31 88;
 
-  --brilho-1: rgb(17 142 148 / .07);
-  --brilho-2: rgb(37 72 160 / .06);
+  --brilho-1: rgb(17 142 148 / .06);
+  --brilho-2: rgb(37 72 160 / .05);
 
   color-scheme: light;
 }
@@ -110,6 +112,9 @@
 :root[data-tema="claro"] .marca-clara{display:block}
 .spectra-logo-rodape{width:170px;height:96px!important}
 .trilho .menu{overflow-y:auto;min-height:0}
+/* Barras de rolagem no tom do tema (no claro, a nativa branca ofuscava). */
+html{scrollbar-color:var(--linha-forte) var(--base)}
+.trilho .menu{scrollbar-color:var(--linha-forte) transparent;scrollbar-width:thin}
 .glossario-lista{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
 .glossario-topico{padding:18px 0 22px;border-bottom:1px solid var(--linha-forte)}
 .glossario-topico dt{margin-top:0!important;margin-bottom:10px}

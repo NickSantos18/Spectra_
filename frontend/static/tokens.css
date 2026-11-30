@@ -48,34 +48,34 @@
   color-scheme: dark;
 }
 
-/* Tema claro, em tons de "papel" cinza-azulado. Nada de branco puro: as
-   superfícies ficam entre 76% e 83% de luminância (antes 92% e 100%), o que
-   tira o ofuscamento sem perder contraste. Contrastes medidos contra
-   --base-2 (cartões); todo texto fica acima de 4.5:1 também em --base-3. */
+/* Tema claro, em tons de "papel" cinza-azulado e sem branco: as superfícies
+   ficam entre 47% e 67% de luminância (a primeira versão ia de 92% a 100% e
+   ofuscava). Contrastes medidos contra --base-2 (cartões); todo texto fica
+   acima de 4.5:1 também em --base-3. */
 :root[data-tema="claro"] {
-  --base: #DDE3EA;            --base-rgb: 221 227 234;
-  --base-2: #E7ECF1;          --base-2-rgb: 231 236 241;
-  --base-3: #D3DAE3;          --base-3-rgb: 211 218 227;
-  --base-4: #C8D1DC;          --base-4-rgb: 200 209 220;
-  --linha: #BCC6D2;           --linha-rgb: 188 198 210;
-  --linha-forte: #A3AFBF;     --linha-forte-rgb: 163 175 191;
+  --base: #C5CDD7;            --base-rgb: 197 205 215;
+  --base-2: #CFD6DE;          --base-2-rgb: 207 214 222;
+  --base-3: #BAC3CE;          --base-3-rgb: 186 195 206;
+  --base-4: #AEB8C4;          --base-4-rgb: 174 184 196;
+  --linha: #A4AEBB;           --linha-rgb: 164 174 187;
+  --linha-forte: #8A96A6;     --linha-forte-rgb: 138 150 166;
 
-  --texto: #0F1828;           --texto-rgb: 15 24 40;            /* 14.9:1 */
-  --texto-2: #2F3E55;         --texto-2-rgb: 47 62 85;          /*  9.1:1 */
-  --texto-3: #465570;         --texto-3-rgb: 70 85 112;         /*  6.3:1 */
+  --texto: #0C1422;           --texto-rgb: 12 20 34;            /* 12.6:1 */
+  --texto-2: #26344A;         --texto-2-rgb: 38 52 74;          /*  8.6:1 */
+  --texto-3: #38465E;         --texto-3-rgb: 56 70 94;          /*  6.5:1 */
 
-  --primaria-clara: #0A6469;  --primaria-clara-rgb: 10 100 105; /*  5.8:1 */
-  --secundaria: #335F51;      --secundaria-rgb: 51 95 81;       /*  6.1:1 */
-  --terciaria: #6B5400;       --terciaria-rgb: 107 84 0;        /*  6.1:1 */
-  --perigo: #B0261D;          --perigo-rgb: 176 38 29;          /*  5.6:1 */
-  --astro: #A86400;           --astro-rgb: 168 100 0;           /* sol: ícone, 3.9:1 */
+  --primaria-clara: #064C51;  --primaria-clara-rgb: 6 76 81;    /*  6.6:1 */
+  --secundaria: #264D41;      --secundaria-rgb: 38 77 65;       /*  6.5:1 */
+  --terciaria: #544200;       --terciaria-rgb: 84 66 0;         /*  6.6:1 */
+  --perigo: #861710;          --perigo-rgb: 134 23 16;          /*  6.7:1 */
+  --astro: #8A5200;           --astro-rgb: 138 82 0;            /* sol: ícone, 4.4:1 */
 
   /* marcas dos gráficos: >= 3:1 contra os cartões; a legenda sempre traz nome e número */
-  --nivel-seguro: #0B8049;    --nivel-seguro-rgb: 11 128 73;
-  --nivel-baixo: #2159B5;     --nivel-baixo-rgb: 33 89 181;
-  --nivel-atencao: #A97F0C;   --nivel-atencao-rgb: 169 127 12;
-  --nivel-alto: #8F3A00;      --nivel-alto-rgb: 143 58 0;
-  --nivel-critico: #C91F58;   --nivel-critico-rgb: 201 31 88;
+  --nivel-seguro: #096B3C;    --nivel-seguro-rgb: 9 107 60;
+  --nivel-baixo: #1C4E9E;     --nivel-baixo-rgb: 28 78 158;
+  --nivel-atencao: #8C6908;   --nivel-atencao-rgb: 140 105 8;
+  --nivel-alto: #7A3100;      --nivel-alto-rgb: 122 49 0;
+  --nivel-critico: #AE1849;   --nivel-critico-rgb: 174 24 73;
 
   --brilho-1: rgb(17 142 148 / .06);
   --brilho-2: rgb(37 72 160 / .05);

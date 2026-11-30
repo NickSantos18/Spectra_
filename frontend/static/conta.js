@@ -229,9 +229,11 @@
       b.disabled=true;try{const r=await fetch('/api/auth/sair',{method:'POST'});if(!r.ok)throw Error('Falha ao sair');location.assign('/inicio');}
       catch{b.disabled=false;if(window.avisarToast)window.avisarToast('Não foi possível sair. Tente novamente.','erro');}
     }));
+    // Sem sessão: aparece só o botão "Entrar" — o login abre quando pedido.
+    const visitante=()=>{document.body.classList.add('com-visitante');document.querySelectorAll('[data-visitante]').forEach(n=>n.hidden=false);};
     try{
-      const resposta=await fetch('/api/auth/eu');if(!resposta.ok)return;
-      const {usuario}=await resposta.json();if(!usuario)return;
+      const resposta=await fetch('/api/auth/eu');if(!resposta.ok){visitante();return;}
+      const {usuario}=await resposta.json();if(!usuario){visitante();return;}
       document.querySelectorAll('[data-conta-nome]').forEach(n=>n.textContent=usuario.nome);
       document.querySelectorAll('[data-conta-inicial]').forEach(n=>n.textContent=usuario.nome.trim().charAt(0).toUpperCase());
       acesso.setAttribute('aria-label','Abrir perfil de '+usuario.nome);

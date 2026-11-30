@@ -53,11 +53,25 @@ def test_v2_antigo_aponta_para_o_painel(cliente):
     assert resp.headers["location"] == "/painel"
 
 
-@pytest.mark.parametrize("rota", ["/painel", "/painel/visao-geral", "/painel/historico", "/painel/aprender"])
-def test_telas_do_painel_exigem_sessao(cliente, rota):
+@pytest.mark.parametrize("rota", ["/painel/visao-geral", "/painel/historico"])
+def test_telas_com_dados_da_conta_exigem_sessao(cliente, rota):
     resp = cliente.get(rota, follow_redirects=False)
     assert resp.status_code == 303
     assert resp.headers["location"] == "/inicio?erro=entre_primeiro"
+
+
+@pytest.mark.parametrize("rota", ["/painel", "/painel/aprender"])
+def test_verificar_e_aprender_sao_abertos_a_visitantes(cliente, rota):
+    # O login só aparece quando a pessoa pede, pelo botão "Entrar".
+    resp = cliente.get(rota, follow_redirects=False)
+    assert resp.status_code == 200
+    assert 'data-visitante' in resp.text
+
+
+def test_inicio_leva_direto_a_analise_sem_login(cliente):
+    html = cliente.get("/inicio").text
+    assert 'href="/painel"' in html and "Analisar um link" in html
+    assert "pull request" not in html  # o Spectra não abre PR: nada de promessa falsa
 
 
 @pytest.mark.parametrize("rota", ["/privacidade", "/termos"])

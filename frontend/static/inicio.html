@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Spectra</title>
-<meta name="description" content="Varredura de segurança com correção assistida: o Spectra encontra a falha, explica o risco e abre o pull request.">
+<meta name="description" content="Spectra: cole um link suspeito e receba um laudo de risco de 0 a 100, explicado em português simples, antes de clicar.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,14 +144,14 @@
       <div id="apresentacao" class="inicio-apresentacao" tabindex="-1">
         <div class="inicio-apresentacao-conteudo">
           <p class="inicio-sobretitulo">Antecipe o risco.</p>
-          <h1 id="manchete" data-texto="Ache a falha antes que alguém ache." aria-label="Ache a falha antes que alguém ache.">Ache a falha antes que alguém ache.</h1>
+          <h1 id="manchete" data-texto="Descubra o golpe antes do clique." aria-label="Descubra o golpe antes do clique.">Descubra o golpe antes do clique.</h1>
           <div class="inicio-convite">
-            <p class="inicio-resumo">O Spectra varre sua aplicação, traduz cada falha em risco de negócio e entrega a correção pronta com o pull request já aberto no seu repositório.</p>
+            <p class="inicio-resumo">Cole um link suspeito. O Spectra investiga o endereço, o certificado, o domínio, as listas de ameaças e a própria página, sem executar nada, e entrega um laudo com nota de 0 a 100 explicado em português simples.</p>
             <div class="inicio-acoes">
-              <button type="button" data-abrir="cadastrar" class="inicio-botao inicio-botao-principal">Cadastrar-se <span aria-hidden="true">↗</span></button>
+              <a href="/painel" class="inicio-botao inicio-botao-principal">Analisar um link <span aria-hidden="true">↗</span></a>
               <button type="button" data-abrir="entrar" class="inicio-botao">Entrar <span aria-hidden="true">→</span></button>
             </div>
-            <p class="inicio-nota">Varredura passiva · sem instalar nada no servidor</p>
+            <p class="inicio-nota">Grátis · sem cadastro para analisar · nada é executado no seu aparelho</p>
           </div>
         </div>
       </div>
@@ -167,33 +167,34 @@
 
       <article class="bg-fundo p-7 sm:p-9">
         <i data-lucide="radar" class="h-6 w-6 text-marca-claro" aria-hidden="true"></i>
-        <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-marca-claro">Varredura</p>
-        <h2 class="mt-1 font-display text-lg font-bold">Encontra o que está exposto</h2>
-        <p class="mt-2.5 text-sm font-light leading-relaxed text-txt-2">
-          Cabeçalhos ausentes, cookie de sessão fraco, CORS permissivo, rota
-          administrativa sem autenticação. Cada achado vem com a requisição que
-          o provou.
-        </p>
+        <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-marca-claro">Perícia</p>
+            <h2 class="mt-1 font-display text-lg font-bold">Lê o link por dentro e por fora</h2>
+            <p class="mt-2.5 text-sm font-light leading-relaxed text-txt-2">
+              Estrutura do endereço, certificado TLS, idade e DNS do domínio e listas
+              públicas de ameaças como VirusTotal e PhishTank. Cada sinal vem com a
+              evidência que o provou.
+            </p>
       </article>
 
       <article class="bg-fundo p-7 sm:p-9">
-        <i data-lucide="languages" class="h-6 w-6 text-amarelo" aria-hidden="true"></i>
-        <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-amarelo">Tradução</p>
-        <h2 class="mt-1 font-display text-lg font-bold">Diz o que isso custa</h2>
-        <p class="mt-2.5 text-sm font-light leading-relaxed text-txt-2">
-          Cada falha vira uma frase que o time de negócio entende, com a faixa
-          de exposição estimada e os insumos do cálculo à vista.
-        </p>
+        <i data-lucide="scan-eye" class="h-6 w-6 text-amarelo" aria-hidden="true"></i>
+            <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-amarelo">Visita controlada</p>
+            <h2 class="mt-1 font-display text-lg font-bold">Abre a página no seu lugar</h2>
+            <p class="mt-2.5 text-sm font-light leading-relaxed text-txt-2">
+              Segue os redirecionamentos até o destino real e lê cookies, cabeçalhos
+              e formulários que pedem senha ou cartão, sem executar scripts e sem
+              enviar nada.
+            </p>
       </article>
 
       <article class="bg-fundo p-7 sm:p-9">
-        <i data-lucide="git-pull-request-arrow" class="h-6 w-6 text-sage" aria-hidden="true"></i>
-        <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-sage">Correção</p>
-        <h2 class="mt-1 font-display text-lg font-bold">Entrega o diff pronto</h2>
-        <p class="mt-2.5 text-sm font-light leading-relaxed text-txt-2">
-          O Copilot explica a falha em português, gera a correção no seu
-          framework e abre o pull request. A revisão continua sendo sua.
-        </p>
+        <i data-lucide="messages-square" class="h-6 w-6 text-sage" aria-hidden="true"></i>
+            <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-sage">Laudo</p>
+            <h2 class="mt-1 font-display text-lg font-bold">Explica em português simples</h2>
+            <p class="mt-2.5 text-sm font-light leading-relaxed text-txt-2">
+              Nota de 0 a 100 que é a soma dos sinais encontrados, um veredito em
+              uma frase e um copiloto que responde dúvidas sobre o laudo.
+            </p>
       </article>
 
     </div>
@@ -240,7 +241,7 @@
             <i data-lucide="history" class="h-5 w-5"></i>
           </span>
           <h3 class="mt-4 font-display text-[15px] font-bold">Histórico organizado</h3>
-          <p class="mt-2 text-sm font-light leading-relaxed text-txt-2">Toda verificação fica registrada, com busca e filtro, para revisar quando quiser.</p>
+          <p class="mt-2 text-sm font-light leading-relaxed text-txt-2">Com conta, toda verificação fica registrada, com busca e filtro, para revisar quando quiser.</p>
         </article>
 
         <article class="motivo-card cartao-vivo rounded-xl border border-linha bg-sup p-6" data-revelar>

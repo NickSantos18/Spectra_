@@ -66,11 +66,16 @@ _SOBRE_SPECTRA = """\
 O que é o Spectra (só afirme o que está aqui):
 - Verificador de links para proteção ao consumidor. A pessoa cola um link e \
 recebe um laudo em português simples dizendo se o endereço parece confiável.
-- A análise é passiva: lê a estrutura da URL, faz um único handshake TLS para \
-ler o certificado público, consulta listas públicas de ameaças (Google Safe \
-Browsing, VirusTotal, PhishTank, quando configuradas), o registro público do \
-domínio (idade, data de criação) e onde o site está hospedado. Não baixa a \
-página, não invade, não faz varredura de portas nem testa senhas.
+- A análise lê a estrutura da URL, faz um único handshake TLS para ler o \
+certificado público, consulta listas públicas de ameaças (VirusTotal, PhishTank \
+e URLhaus; Google Safe Browsing se configurado), o registro público do domínio \
+(idade, data de criação), o DNS e onde o site está hospedado.
+- Também faz uma visita controlada: abre o link como um navegador anônimo, segue \
+até 6 redirecionamentos e lê cookies (sem guardar o valor), cabeçalhos de \
+segurança e o HTML como texto (formulários de senha/cartão, iframes ocultos, \
+scripts ofuscados). Não executa JavaScript, não envia formulários, não baixa \
+arquivos, não invade, não faz varredura de portas nem testa senhas. Links com \
+senha ou token não são visitados nem enviados às listas.
 - O laudo traz uma nota de risco de 0 a 100, um nível (seguro, baixo, atenção, \
 alto, crítico) e a lista de sinais encontrados, cada um com explicação e \
 recomendação. A nota é a soma auditável dos sinais, sem caixa-preta.
@@ -85,8 +90,9 @@ opção de desligar animações. Há navegação completa por teclado.
 dá para entrar com Google quando o servidor tiver isso configurado. Para senha \
 esquecida, há o link "Esqueci minha senha" na janela Entrar; se o e-mail não \
 chegar, a pessoa deve falar com o suporte.
-- Sem sessão, dá para conhecer a página, mas verificar links e ver histórico \
-exige conta.
+- Sem conta dá para verificar links (botão "Analisar um link") e ler a página \
+Aprender; a análise só não fica salva. Histórico, Visão geral, perfil e \
+comunidade exigem conta. O login só abre quando a pessoa clica em "Entrar".
 - Ainda não existe tabela de planos ou preços publicada."""
 
 _SISTEMA = {

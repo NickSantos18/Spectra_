@@ -314,25 +314,25 @@ const RESPOSTAS = [
     gatilho: ["como funciona", "plataforma", "o que e o spectra", "o que e spectra", "produto", "spectra faz", "o que faz", "para que serve", "pra que serve"],
     rotulo: "Como funciona a plataforma?",
     texto:
-      "Você cola um link e o Spectra analisa sem abrir a página: a estrutura do " +
-      "endereço, o certificado, listas públicas de golpes e a idade do domínio. " +
-      "O resultado é um laudo com nota de risco de 0 a 100 e a explicação de cada " +
-      "sinal em português simples, mais o que fazer em seguida.",
+      "Você cola um link e o Spectra investiga no seu lugar: a estrutura do " +
+      "endereço, o certificado, listas públicas de golpes, a idade do domínio e " +
+      "uma visita controlada à página, sem executar nada. O resultado é um laudo " +
+      "com nota de risco de 0 a 100 e a explicação de cada sinal em português simples.",
   },
   {
     gatilho: ["preco", "custo", "quanto custa", "plano", "gratis"],
     rotulo: "Quanto custa?",
     texto:
       "Ainda não tenho a tabela de planos para te passar. Assim que ela existir, " +
-      "aparece aqui e na página. Enquanto isso, dá para criar conta e rodar a " +
-      "primeira varredura.",
+      "aparece aqui e na página. Enquanto isso, a análise de links é grátis e " +
+      "nem precisa de conta: clique em “Analisar um link”.",
   },
   {
     gatilho: ["golpe", "phishing", "suspeit", "fraude", "clonad", "link", "confiavel"],
     rotulo: "Recebi um link suspeito",
     texto:
-      "Não clique nem digite nenhum dado até conferir. Crie uma conta, cole o endereço " +
-      "em Verificar e o Spectra mostra a nota de risco e o que fazer. Desconfie de " +
+      "Não clique nem digite nenhum dado até conferir. Clique em “Analisar um link”, " +
+      "cole o endereço e o Spectra mostra a nota de risco e o que fazer. Desconfie de " +
       "pressa, prêmio fácil e endereços parecidos com os de empresas conhecidas.",
   },
   {
@@ -344,8 +344,8 @@ const RESPOSTAS = [
     gatilho: ["posso fazer", "da pra fazer", "da para fazer", "funcionalidade", "recursos"],
     rotulo: "O que posso fazer aqui?",
     texto:
-      "Com uma conta, você cola um link em Verificar e recebe um laudo com nota de risco " +
-      "e explicação em português simples. Em Visão Geral vê os números das suas análises, " +
+      "Sem conta, você cola um link em Verificar e recebe um laudo com nota de risco " +
+      "e explicação em português simples. Com conta, em Visão Geral vê os números das suas análises, " +
       "em Histórico encontra o que já verificou e em Aprender descobre como reconhecer " +
       "golpes. Explorar e Blog reúnem a comunidade, com publicações, conversas e desafios.",
   },
@@ -552,7 +552,7 @@ const MOTIVOS = {
   google_vinculo_necessario: 'Já existe uma conta com este e-mail. Entre com sua senha e conecte o Google no seu perfil.',
   google_vinculo_invalido: 'Não foi possível conectar esta conta Google. Use a mesma conta de e-mail do perfil.',
   google_reautenticar: 'Entre novamente com sua senha e conecte o Google pelo perfil em até dez minutos.',
-  entre_primeiro: "Entre na sua conta para abrir o painel.",
+  entre_primeiro: "Essa área guarda dados da sua conta. Entre ou cadastre-se para continuar.",
   google_indisponivel: "O login com Google não está configurado neste servidor.",
   google_cancelado: "Login com Google cancelado.",
   google_estado: "A volta do Google não confere. Tente entrar de novo.",
@@ -560,6 +560,14 @@ const MOTIVOS = {
   google_email_nao_verificado:
     "O Google não confirmou o e-mail desta conta. Verifique o e-mail no Google ou entre com e-mail e senha.",
 };
+
+// Login só quando pedido: o botão "Entrar" das outras páginas chega com ?acesso=.
+const acessoPedido = new URLSearchParams(location.search).get("acesso");
+if (acessoPedido === "entrar" || acessoPedido === "cadastrar") abrirModal(acessoPedido);
+// Aqui o modal está na própria página: o "Entrar" do canto abre sem recarregar.
+for (const link of document.querySelectorAll("[data-visitante]")) {
+  link.addEventListener("click", (evento) => { evento.preventDefault(); abrirModal("entrar"); });
+}
 
 const motivo = new URLSearchParams(location.search).get("erro");
 if (motivo && MOTIVOS[motivo]) {

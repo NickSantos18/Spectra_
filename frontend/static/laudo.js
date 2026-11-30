@@ -526,19 +526,25 @@ function renderVisita(r) {
   if (h.script_ofuscado) perigos.push("script ofuscado");
   if (h.minerador) perigos.push("minerador");
   paginaValor.textContent = perigos.length ? perigos[0] : forms.length ? `${forms.length} formulário${forms.length === 1 ? "" : "s"}` : "sem formulários";
-  marcarAlerta(paginaValor, perigos.length > 0, "conteúdo sensível");
+  // Página de login pedir senha é normal: o alerta só acende com risco de verdade
+  // (dados indo para terceiro ou sem criptografia, download, script ofuscado, minerador).
+  const formArriscado = forms.some((f) => (f.envia_para_terceiro || f.envio_inseguro) && (f.campos_senha || f.campos_sensiveis.length));
+  marcarAlerta(paginaValor, formArriscado || h.baixa_arquivo || h.script_ofuscado || h.minerador, "conteúdo de risco");
   $("pagina-apoio").textContent = h.baixa_arquivo
     ? `Entrega um arquivo (${h.nome_arquivo || h.tipo_conteudo || "desconhecido"}) — não foi baixado.`
     : h.titulo ? `Título: “${h.titulo}”` : "Página sem título.";
   const listaPag = $("pagina-lista");
   listaPag.replaceChildren();
   for (const f of forms.slice(0, 5)) {
+    // Pedir senha ou dado sensível só fica vermelho quando o envio é arriscado.
+    const arriscado = f.envia_para_terceiro || f.envio_inseguro;
     const tags = [etiqueta(f.metodo.toUpperCase())];
-    if (f.campos_senha) tags.push(etiqueta("senha", "ruim"));
-    for (const s of f.campos_sensiveis.slice(0, 3)) tags.push(etiqueta(s, "ruim"));
+    if (f.campos_senha) tags.push(etiqueta("senha", arriscado ? "ruim" : ""));
+    for (const s of f.campos_sensiveis.slice(0, 3)) tags.push(etiqueta(s, arriscado ? "ruim" : ""));
     if (f.envia_para_terceiro) tags.push(etiqueta(`envia p/ ${f.destino_host}`, "ruim"));
     if (f.envio_inseguro) tags.push(etiqueta("sem criptografia", "ruim"));
-    listaPag.append(itemVisita(`formulário → ${encurtar(f.acao, 40)}`, tags, f.envia_para_terceiro || f.envio_inseguro || f.campos_senha > 0));
+    if (!arriscado && (f.campos_senha || f.campos_sensiveis.length)) tags.push(etiqueta("envia ao próprio site", "ok"));
+    listaPag.append(itemVisita(`formulário → ${encurtar(f.acao, 40)}`, tags, arriscado));
   }
   if (h.scripts_externos.length) listaPag.append(itemVisita("scripts de terceiros", h.scripts_externos.slice(0, 4).map((s) => etiqueta(s)), false));
   if (h.rastreadores.length) listaPag.append(itemVisita("rastreadores", h.rastreadores.slice(0, 5).map((s) => etiqueta(s)), false));

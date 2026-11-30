@@ -33,7 +33,8 @@
 .inicio-rolar:hover{color:var(--primaria-clara)}
 .inicio-rolar svg{width:18px;height:18px}
 .inicio-traco{width:38px;height:1px;background:var(--linha-forte)}
-.inicio-indice{position:absolute;top:32px;right:78px;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;color:var(--texto-2)}
+/* Embaixo à esquerda: no canto superior ficava escondido atrás de configurações e tema. */
+.inicio-indice{position:absolute;left:40px;bottom:34px;font-family:"JetBrains Mono",monospace;font-size:.6rem;letter-spacing:.12em;color:var(--texto-2)}
 .inicio-indice>span+span{color:var(--texto-3)}
 
 /* A cena avança com a rolagem nativa, sem interceptar a roda do mouse. */
@@ -47,7 +48,7 @@
 :root[data-inicio-rolagem="on"] .inicio-ambiente{opacity:.35;transform:scale(1);transform-origin:50% 42%}
 :root[data-inicio-rolagem="on"] .inicio-portal{opacity:.2;transform:scale(1);transform-origin:50% 42%}
 :root[data-inicio-rolagem="on"] .inicio-rolar{top:auto;bottom:28px}
-:root[data-inicio-rolagem="on"] .inicio-indice{top:32px}
+:root[data-inicio-rolagem="on"] .inicio-indice{bottom:34px}
 :root[data-inicio-rolagem="on"] .inicio-rolar svg{animation:inicio-seta 2s ease-in-out infinite}
 @keyframes inicio-seta{0%,100%{transform:translateY(-3px)}50%{transform:translateY(3px)}}
 @media(max-width:599px){
@@ -59,10 +60,10 @@
   .inicio-acoes{flex-direction:column;gap:10px;margin-top:24px}
   .inicio-botao{min-height:48px;justify-content:center;gap:24px}
   .inicio-nota{font-size:.72rem;letter-spacing:.12em;margin-top:18px}
-  .inicio-indice{top:24px;right:64px;font-size:.68rem}
+  .inicio-indice{left:20px;bottom:30px;font-size:.68rem}
   .inicio-rolar{font-size:.7rem;gap:10px;min-height:44px}
   .inicio-traco{display:none}
-  :root[data-inicio-rolagem="on"] .inicio-indice{top:24px}
+  :root[data-inicio-rolagem="on"] .inicio-indice{bottom:30px}
   :root[data-inicio-rolagem="on"] .inicio-rolar{bottom:24px;left:50%;transform:translateX(-50%)}
 }
 @media(prefers-reduced-motion:reduce){:root:not([data-movimento="on"]) .inicio-rolar svg{animation:none}}

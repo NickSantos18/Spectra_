@@ -447,9 +447,10 @@ async def inicio(request: Request) -> Response:
 
 @app.get("/painel", include_in_schema=False)
 async def painel_app(request: Request) -> Response:
-    """O produto: verificar um link. Aberto a visitantes — o login só aparece
-    quando a pessoa pede (botão "Entrar"). Sem sessão a análise funciona, mas
-    não entra em histórico nenhum."""
+    """O produto: verificar um link. Exige conta; sem sessão, volta para a
+    porta de entrada (o login só abre quando a pessoa clica em Entrar)."""
+    if usuario_atual(request.cookies.get("spectra_sessao")) is None:
+        return RedirectResponse("/inicio?erro=entre_primeiro", status_code=303)
     return _pagina(
         "laudo.html", *_ATIVOS_PAINEL,
         "glossario.js", "caminhos.js", "melhorias.js", "laudo.js", menu="verificar",
@@ -509,7 +510,9 @@ async def pagina_comunidade(request: Request) -> Response:
 
 @app.get("/painel/aprender", include_in_schema=False)
 async def painel_aprender(request: Request) -> Response:
-    """Conteúdo educativo sobre phishing e leitura de URLs. Aberto a visitantes."""
+    """Conteúdo educativo sobre phishing e leitura de URLs."""
+    if usuario_atual(request.cookies.get("spectra_sessao")) is None:
+        return RedirectResponse("/inicio?erro=entre_primeiro", status_code=303)
     return _pagina("aprender.html", *_ATIVOS_PAINEL, "fundo.js", "glossario.js", menu="aprender")
 
 

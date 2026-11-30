@@ -90,9 +90,10 @@ opção de desligar animações. Há navegação completa por teclado.
 dá para entrar com Google quando o servidor tiver isso configurado. Para senha \
 esquecida, há o link "Esqueci minha senha" na janela Entrar; se o e-mail não \
 chegar, a pessoa deve falar com o suporte.
-- Sem conta dá para verificar links (botão "Analisar um link") e ler a página \
-Aprender; a análise só não fica salva. Histórico, Visão geral, perfil e \
-comunidade exigem conta. O login só abre quando a pessoa clica em "Entrar".
+- Sem conta, dá para conhecer a página inicial e conversar com este assistente. \
+Verificar links, Aprender, histórico, Visão geral, perfil e comunidade exigem \
+conta. A janela de login só abre quando a pessoa clica em "Entrar" ou \
+"Cadastrar-se".
 - Ainda não existe tabela de planos ou preços publicada."""
 
 _SISTEMA = {

@@ -4,11 +4,6 @@
 .canto-superior{position:fixed;top:var(--controles-topo);right:var(--controles-direita);z-index:65;display:flex;align-items:center;gap:6px}
 .conta-superior{box-sizing:border-box;display:flex;align-items:center;gap:4px;height:48px;padding:4px;background:var(--base-2);border:1px solid var(--linha);color:var(--texto);font-family:"Inter",system-ui,sans-serif}
 .conta-superior[hidden]{display:none!important}
-/* Visitante: o login só abre quando a pessoa pede, por este botão. */
-.conta-entrar{box-sizing:border-box;display:inline-flex;align-items:center;height:var(--controle-tamanho);padding:0 18px;border:1px solid var(--primaria);background:var(--base-2);color:var(--primaria-clara);font:600 .85rem/1 "Hanken Grotesk","Inter",system-ui,sans-serif;letter-spacing:.02em;text-decoration:none;transition:background .2s,color .2s}
-.conta-entrar:hover{background:var(--primaria);color:var(--sobre-primaria)}
-.conta-entrar:focus-visible{outline:2px solid var(--primaria-clara);outline-offset:2px}
-.conta-entrar[hidden]{display:none!important}
 /* Botão de tema: um único astro. A sombra desliza sobre o disco e faz o
    eclipse que vira lua; ao sair, o disco encolhe e os raios nascem em sequência.
    O estado vem de data-tema, aplicado antes da primeira pintura, então nada
@@ -46,10 +41,6 @@
 .com-conta[data-pagina=explorar] .explorar-nav{padding-right:var(--conta-reserva);min-height:64px}
 .com-conta>header{padding-right:var(--conta-reserva);min-height:64px}
 .com-conta>header [data-abrir]{display:none}
-/* Visitante: só o botão Entrar + configurações + tema no canto. */
-.com-visitante{--conta-reserva:236px}
-.com-visitante .corpo>.barra{padding-right:var(--conta-reserva);min-height:64px}
-.com-visitante>header{padding-right:var(--conta-reserva);min-height:64px}
 .perfil-morph{position:fixed;z-index:90;pointer-events:none;overflow:hidden;background:var(--primaria);color:var(--sobre-primaria);display:grid;place-items:center;box-shadow:0 0 0 1px var(--primaria-clara),0 0 22px rgb(var(--primaria-rgb) / .3);font-family:"Hanken Grotesk",system-ui,sans-serif;font-weight:700}
 .perfil-morph>*{width:100%;height:100%;object-fit:cover;display:grid;place-items:center}
 .perfil-morph .perfil-glifo{display:block;width:max-content;height:auto;line-height:1}
@@ -92,10 +83,6 @@ html.perfil-transicao-nativa::view-transition-old(perfil-letra),html.perfil-tran
   .com-conta[data-pagina=explorar] .explorar-nav{top:calc(56px + env(safe-area-inset-top));padding-right:6px;min-height:0}
   .com-conta[data-pagina=explorar] .conta-superior::before{content:"";position:fixed;inset:0 0 auto;height:calc(56px + env(safe-area-inset-top));z-index:-1;background:var(--base);border-bottom:1px solid var(--linha);pointer-events:none}
   .com-conta>header{padding-right:0;padding-top:calc(56px + env(safe-area-inset-top))}
-  .conta-entrar{padding:0 14px}
-  .com-visitante .topo-movel{min-height:calc(56px + env(safe-area-inset-top))}
-  .com-visitante .corpo>.barra{padding-right:var(--vao);min-height:0}
-  .com-visitante>header{padding-right:0;padding-top:calc(56px + env(safe-area-inset-top))}
 }
 /* Com o tema ao lado, a barra completa invade o logo. O avatar segue, e o link mantém o nome no rótulo. */
 @media(max-width:440px){.conta-nome-superior{display:none}.conta-acesso{padding-right:0}}

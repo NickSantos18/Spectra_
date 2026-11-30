@@ -6,10 +6,12 @@ Roteiro para explicar o Spectra a um público de cerca de 60 pessoas, do "o que 
 
 ## 0. Antes de subir ao palco (checklist)
 
-1. **Acorde o servidor 5 minutos antes.** O Render gratuito "dorme" depois de um tempo sem acesso, e a primeira visita leva perto de **1 minuto** com uma tela preta escrita "SERVICE WAKING UP". Abra https://spectra-jo6j.onrender.com antes de começar.
-2. **Confira as fontes de reputação:** https://spectra-jo6j.onrender.com/api/saude deve mostrar `"virustotal": true` e `"phishtank": true`.
-3. **Tenha os links da demonstração num bloco de notas**, nunca abertos no navegador (lista na seção 9).
-4. **Limite de uso:** cada IP pode fazer **30 análises a cada 5 minutos**, e o VirusTotal gratuito responde **4 consultas por minuto**. Se a plateia toda usar o mesmo Wi-Fi, alguns verão "Muitas análises em pouco tempo". Na demonstração, faça uma análise por vez, com uns 15 segundos entre elas.
+1. **Crie a conta de demonstração antes** e deixe-a logada: analisar links exige conta.
+2. **Acorde o servidor 5 minutos antes.** O Render gratuito "dorme" depois de um tempo sem acesso, e a primeira visita leva perto de **1 minuto** com uma tela preta escrita "SERVICE WAKING UP". Abra https://spectra-jo6j.onrender.com antes de começar.
+3. **Confira as fontes de reputação:** https://spectra-jo6j.onrender.com/api/saude deve mostrar `"virustotal": true` e `"phishtank": true`.
+4. **Tenha os links da demonstração num bloco de notas**, nunca abertos no navegador (lista na seção 9).
+5. **Contatos do rodapé ainda são de exemplo:** `(11) 99999-9999`, `@spectra.seguranca` e `contato@spectra.app` aparecem em todas as páginas. Troque pelos reais em `frontend/parciais/rodape.html` antes da apresentação, ou avise que são ilustrativos.
+6. **Limite de uso:** cada IP pode fazer **30 análises a cada 5 minutos**, e o VirusTotal gratuito responde **4 consultas por minuto**. Se a plateia toda usar o mesmo Wi-Fi, alguns verão "Muitas análises em pouco tempo". Na demonstração, faça uma análise por vez, com uns 15 segundos entre elas.
 
 ---
 
@@ -313,7 +315,7 @@ Regras:
 
 > **Nunca clique nesses links.** Cole na caixa do Spectra.
 
-1. **Página inicial** (https://spectra-jo6j.onrender.com): mostre que ela explica o produto e que **não precisa de login para analisar**. Clique em **"Analisar um link"**.
+1. **Página inicial** (https://spectra-jo6j.onrender.com): mostre que ela explica o produto e que a janela de login só abre quando se clica em **Entrar** ou **Cadastrar-se**. Entre com uma conta já criada antes da apresentação (analisar links exige conta) e abra **Verificar**.
 2. **Um site legítimo**, para mostrar que o Spectra não acusa à toa: `https://github.com/login` dá **0/100**. Mostre o painel "Visita controlada": os cookies estão com Secure e HttpOnly, e o formulário de senha envia para o próprio GitHub.
 3. **Encurtador:** `https://bit.ly/3XYZabc`. Mostre a cadeia "Destino real" revelando para onde o link leva.
 4. **Página de teste oficial:** `http://malware.wicar.org/data/eicar.com` dá **100/100** (21 motores do VirusTotal + download automático de executável). É um arquivo de teste inofensivo, criado para isso.
@@ -325,10 +327,10 @@ Regras:
 
 ## 10. O resto do site, em 1 minuto
 
-- **Sem conta:** análise de links, página Aprender (como reconhecer phishing), glossário com botões "?" no laudo.
-- **Com conta:** Histórico (busca, filtro, apagar), Visão geral (gráficos das suas análises), perfil, comunidade (Explorar, blog dos admins, curtidas, comentários, conversas) e área de administração.
+- **Sem conta:** página inicial e o assistente de dúvidas. A janela de acesso só abre quando a pessoa clica em Entrar ou Cadastrar-se.
+- **Com conta:** análise de links (Verificar), Aprender (como reconhecer phishing) com glossário, Histórico (busca, filtro, apagar), Visão geral (gráficos das suas análises), perfil, comunidade (Explorar, blog dos admins, curtidas, comentários, conversas) e área de administração.
 - **Acessibilidade:** tema claro/escuro, tamanho de fonte, alto contraste, "reduzir movimento", navegação por teclado.
-- **Privacidade:** o histórico guarda **host, domínio, nota, nível, horário e códigos dos sinais**, **nunca a URL completa**. Análise sem conta não fica salva.
+- **Privacidade:** o histórico guarda **host, domínio, nota, nível, horário e códigos dos sinais**, **nunca a URL completa**.
 
 ## 11. Segurança do próprio Spectra (para perguntas da banca)
 
@@ -361,4 +363,4 @@ Regras:
 - **"E se o site estiver fora do ar?"** As listas de reputação continuam respondendo, e o VirusTotal guarda o histórico.
 - **"Abrir o link no Spectra é perigoso para o servidor?"** Não: nada é executado, nada é baixado, cada salto é validado e redes internas são bloqueadas.
 - **"Por que um site famoso tirou nota diferente de zero?"** Pode faltar HSTS ou algum cabeçalho de segurança. Isso pesa pouco (6 pontos) e o laudo explica que é higiene, não fraude.
-- **"Vocês guardam o que eu analisei?"** Sem conta, nada. Com conta, só domínio, nota e códigos, nunca o link completo.
+- **"Vocês guardam o que eu analisei?"** Só o domínio, a nota, o nível, o horário e os códigos dos sinais, no histórico da própria conta, nunca o link completo. Dá para apagar uma análise ou todas.

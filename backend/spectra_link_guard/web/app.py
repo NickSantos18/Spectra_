@@ -43,6 +43,7 @@ from . import acessos, admin, analises, assistente, comunidade, explorar, desafi
 from .protecao import ProtecaoHTTP, NONCE
 from ..auth import protecao as protecao_auth
 from ..auth import papeis
+from ..auth import correio
 from threading import BoundedSemaphore
 
 #: O front mora fora do pacote, em frontend/. O caminho sobe de
@@ -300,6 +301,9 @@ async def saude() -> dict[str, Any]:
         "verificar_tls": cfg.verificar_tls,
         "verificar_reputacao": cfg.verificar_reputacao,
         "visita_controlada": cfg.verificar_http,
+        # Só o tipo: a URL do banco (com senha) nunca sai do servidor.
+        "banco": "postgres" if bd_auth.url_postgres() else "sqlite",
+        "email": correio.configurado(),
         # Apenas se a chave existe — o valor nunca é exposto.
         "provedores": {
             "google_safe_browsing": bool(cfg.chave_gsb),

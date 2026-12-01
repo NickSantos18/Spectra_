@@ -148,3 +148,13 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
 .autoria-bio{font-size:.78rem;color:var(--texto-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .autoria-quando{font-size:.7rem;color:var(--texto-3);margin-top:2px}
 .resposta>p{margin:8px 0 0}
+
+/* Minha conta: trocar senha, baixar dados, excluir (LGPD). */
+.conta-bloco{margin-top:22px;padding-top:18px;border-top:1px solid var(--linha)}
+.conta-bloco h3{margin:0 0 8px;font-size:1rem}
+.conta-bloco p{margin:0 0 12px;color:var(--texto-2);line-height:1.55}
+.conta-botao{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid var(--primaria);color:var(--primaria-clara);text-decoration:none;font-weight:600}
+.conta-botao:hover{background:rgb(var(--primaria-rgb) / .12)}
+.conta-botao:focus-visible{outline:2px solid var(--primaria-clara);outline-offset:2px}
+.conta-perigo h3{color:var(--perigo)}
+.conta-perigo button[type=submit]{background:var(--perigo);border-color:var(--perigo);color:var(--base)}

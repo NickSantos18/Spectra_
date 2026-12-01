@@ -70,7 +70,6 @@ def semear_do_ambiente() -> str | None:
     Devolve o e-mail promovido, ou None se não havia o que fazer.
     """
     import os
-    import sqlite3
 
     from .auth import seguranca
 
@@ -88,7 +87,7 @@ def semear_do_ambiente() -> str | None:
                 senha_hash=seguranca.gerar_hash(senha),
                 email_verificado=True,
             )
-        except sqlite3.IntegrityError:
+        except bd.ErroIntegridade:
             # corrida entre dois processos subindo juntos: o outro criou primeiro
             usuario = bd.buscar_por_email(email)
             if usuario is None:

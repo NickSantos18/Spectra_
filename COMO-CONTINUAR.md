@@ -16,7 +16,7 @@ python --version
 
 ## 2. Instalar
 
-Na pasta do projeto (`spectra 01/`):
+Na pasta do projeto (`Spectra_/`):
 
 ```bash
 python -m venv .venv
@@ -50,7 +50,7 @@ que logar de novo toda hora que reiniciar o servidor.
 python -m pytest -q
 ```
 
-Eram **193 testes**, todos offline (sem tocar rede), na última execução.
+São cerca de **430 testes**, todos offline (sem tocar a internet). Para rodá-los também num Postgres real, veja a seção Testes do README.
 
 ## 5. O que já foi feito (redesign "Spectra")
 
@@ -92,36 +92,23 @@ fundação visual, que veio depois:
 | Menu, rodapé e acessibilidade (um lugar só) | `frontend/parciais/` |
 | Histórico por usuário e estatísticas | `backend/spectra_link_guard/web/analises.py` |
 
-## 6. Pendente / em aberto
+## 6. Pendente / em aberto (atualizado em 30/11/2026)
 
-- **Logo**: a primeira proposta foi rejeitada pelo usuário e removida; ainda
-  usando o ícone placeholder (escudo simples) que já existia no projeto.
-  O usuário vai desenhar por conta própria — quando tiver o arquivo,
-  é só pedir para aplicar no cabeçalho, hero, sidebar e favicon.
-- **Contatos do rodapé são placeholder**: WhatsApp `(11) 99999-9999`,
-  Instagram `@spectra.seguranca`, e-mail `contato@spectra.app` — trocar
-  pelos reais, agora num lugar só: `web/parciais/rodape.html`.
-- **Textos de Política de Privacidade e Termos de Uso** são modelo
-  genérico — revisar com jurídico antes de publicar de verdade.
-- **Ajustes da revisão final da fundação visual que ficaram de fora**
-  (os arquivos estavam com mudanças não commitadas de outras sessões):
-  - `laudo.js`: o polígrafo e o `scrollIntoView` olham
-    `prefers-reduced-motion` em vez de `window.spectraMovimentoLigado()`;
-    o laço do polígrafo deve parar/voltar no evento `spectra:movimento` e
-    redesenhar parado no `spectra:tema`.
-  - `historico.html:66`: a frase "Guardamos só host, domínio, nota e
-    horário" está desatualizada (também guarda nível e códigos dos sinais).
-  - `visao-geral.*`: sem sinais, esconder a caixa vazia do gráfico; em falha
-    de carga, esconder `[data-com-dados]` e mostrar um estado de erro em vez
-    de "0/0/0/0%"; mesmo mapa de cores de veredito do histórico; redesenho
-    por troca de tema sem animação.
-  - `laudo.css`: `.trilho` em 600–1023 com `overflow-x: hidden` e os 84px de
-    folga em `.trilho-base` (não no contêiner); `.copiloto-caixa` ≥ 600 com
-    `env(safe-area-inset-bottom)`.
-  - `historico.js`: depois de apagar, levar o foco ao título ou contador.
-  - `app.py`: `Cache-Control: no-store` em `/painel*` e `/api/painel*`.
-  - `README.md`: a árvore de arquivos ainda fala em "histórico da sessão" e
-    não lista `analises.py`, `rotulos_sinais.py` e `parciais/`.
+Resolvido desde outubro: logo próprio, ajustes da fundação visual (laudo,
+histórico, visão geral, cache), visita controlada, reputação sem chave,
+marca colada no domínio, banco Postgres opcional, e-mail pela Brevo e as
+funções de conta da LGPD (trocar senha, baixar dados, excluir conta).
+
+Ainda em aberto:
+
+- **Configurar no Render** (precisa das contas de quem administra o site):
+  `SPECTRA_BD_URL` (Postgres no Neon ou Supabase), `SPECTRA_BREVO_API_KEY` +
+  `SPECTRA_SMTP_REMETENTE` (e-mail) e, se quiser, `SPECTRA_URLHAUS_AUTH_KEY`.
+  Passo a passo em `docs/HOSPEDAGEM.md` e `docs/CONFIGURAR-REPUTACAO.md`.
+- **Contatos do rodapé** são ilustrativos (`frontend/parciais/rodape.html`).
+- **Termos de Uso** ainda são texto modelo.
+- **Login com Google:** o botão foi removido da página inicial, mas o código
+  continua no backend (`auth/google.py`) caso se queira reativar.
 
 ## 7. Nota sobre git
 

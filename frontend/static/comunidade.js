@@ -48,6 +48,17 @@
       el('confirmar-email').hidden=eu.email_verificado||!eu.email_disponivel;
       el('confirmar-email').onclick=executar(async()=>{el('confirmar-email').disabled=true;try{const r=await api('/api/auth/verificar-email','POST');aviso(r.mensagem);}finally{el('confirmar-email').disabled=false;}});
       el('conectar-google').hidden=eu.tem_google||!eu.google_disponivel;
+      el('form-senha').onsubmit=executar(async()=>{
+        const nova=el('senha-nova').value;
+        if(nova!==el('senha-repetir').value)throw Error('A nova senha e a repetição não conferem.');
+        const r=await api('/api/auth/senha','POST',{senha_atual:el('senha-atual').value,nova_senha:nova});
+        el('form-senha').reset();aviso(r.mensagem);
+      });
+      el('form-excluir').onsubmit=executar(async()=>{
+        if(!confirm('Excluir a conta apaga todos os seus dados e não pode ser desfeito. Continuar?'))return;
+        const r=await api('/api/auth/excluir-conta','POST',{senha:el('excluir-senha').value});
+        aviso(r.mensagem);setTimeout(()=>location.assign('/inicio'),1500);
+      });
       el('google-estado').textContent=eu.tem_google?'Sua conta Google está conectada.':eu.google_disponivel?'Para conectar, use a mesma conta de e-mail do perfil. É necessário ter entrado há menos de dez minutos.':'Login com Google aguardando configuração do serviço.';
       el('perfil').hidden=false;foto=eu.foto;fotoOriginal=foto||null;el('nome').value=eu.nome;el('bio').value=eu.bio;el('email').textContent=eu.email;el('identificador').textContent=eu.id;el('ip').textContent=eu.ip;el('criado').textContent=horario(eu.criado_em);preview();
       el('publicacoes').hidden=false;el('perfil-postagens').hidden=false;el('perfil-postagens').textContent='Minhas publicações';await publicacoes();

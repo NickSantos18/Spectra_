@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import re
 from datetime import date
 from pathlib import Path
@@ -98,6 +99,7 @@ def test_remover_todas_so_apaga_as_do_dono():
     assert analises.resumo(bruno)["total"] == 1
 
 
+@pytest.mark.skipif(bool(os.getenv("SPECTRA_TESTE_PG")), reason="lê sqlite_master: específico do SQLite")
 def test_banco_ja_aberto_ganha_a_tabela_registrada_depois(monkeypatch):
     """Caminho real de atualização: a primeira conexão do processo já criou
     só usuarios/sessoes quando o esquema de analises chega."""

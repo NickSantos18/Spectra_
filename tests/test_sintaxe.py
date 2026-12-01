@@ -199,3 +199,40 @@ def test_url_invalida_gera_achado_critico():
     assert not ctx.valida
     assert achados[0].codigo == "url_invalida"
     assert achados[0].severidade is Severidade.CRITICA
+
+
+# --------------------------------------------------------------------------- #
+# Marca colada no domínio (combosquatting)
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize("url", [
+    "http://nubank-desbloqueio-pix.top/login",
+    "https://itau-atualizacao.com/",
+    "https://bradescco-segunda-via.xyz/",
+    "https://nubankpix.com/",
+    "https://correios-rastreio-taxa.com/",
+    "https://olx-pagamento-seguro.com/",
+])
+def test_marca_colada_no_dominio_e_acusada(url):
+    assert "marca_no_dominio" in codigos(url)
+
+
+@pytest.mark.parametrize("url", [
+    "https://www.itaucard.com.br/",
+    "https://caixa-de-som.com.br/",
+    "https://aovivo-tv.com/",
+    "https://loja-apple-fan.com/",
+    "https://www.nubank.com.br/",
+    "https://banco-digital.com.br/",
+    "https://github.com/login",
+])
+def test_dominios_legitimos_ou_genericos_nao_sao_acusados(url):
+    assert "marca_no_dominio" not in codigos(url)
+
+
+def test_marca_com_palavra_de_golpe_pesa_mais():
+    from spectra_link_guard.sintaxe import analisar_sintaxe
+    from spectra_link_guard.models import Severidade
+    _, achados = analisar_sintaxe("https://nubank-desbloqueio.com/")
+    assert next(a for a in achados if a.codigo == "marca_no_dominio").severidade is Severidade.ALTA

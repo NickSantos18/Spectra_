@@ -476,6 +476,59 @@ def _checar_unicode(ctx: ContextoURL) -> list[Achado]:
     return achados
 
 
+#: Marcas que também são palavras comuns: só contam junto de palavra de golpe
+#: (caixa-de-som.com.br e aovivo-tv.com não são imitação de ninguém).
+_MARCAS_PALAVRA_COMUM = {"vivo", "claro", "caixa", "apple", "steam", "google", "amazon", "inter"}
+
+
+#: Além das iscas gerais, termos que aparecem colados à marca em domínios de golpe.
+_ISCAS_DE_DOMINIO = ISCAS | {
+    "rastreio", "rastreamento", "taxa", "encomenda", "fatura", "pagamento", "cadastro",
+    "regularizar", "regularizacao", "pendencia", "bloqueio", "bloqueado", "suspenso",
+    "reembolso", "restituicao", "indenizacao", "resgatar", "oferta", "liquidacao", "cupom",
+}
+
+
+def _tem_isca(texto: str) -> bool:
+    """Palavra de golpe no texto, com ou sem hífens ("segunda-via" = "segundavia")."""
+    juntos = texto.replace("-", "")
+    return any(isca in texto or isca in juntos for isca in _ISCAS_DE_DOMINIO if len(isca) >= 3)
+
+
+def _marca_combinada_no_dominio(nome: str) -> tuple[str, str, bool] | None:
+    """Procura a marca *dentro* do nome do domínio registrável.
+
+    Devolve ``(marca, trecho encontrado, há palavra de golpe junto)`` ou ``None``.
+
+    * pedaço separado por hífen igual à marca: ``nubank-desbloqueio``;
+    * pedaço a uma letra da marca (marcas com 5+ letras): ``bradescco-segunda-via``;
+    * marca grudada no começo ou no fim, só se o resto for palavra de golpe:
+      ``nubankpix``. Sem isso, ``itaucard`` (legítimo) seria acusado.
+    """
+    if not nome or nome.isdigit():
+        return None
+    pedacos = [p for p in nome.split("-") if p]
+    for marca in MARCAS_OFICIAIS:
+        comum = marca in _MARCAS_PALAVRA_COMUM
+        if len(pedacos) > 1:
+            for i, pedaco in enumerate(pedacos):
+                igual = pedaco == marca
+                parecido = (len(marca) >= 5 and pedaco != marca
+                            and distancia_damerau_levenshtein(pedaco, marca, limite=1) == 1)
+                if igual or parecido:
+                    resto = "-".join(pedacos[:i] + pedacos[i + 1:])
+                    isca = _tem_isca(resto)
+                    if comum and not isca:
+                        continue
+                    return marca, pedaco, isca
+        if "-" not in nome and nome != marca and len(marca) >= 4:
+            for resto in (nome[len(marca):] if nome.startswith(marca) else None,
+                          nome[:-len(marca)] if nome.endswith(marca) else None):
+                if resto and _tem_isca(resto):
+                    return marca, marca, True
+    return None
+
+
 def _checar_marcas(ctx: ContextoURL) -> list[Achado]:
     """Typosquatting, homóglifos e impersonação por subdomínio."""
     achados: list[Achado] = []
@@ -547,6 +600,29 @@ def _checar_marcas(ctx: ContextoURL) -> list[Achado]:
                 evidencia={'marca':marca, 'dominio_real':registravel, 'oficiais':list(oficiais)},
             ))
             return achados
+
+    # (b2) marca colada a outras palavras no próprio domínio (combosquatting):
+    # nubank-desbloqueio-pix.top, itau-atualizacao.com, bradescco-segunda-via.xyz.
+    # É o formato mais comum de golpe no Brasil, e as regras acima não pegam:
+    # o domínio inteiro não se parece com o oficial, só um pedaço dele.
+    combinado = _marca_combinada_no_dominio(nome)
+    if combinado:
+        marca, pedaco, com_isca = combinado
+        oficiais = MARCAS_OFICIAIS[marca]
+        achados.append(Achado(
+            codigo="marca_no_dominio",
+            titulo=f"O domínio junta o nome '{marca}' com outras palavras",
+            severidade=Severidade.ALTA if com_isca else Severidade.MEDIA,
+            detalhe=(
+                f"'{registravel}' usa '{pedaco}' no próprio nome do domínio"
+                + (", junto de palavras típicas de golpe" if com_isca else "")
+                + ", mas não é um endereço oficial da marca. Golpistas registram domínios assim "
+                "para parecerem um serviço da empresa."
+            ),
+            recomendacao=f"Endereço(s) oficial(is): {', '.join(oficiais)}. Acesse digitando o endereço, nunca pelo link.",
+            evidencia={"marca": marca, "trecho": pedaco, "dominio_real": registravel, "isca": com_isca},
+        ))
+        return achados
 
     # (c) marca citada no subdomínio ou no caminho, mas o domínio é de terceiro
     contexto_texto = esqueleto_visual(".".join(ctx.subdominios) + " " + ctx.caminho)
@@ -753,7 +829,7 @@ def checklist_heuristico(ctx: ContextoURL, achados: list[Achado]) -> list[Criter
     )
 
     # 9) Imitação de marca conhecida (typosquatting, sósia visual ou marca no subdomínio)
-    imita_marca = bool(codigos & {"dominio_sosia", "typosquatting", "marca_em_subdominio", "marca_com_letra_repetida"})
+    imita_marca = bool(codigos & {"dominio_sosia", "typosquatting", "marca_em_subdominio", "marca_com_letra_repetida", "marca_no_dominio"})
     linhas.append(
         CriterioChecklist(
             codigo="imitacao_de_marca",

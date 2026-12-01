@@ -1,9 +1,21 @@
 # Spectra Link Guard
 
-Módulo de **análise passiva de risco de links**, para proteção ao consumidor.
-Recebe uma URL e devolve um laudo explicando, em português simples, por que
-aquele endereço apresenta sinais de risco e quais verificações foram possíveis.
-O resultado não comprova, sozinho, que um site seja seguro.
+Verificador de **links suspeitos** para proteção ao consumidor. Recebe uma URL
+e devolve um laudo explicando, em português simples, por que aquele endereço
+apresenta sinais de risco e quais verificações foram possíveis. O resultado não
+comprova, sozinho, que um site seja seguro.
+
+## Alterações — 30/11/2026
+
+- **Visita controlada (etapa 5):** o link é aberto como um navegador anônimo, sem executar nada: segue até 6 redirecionamentos (revalidando cada salto), lê cookies (nunca o valor), cabeçalhos de segurança e o HTML como texto (formulários de senha/cartão, iframes ocultos, scripts ofuscados, downloads). Ver [pericia-links-proximos-passos.md](docs/pericia-links-proximos-passos.md).
+- **Reputação:** PhishTank consulta sem chave; URLhaus (abuse.ch) adicionado. Guia em [CONFIGURAR-REPUTACAO.md](docs/CONFIGURAR-REPUTACAO.md).
+- **Marca colada no domínio** (`marca_no_dominio`): `nubank-desbloqueio-pix.top`, `bradescco-segunda-via.xyz`.
+- **Banco persistente:** com `SPECTRA_BD_URL` (ou `DATABASE_URL`) o Spectra usa Postgres (Supabase, Neon...) em vez do arquivo SQLite, que some a cada deploy no Render gratuito. Ver [HOSPEDAGEM.md](docs/HOSPEDAGEM.md).
+- **E-mail pela API da Brevo** (`SPECTRA_BREVO_API_KEY`), que funciona onde as portas SMTP são bloqueadas.
+- **Minha conta (LGPD):** trocar senha, baixar todos os dados (JSON) e excluir a conta, em Perfil → Acesso à conta. Política de Privacidade reescrita.
+- **Acesso:** analisar links exige conta; a janela de login só abre quando a pessoa clica em Entrar ou Cadastrar-se.
+- **Tema claro** em tons de cinza-azulado, sem branco puro, com contraste AA.
+- **Vídeo de apresentação** em [audiovisual-production/](audiovisual-production/README.md) e guia para apresentar em [APRESENTACAO-GUIA.md](docs/APRESENTACAO-GUIA.md).
 
 ## Alterações — 29/10/2026
 
@@ -43,7 +55,7 @@ Correções dos erros achados no teste exploratório (regressões em `tests/test
 
 Documentação complementar: [ativar Google e SMTP](docs/CONFIGURAR-GOOGLE.md), [correções, testes e limites conhecidos](docs/SEGURANCA-APLICADA.md), [perfil e comunidade](docs/comunidade.md) e [próximas verificações de links](docs/pericia-links-proximos-passos.md).
 
-**Validação em 29/10/2026:** 335 testes Python, nove testes JavaScript e os oito modos de `scripts/verificar_explorar.cjs` aprovados.
+**Validação em 30/11/2026:** suíte Python aprovada no SQLite e num Postgres real (ver [Testes](#testes)).
 A suíte Python emite uma advertência de depreciação do TestClient/HTTPX, sem falhas.
 
 ---
@@ -55,23 +67,28 @@ A suíte Python emite uma advertência de depreciação do TestClient/HTTPX, sem
 | Lê a estrutura da URL (offline) | Varredura de portas |
 | Um handshake TLS para ler o certificado público | Exploração de vulnerabilidades |
 | Consulta listas públicas de ameaças (leitura) | Injeção de código / payloads |
-| Explica o resultado ao usuário | Força bruta ou tentativa de autenticação |
-| — | Enumeração de diretórios / fuzzing |
-| — | Download do conteúdo da página |
+| Consulta registro do domínio (RDAP) e DNS | Força bruta ou tentativa de autenticação |
+| Visita controlada: GET anônimo, segue redirecionamentos, lê cabeçalhos, cookies e HTML como texto | Executar JavaScript, enviar formulários ou baixar arquivos |
+| Explica o resultado ao usuário | Enumeração de diretórios / fuzzing |
 
-Todo o tráfego gerado é **menor** do que o de abrir o link no navegador: um
-único handshake TLS, sem requisição HTTP, sem seguir redirecionamentos, sem
-baixar conteúdo. Esse handshake é opcional — com
-`ConfiguracaoLinkGuard(verificar_tls=False)` a análise fica 100% offline.
+O tráfego gerado equivale ao de um navegador anônimo abrindo o link, só que sem
+executar nada: um handshake TLS e, na visita controlada, um `GET` por salto de
+redirecionamento (no máximo 6, só portas 80/443 e só IPs públicos, com até
+512 KB de HTML lido). Links com senha ou token não são visitados nem enviados
+a terceiros. Tudo é opcional: `ConfiguracaoLinkGuard(verificar_tls=False,
+verificar_reputacao=False, verificar_registro=False)` deixa a análise 100%
+offline, e a visita só liga com `verificar_http=True` (no servidor, por padrão;
+`SPECTRA_VISITA=0` desliga).
 
 O escopo do analisador não inclui invasão, exploração de falhas ou obtenção de
 dados não públicos. Os dados consultados são: (a) a própria URL informada pelo
 usuário, (b) o certificado que o servidor apresenta publicamente a qualquer
-visitante e (c) vereditos já publicados por Google Safe Browsing, VirusTotal e
-PhishTank.
+visitante, (c) vereditos já publicados por VirusTotal, PhishTank, URLhaus e
+Google Safe Browsing (quando configurados), (d) registro público e DNS do
+domínio e (e) o que a página entrega a qualquer visitante anônimo.
 
 Sobre privacidade: o cache de reputação guarda o hash SHA-256 da URL consultada
-em memória por 15 minutos. A aplicação web também armazena no SQLite contas,
+em memória por 15 minutos. A aplicação web também armazena no banco (SQLite ou Postgres) contas,
 sessões, perfis, histórico de análises, mensagens, publicações e anexos. URLs
 podem conter informações sensíveis; considere isso ao registrar ou compartilhar
 um laudo. O banco e os backups locais são ignorados pelo Git.
@@ -102,9 +119,17 @@ export SPECTRA_PHISHTANK_APP_KEY=...  # PhishTank (opcional: sem chave já consu
 export SPECTRA_URLHAUS_AUTH_KEY=...   # URLhaus (abuse.ch)
 ```
 
+Visita controlada (ligada por padrão no servidor):
+
+```bash
+export SPECTRA_VISITA=0                # desliga a visita controlada
+export SPECTRA_PHISHTANK_SEM_CHAVE=0   # desliga o PhishTank sem chave
+```
+
 Acesso e banco:
 
 ```bash
+export SPECTRA_BD_URL=postgresql://...  # Postgres (produção); sem ela, usa o SQLite abaixo
 export SPECTRA_BD=dados/spectra.db    # arquivo SQLite (padrão)
 export SPECTRA_SEGREDO=...            # chave de assinatura do cookie
 export SPECTRA_COOKIE_SEGURO=1        # só em HTTPS
@@ -130,7 +155,17 @@ Web), o valor de `SPECTRA_GOOGLE_REDIRECT` precisa estar cadastrado em "URIs de
 redirecionamento autorizados", idêntico, incluindo o esquema.
 
 Para configurar primeiro no computador, siga [CONFIGURAR-GOOGLE.md](docs/CONFIGURAR-GOOGLE.md).
-O guia usa `http://127.0.0.1:8000` em desenvolvimento e explica também o SMTP.
+O guia usa `http://127.0.0.1:8000` em desenvolvimento.
+
+E-mail de acesso (confirmar e-mail e redefinir senha). Use a API da Brevo em
+hospedagens que bloqueiam SMTP (como o Render gratuito), ou SMTP comum:
+
+```bash
+export SPECTRA_SMTP_REMETENTE=seu-email@gmail.com   # remetente (verificado na Brevo)
+export SPECTRA_BREVO_API_KEY=xkeysib-...             # API da Brevo (recomendado)
+# ou, com portas SMTP liberadas:
+export SPECTRA_SMTP_HOST=smtp.exemplo.com SPECTRA_SMTP_PORTA=587 SPECTRA_SMTP_USUARIO=... SPECTRA_SMTP_SENHA=...
+```
 
 Sem chave, o provedor devolve `nao_configurado` e a análise segue com as etapas
 1 e 2. As chaves nunca aparecem no relatório nem em log.
@@ -299,17 +334,27 @@ backend/spectra_link_guard/
 ├── tls.py          etapa 2 — handshake e leitura do certificado público
 ├── reputacao.py    etapa 3 — clientes das blacklists públicas
 ├── rede.py         etapa 4 — RDAP do domínio e do IP + resolução DNS
+├── visita.py       etapa 5 — visita controlada (redirecionamentos, cookies, cabeçalhos, HTML)
+├── saida.py        saída de rede só para IPs públicos e portas permitidas (anti-SSRF)
 ├── auth/
-│   ├── bd.py         SQLite: usuários e sessões
+│   ├── bd.py         banco: SQLite ou Postgres (por bd.conexao)
+│   ├── pg.py         adaptador Postgres (traduz o dialeto do SQLite)
+│   ├── conta.py      baixar dados e excluir conta (LGPD)
+│   ├── correio.py    e-mail de acesso: API da Brevo ou SMTP
 │   ├── seguranca.py  Argon2id, migração de scrypt e assinatura do cookie
 │   ├── google.py     OAuth 2.0 (fluxo de código)
-│   └── rotas.py      /api/auth/* e /auth/google
+│   └── rotas.py      /api/auth/* (cadastro, login, senha, meus dados, excluir) e /auth/google
 ├── pontuacao.py    agregação em nota 0-100 e nível
-├── analisador.py   orquestrador (etapas 2 e 3 em paralelo)
+├── analisador.py   orquestrador (etapas 2 a 5 em paralelo)
 ├── cli.py          interface de linha de comando
 └── web/
-    ├── app.py      API FastAPI + limite por IP + histórico da sessão
-    └── static/     entrada (inicio.*) e painel (laudo.*)
+    ├── app.py      API FastAPI, páginas e limite por IP
+    ├── analises.py histórico de análises por conta (até 500)
+    ├── rotulos_sinais.py nome legível de cada sinal (gráficos)
+    └── comunidade.py, explorar.py, interacoes.py, desafios.py, admin.py ...
+frontend/
+├── static/         páginas, CSS e JS (inicio.*, laudo.*, comunidade.*, ...)
+└── parciais/       menu, rodapé, conta e acessibilidade, encaixados pelo app.py
 ```
 
 ### Etapa 1 — Validação sintática (offline)
@@ -319,6 +364,7 @@ backend/spectra_link_guard/
 | `typosquatting` | domínio a 1-2 caracteres de uma marca real (`bradosco.com.br`) |
 | `dominio_sosia` | domínio visualmente idêntico via homóglifos (`bradesc0`, `nubаnk` com "а" cirílico) |
 | `marca_em_subdominio` | marca no subdomínio, domínio de terceiro (`itau.seguranca-cliente.top`) |
+| `marca_no_dominio` | marca colada a outras palavras no próprio domínio (`nubank-desbloqueio-pix.top`) |
 | `alfabetos_misturados` | letras latinas e não latinas no mesmo host (IDN spoofing) |
 | `userinfo_no_host` | destino escondido antes do `@` |
 | `host_ip_literal` | link para IP cru |
@@ -403,8 +449,9 @@ pelo menos 80. Faixas: `seguro` 0-9, `baixo` 10-29, `atencao` 30-54, `alto`
   entregue ao usuário diz isso explicitamente.
 - A lista de marcas em `dados.py` é curada e finita — cobre as mais imitadas no
   Brasil, não o mercado inteiro.
-- Encurtadores não são resolvidos (isso exigiria uma requisição HTTP ao destino,
-  fora do escopo passivo); o link é apenas sinalizado.
+- A visita controlada não executa JavaScript: o que só aparece depois de rodar
+  scripts ou depois do login fica de fora. Sites que bloqueiam robôs ou estão
+  fora do ar aparecem como "visita sem resposta".
 - Sem `tldextract`, domínios com sufixos incomuns podem ter o domínio
   registrável calculado de forma imprecisa.
 
@@ -414,9 +461,17 @@ pelo menos 80. Faixas: `seguro` 0-9, `baixo` 10-29, `atencao` 30-54, `alto`
 python -m pytest -q
 ```
 
-190 testes, todos offline: as consultas de reputação usam `httpx.MockTransport`,
-os achados de TLS são testados com certificados simulados e a API é exercitada
-com `offline: true`. A suíte não abre nenhuma conexão de rede.
+Cerca de 430 testes, todos offline: as consultas de reputação usam
+`httpx.MockTransport`, os achados de TLS são testados com certificados
+simulados, a visita controlada usa um servidor HTTP local e a API é exercitada
+com `offline: true`. A suíte não abre nenhuma conexão com a internet.
+
+A mesma suíte roda num Postgres de verdade (esquema zerado a cada teste):
+
+```bash
+pip install pgserver   # Postgres embutido, só para testar
+SPECTRA_TESTE_PG=postgresql://... python -m pytest -q
+```
 
 ---
 

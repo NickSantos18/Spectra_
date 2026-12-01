@@ -36,14 +36,29 @@ deploy**. Na prática:
 - Com mais de uma instância do servidor, cada uma teria o seu próprio arquivo
   e os perfis não se enxergariam.
 
-Duas saídas:
+**Solução pronta: Postgres gerenciado.** Desde 30/11/2026 o Spectra fala com
+Postgres quando existe a variável `SPECTRA_BD_URL` (ou `DATABASE_URL`). O
+adaptador `backend/spectra_link_guard/auth/pg.py` traduz o SQL do SQLite na
+hora, então nenhuma consulta precisou ser reescrita, e a suíte inteira de
+testes passa num Postgres real. As tabelas são criadas sozinhas na primeira
+conexão.
 
-1. **Volume persistente** no serviço escolhido, apontando `SPECTRA_BD` para
-   dentro dele. Resolve o deploy, mas não o caso de múltiplas instâncias.
-2. **Postgres gerenciado** (Supabase, por exemplo). Resolve os dois casos.
-   É uma refatoração ampla: há 120 chamadas SQL em 12 arquivos, além de
-   sintaxe exclusiva do SQLite a reescrever (marcadores `?`,
-   `INSERT OR IGNORE`, `AUTOINCREMENT`).
+Passo a passo (Neon, gratuito e sem cartão; Supabase funciona igual):
+
+1. Crie uma conta em <https://neon.tech> e um projeto (região mais próxima do
+   Render, por exemplo `US East` se o serviço estiver em Ohio/Virginia).
+2. Em **Connection Details**, copie a *connection string* (começa com
+   `postgresql://` e termina com `?sslmode=require`).
+3. No Render, em **Environment**, crie `SPECTRA_BD_URL` com esse valor e
+   clique em **Save, rebuild, and deploy**.
+4. Abra `/api/saude`: deve aparecer `"banco": "postgres"`.
+
+No Supabase, use a string de **Connection pooling** (modo *Transaction*,
+porta 6543): o adaptador desliga *prepared statements* para funcionar
+atrás do pooler.
+
+Alternativa sem banco externo: **volume persistente** pago no serviço,
+apontando `SPECTRA_BD` para dentro dele (não resolve múltiplas instâncias).
 
 ## Variáveis de ambiente em produção
 
@@ -53,7 +68,7 @@ Obrigatórias:
 SPECTRA_SEGREDO=<string longa e aleatória>
 SPECTRA_ORIGEM_PUBLICA=https://seudominio
 SPECTRA_COOKIE_SEGURO=1
-SPECTRA_BD=<caminho no volume persistente>
+SPECTRA_BD_URL=postgresql://...   # Postgres gerenciado (recomendado)
 ```
 
 `SPECTRA_SEGREDO` assina o cookie de sessão. Se mudar, todas as sessões caem —
@@ -66,6 +81,8 @@ SPECTRA_GSB_API_KEY=          # Google Safe Browsing
 SPECTRA_VT_API_KEY=           # VirusTotal
 SPECTRA_PHISHTANK_APP_KEY=    # PhishTank (opcional: sem chave ele já consulta, com limite menor)
 SPECTRA_URLHAUS_AUTH_KEY=     # URLhaus / abuse.ch (chave gratuita em auth.abuse.ch)
+SPECTRA_SMTP_REMETENTE=       # e-mail remetente (verificado na Brevo)
+SPECTRA_BREVO_API_KEY=        # envio de e-mail pela API da Brevo (o Render gratuito bloqueia SMTP)
 GEMINI_API_KEY=               # assistente de IA (ou GROQ_API_KEY / ANTHROPIC_API_KEY)
 SPECTRA_GOOGLE_CLIENT_ID=     # login com Google
 SPECTRA_GOOGLE_CLIENT_SECRET=

@@ -61,6 +61,25 @@
     <button type="button" id="confirmar-email" hidden>Confirmar meu e-mail</button>
     <a href="/auth/google?vincular=1" id="conectar-google" hidden>Conectar minha conta Google</a>
     <p id="google-estado"></p>
+    <form id="form-senha" class="social-form conta-bloco">
+      <h3>Trocar senha</h3>
+      <label for="senha-atual">Senha atual</label><input id="senha-atual" type="password" autocomplete="current-password" maxlength="200" required>
+      <label for="senha-nova">Nova senha</label><input id="senha-nova" type="password" autocomplete="new-password" minlength="8" maxlength="200" required aria-describedby="senha-ajuda">
+      <label for="senha-repetir">Repita a nova senha</label><input id="senha-repetir" type="password" autocomplete="new-password" minlength="8" maxlength="200" required>
+      <small id="senha-ajuda">Pelo menos 8 caracteres. As outras sessões abertas serão encerradas.</small>
+      <button type="submit">Trocar senha</button>
+    </form>
+    <div class="conta-bloco">
+      <h3>Seus dados</h3>
+      <p>Baixe uma cópia de tudo o que o Spectra guarda sobre você: conta, perfil, histórico de análises, publicações, comentários, mensagens e conexões.</p>
+      <a id="baixar-dados" class="conta-botao" href="/api/auth/meus-dados" download="spectra-meus-dados.json">Baixar meus dados (JSON)</a>
+    </div>
+    <form id="form-excluir" class="social-form conta-bloco conta-perigo">
+      <h3>Excluir conta</h3>
+      <p>Apaga sua conta e tudo ligado a ela: histórico de análises, publicações, comentários, mensagens, curtidas e conexões. Não dá para desfazer.</p>
+      <label for="excluir-senha">Confirme com sua senha</label><input id="excluir-senha" type="password" autocomplete="current-password" maxlength="200" required>
+      <button type="submit">Excluir minha conta</button>
+    </form>
   </div>
 </section>
 <a id="voltar-explorar" class="voltar-explorar" href="/painel/explorar" data-voltar-explorar hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>Voltar para o Explorar</a>

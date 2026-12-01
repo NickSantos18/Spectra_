@@ -15,8 +15,8 @@ Decisões que valem registro:
 from __future__ import annotations
 
 import asyncio
+import json
 import os
-import sqlite3
 import hmac
 from datetime import datetime,timezone
 from threading import BoundedSemaphore
@@ -27,7 +27,7 @@ from fastapi import APIRouter, Cookie, HTTPException, Request, Response, Backgro
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, EmailStr, Field
 
-from . import bd, google, seguranca, protecao,fluxos,correio
+from . import bd, conta, google, papeis, seguranca, protecao, fluxos, correio
 
 router = APIRouter()
 
@@ -97,7 +97,7 @@ async def cadastrar(pedido: PedidoCadastro, request: Request, resposta: Response
         usuario = await asyncio.to_thread(
             bd.criar_usuario, nome=pedido.nome, email=pedido.email, senha_hash=senha_hash
         )
-    except sqlite3.IntegrityError:
+    except bd.ErroIntegridade:
         # E-mail repetido também conta: sem isso a rota listaria contas existentes à vontade.
         await asyncio.to_thread(protecao.registrar, request, 'cadastro')
         raise HTTPException(status_code=409, detail="Já existe uma conta com este e-mail.")
@@ -168,7 +168,7 @@ class PedidoRecuperacao(BaseModel):
 @router.post("/api/auth/recuperar", summary="Pede o link de redefinição")
 async def recuperar(pedido: PedidoRecuperacao, tarefas: BackgroundTasks) -> dict[str, str]:
     if not correio.configurado():
-        raise HTTPException(503,'Recuperação por e-mail ainda não configurada. Entre com Google, se sua conta já estiver conectada.')
+        raise HTTPException(503,'A recuperação por e-mail ainda não está configurada neste servidor.')
     tarefas.add_task(correio.solicitar,str(pedido.email).lower(),'redefinir')
     return {
         "estado": "enviado",
@@ -202,6 +202,77 @@ async def redefinir_senha(pedido: PedidoNovaSenha,resposta: Response):
         raise HTTPException(400,'Link inválido, expirado ou já utilizado.')
     resposta.delete_cookie(COOKIE_SESSAO,path='/',secure=protecao.cookie_seguro(),httponly=True,samesite='lax')
     return {'mensagem':'Senha alterada. Entre novamente; as sessões anteriores foram encerradas.'}
+
+
+# --------------------------------------------------------------------------- #
+# Minha conta: trocar senha, baixar dados e excluir (LGPD, art. 18)
+# --------------------------------------------------------------------------- #
+
+
+class PedidoTrocaSenha(BaseModel):
+    senha_atual: str = Field(min_length=1, max_length=200)
+    nova_senha: str = Field(min_length=8, max_length=200)
+
+
+class PedidoExclusao(BaseModel):
+    senha: str = Field(min_length=1, max_length=200)
+
+
+def _exigir_sessao(request: Request) -> tuple[dict[str, Any], str]:
+    bruto = request.cookies.get(COOKIE_SESSAO)
+    usuario = usuario_atual(bruto)
+    sessao_id = seguranca.abrir_assinado(bruto or "")
+    if not usuario or not sessao_id:
+        raise HTTPException(401, "Entre na sua conta.")
+    return usuario, sessao_id
+
+
+async def _confirmar_senha(request: Request, usuario: dict[str, Any], senha: str) -> None:
+    """Mesmo freio do login: errar a senha aqui conta como tentativa errada."""
+    conta = usuario["email"]
+    await asyncio.to_thread(protecao.verificar, request, 'login-erro-conta', LOGIN_ERROS_POR_CONTA, JANELA_LOGIN_S, conta=conta)
+    if not await trabalho_senha(seguranca.conferir_senha, senha, usuario["senha_hash"]):
+        await asyncio.to_thread(protecao.registrar, request, 'login-erro-conta', conta=conta)
+        raise HTTPException(403, "Senha atual incorreta.")
+
+
+@router.post("/api/auth/senha", summary="Troca a senha (exige a atual)")
+async def trocar_senha(pedido: PedidoTrocaSenha, request: Request, resposta: Response) -> dict[str, str]:
+    usuario, sessao_id = _exigir_sessao(request)
+    await _confirmar_senha(request, usuario, pedido.senha_atual)
+    if pedido.nova_senha == pedido.senha_atual:
+        raise HTTPException(422, "A nova senha precisa ser diferente da atual.")
+    novo = await trabalho_senha(seguranca.gerar_hash, pedido.nova_senha)
+    await asyncio.to_thread(bd.atualizar_senha, usuario["id"], novo)
+    # Quem roubou a senha antiga perde o acesso: as outras sessões caem.
+    await asyncio.to_thread(bd.fechar_outras_sessoes, usuario["id"], sessao_id)
+    return {"mensagem": "Senha alterada. As outras sessões abertas foram encerradas."}
+
+
+@router.get("/api/auth/meus-dados", summary="Baixa todos os dados da conta (JSON)")
+async def meus_dados(request: Request) -> Response:
+    usuario, _ = _exigir_sessao(request)
+    dados = await asyncio.to_thread(conta.exportar, usuario["id"])
+    corpo = json.dumps(dados, ensure_ascii=False, indent=2)
+    return Response(
+        corpo,
+        media_type="application/json; charset=utf-8",
+        headers={
+            "Content-Disposition": 'attachment; filename="spectra-meus-dados.json"',
+            "Cache-Control": "no-store",
+        },
+    )
+
+
+@router.post("/api/auth/excluir-conta", summary="Exclui a conta e os dados dela")
+async def excluir_conta(pedido: PedidoExclusao, request: Request, resposta: Response) -> dict[str, str]:
+    usuario, _ = _exigir_sessao(request)
+    if papeis.eh_master(usuario):
+        raise HTTPException(409, "A conta master não pode ser excluída por aqui. Transfira o papel pelo terminal do servidor antes.")
+    await _confirmar_senha(request, usuario, pedido.senha)
+    await asyncio.to_thread(conta.excluir, usuario["id"])
+    resposta.delete_cookie(COOKIE_SESSAO, path="/", secure=protecao.cookie_seguro(), httponly=True, samesite='lax')
+    return {"mensagem": "Conta excluída. Todos os seus dados foram apagados."}
 
 
 # --------------------------------------------------------------------------- #
@@ -255,14 +326,14 @@ async def google_retorno(request: Request,code: str|None=None,state: str|None=No
             (usuario and usuario['id']!=atual['id']) or (atual['google_sub'] and atual['google_sub']!=perfil['sub'])):
             return voltar('/inicio?erro=google_vinculo_invalido')
         try: await asyncio.to_thread(bd.vincular_google,atual['id'],perfil['sub'],email_verificado=True)
-        except sqlite3.IntegrityError: return voltar('/inicio?erro=google_vinculo_invalido')
+        except bd.ErroIntegridade: return voltar('/inicio?erro=google_vinculo_invalido')
         usuario=await asyncio.to_thread(bd.buscar_por_id,atual['id'])
     elif not usuario:
         existente=await asyncio.to_thread(bd.buscar_por_email,perfil['email'])
         if existente: return voltar('/inicio?erro=google_vinculo_necessario')
         try:
             usuario=await asyncio.to_thread(bd.criar_usuario,nome=perfil['nome'],email=perfil['email'],google_sub=perfil['sub'],email_verificado=True)
-        except sqlite3.IntegrityError: return voltar('/inicio?erro=google_vinculo_necessario')
+        except bd.ErroIntegridade: return voltar('/inicio?erro=google_vinculo_necessario')
     if usuario['email']!=perfil['email']: return voltar('/inicio?erro=google_vinculo_invalido')
     anterior=seguranca.abrir_assinado(request.cookies.get(COOKIE_SESSAO,''))
     if anterior: await asyncio.to_thread(bd.fechar_sessao,anterior)

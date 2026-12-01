@@ -1,9 +1,12 @@
-"""Banco de usuários e sessões (SQLite).
+"""Banco do Spectra: SQLite em arquivo ou Postgres gerenciado.
 
-Escolha deliberada: SQLite em arquivo, sem ORM. São três tabelas pequenas e
-consultas diretas — trazer SQLAlchemy aqui custaria mais do que resolve. Se o
-produto crescer para Postgres, o contrato deste módulo (as funções abaixo) é o
-que muda de implementação; o resto do código não vê SQL.
+Escolha deliberada: SQL direto, sem ORM. Todo acesso passa por ``conexao()``.
+
+* Sem configuração, usa SQLite em ``SPECTRA_BD`` (desenvolvimento e testes).
+* Com ``SPECTRA_BD_URL`` (ou ``DATABASE_URL``) = ``postgresql://...``, usa o
+  Postgres por ``auth/pg.py``, que traduz o dialeto na hora. É o modo de
+  produção em hospedagem com disco efêmero, onde o arquivo SQLite sumiria a
+  cada deploy ou reinício.
 
 TODAS as consultas usam parâmetros ligados (`?`). Nenhuma string de SQL é
 montada por concatenação — a aplicação inteira lida com entrada de terceiros.
@@ -19,8 +22,27 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Iterator
 
-#: Caminho do arquivo. Em produção, aponte para um volume persistente.
+#: Caminho do arquivo SQLite (quando não há Postgres configurado).
 CAMINHO_BD = Path(os.getenv("SPECTRA_BD", "dados/spectra.db"))
+
+
+def url_postgres() -> str | None:
+    """URL do Postgres, se configurada. Lida a cada conexão para os testes
+    poderem trocar de banco sem recarregar o módulo."""
+    url = (os.getenv("SPECTRA_BD_URL") or os.getenv("DATABASE_URL") or "").strip()
+    return url if url.startswith(("postgres://", "postgresql://")) else None
+
+
+def _erros_de_integridade() -> tuple[type[Exception], ...]:
+    try:
+        from .pg import IntegrityError as ErroPG
+    except ImportError:  # psycopg não instalado: só SQLite
+        return (sqlite3.IntegrityError,)
+    return (sqlite3.IntegrityError, ErroPG)
+
+
+#: Use ``except bd.ErroIntegridade`` (e-mail repetido etc.) nos dois bancos.
+ErroIntegridade = _erros_de_integridade()
 
 #: Quanto tempo uma sessão vale sem novo login.
 DIAS_DE_SESSAO = 14
@@ -64,8 +86,13 @@ _PRONTO = False
 
 
 @contextmanager
-def conexao() -> Iterator[sqlite3.Connection]:
+def conexao() -> Iterator[Any]:
     """Abre uma conexão por operação — simples e sem estado compartilhado."""
+    url = url_postgres()
+    if url:
+        with _conexao_postgres(url) as con:
+            yield con
+        return
     global _PRONTO
     CAMINHO_BD.parent.mkdir(parents=True, exist_ok=True)
     con = sqlite3.connect(CAMINHO_BD, timeout=10)
@@ -84,6 +111,30 @@ def conexao() -> Iterator[sqlite3.Connection]:
         raise
     finally:
         con.close()
+
+
+#: Esquema já criado em cada Postgres (por URL), neste processo.
+_PRONTO_PG: set[str] = set()
+
+
+@contextmanager
+def _conexao_postgres(url: str) -> Iterator[Any]:
+    from .pg import ConexaoPG, pool
+
+    with pool(url).connection() as bruta:
+        con = ConexaoPG(bruta)
+        chave = f"{url}#{len(_ESQUEMAS)}"
+        if chave not in _PRONTO_PG:
+            for esquema in _ESQUEMAS:
+                con.executescript(esquema)
+            con.commit()
+            _PRONTO_PG.add(chave)
+        try:
+            yield con
+            con.commit()
+        except Exception:
+            con.rollback()
+            raise
 
 
 def preparar() -> None:
@@ -137,7 +188,7 @@ def criar_usuario(
     google_sub: str | None = None,
     email_verificado: bool = False,
 ) -> dict[str, Any]:
-    """Insere o usuário. Levanta ``sqlite3.IntegrityError`` se o e-mail repetir."""
+    """Insere o usuário. Levanta um de ``ErroIntegridade`` se o e-mail repetir."""
     novo = {
         "id": uuid.uuid4().hex,
         "nome": nome.strip(),
@@ -244,6 +295,13 @@ def renovar_sessao(sessao_id: str, dias: int = DIAS_DE_SESSAO) -> bool:
 def fechar_sessao(sessao_id: str) -> None:
     with conexao() as con:
         con.execute("DELETE FROM sessoes WHERE id = ?", (sessao_id,))
+
+
+def fechar_outras_sessoes(usuario_id: str, manter: str) -> int:
+    """Encerra todas as sessões da conta, menos a atual (troca de senha)."""
+    with conexao() as con:
+        cur = con.execute("DELETE FROM sessoes WHERE usuario_id = ? AND id != ?", (usuario_id, manter))
+        return cur.rowcount
 
 
 def limpar_sessoes_vencidas() -> int:

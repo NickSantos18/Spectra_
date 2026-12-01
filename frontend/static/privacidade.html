@@ -31,44 +31,113 @@
 
 <main class="documento-conteudo">
   <h1>Política de Privacidade</h1>
-  <p class="documento-atualizado">Última atualização: <span data-ano-atual>2026</span> - texto modelo, edite em <code>web/static/privacidade.html</code></p>
+  <p class="documento-atualizado">Última atualização: 30 de novembro de 2026</p>
 
-  <p>Esta Política de Privacidade descreve como o Spectra coleta, usa e protege
-  os dados de quem usa o serviço de verificação de links. Este é um texto
-  modelo revise com um profissional jurídico antes de publicar em produção.</p>
+  <p>Esta política explica, em linguagem simples, quais dados o Spectra trata,
+  para quê, com quem eles são compartilhados e como você controla tudo isso.
+  Ela segue a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018). O Spectra
+  é um projeto acadêmico de verificação de links suspeitos; o responsável pelo
+  tratamento dos dados é a equipe do projeto.</p>
 
-  <h2>1. Dados que coletamos</h2>
+  <h2>1. Dados que tratamos</h2>
   <ul>
-    <li>Conta: nome e e-mail informados no cadastro (ou dados básicos do Google, no login social).</li>
-    <li>Uso: de cada análise feita com login, guardamos o host e o domínio do
-    link, a nota de risco, o nível do veredito, a data e a hora e os códigos dos
-    sinais de risco encontrados. A URL completa nunca é guardada, porque o
-    caminho e a query podem conter token de acesso ou dado pessoal. Análises
-    feitas sem login não são guardadas.</li>
-    <li>Perfil: biografia e foto, quando fornecidas. Nome e foto aparecem para outros membros na comunidade.</li>
-    <li>Comunidade: mensagens, artigos, tópicos e comentários são guardados no banco. Conversas privadas ficam disponíveis apenas aos participantes na interface; não possuem criptografia de ponta a ponta. Artigos, tópicos e comentários podem ser lidos por membros autenticados.</li>
-    <li>Técnicos: o endereço IP da conexão é utilizado nos limites de uso e exibido apenas ao próprio usuário no perfil. O perfil não mantém um histórico de endereços IP.</li>
+    <li><strong>Conta:</strong> nome, e-mail e senha. A senha nunca é guardada como
+    texto: fica só um resumo irreversível (hash Argon2id).</li>
+    <li><strong>Análises:</strong> de cada link que você verifica, guardamos o host,
+    o domínio, a nota de risco, o nível do veredito, os códigos dos sinais
+    encontrados e a data e hora. <strong>A URL completa nunca é guardada</strong>,
+    porque o caminho e os parâmetros podem conter tokens ou dados pessoais.</li>
+    <li><strong>Perfil e comunidade:</strong> bio e foto (se você enviar),
+    publicações, comentários, curtidas, conexões e mensagens privadas. Nome e
+    foto aparecem para outros membros. As mensagens só aparecem para os
+    participantes da conversa, mas não têm criptografia de ponta a ponta.</li>
+    <li><strong>Dados técnicos:</strong> o endereço IP é usado para os limites de
+    uso (proteção contra abuso) e guardado apenas como código irreversível
+    (hash), por até 24 horas. A contagem de acessos do site usa um código
+    diário que muda todo dia e não permite identificar a pessoa; os totais
+    agregados ficam por 90 dias.</li>
+  </ul>
+  <p><strong>O que não coletamos:</strong> não usamos cookies de rastreamento
+  nem de publicidade. O único cookie é o de sessão, necessário para manter você
+  conectado. Tema, tamanho de fonte e preferências de animação ficam só no seu
+  navegador. Na visita controlada, os valores dos cookies do site analisado
+  nunca são guardados.</p>
+
+  <h2>2. Para que usamos e com qual base legal</h2>
+  <ul>
+    <li><strong>Prestar o serviço que você pediu</strong> (conta, análises,
+    histórico, comunidade): execução do serviço (LGPD, art. 7º, V).</li>
+    <li><strong>Segurança e prevenção de abuso</strong> (limites de uso, proteção
+    de login): legítimo interesse (art. 7º, IX).</li>
+    <li><strong>E-mails de acesso</strong> (confirmar e-mail, redefinir senha):
+    execução do serviço. Não enviamos propaganda.</li>
+  </ul>
+  <p>Não vendemos, alugamos nem compartilhamos dados pessoais para marketing.</p>
+
+  <h2>3. Com quem os dados são compartilhados</h2>
+  <p>Para funcionar, o Spectra usa serviços de terceiros (operadores). Cada um
+  recebe só o necessário:</p>
+  <ul>
+    <li><strong>Listas de ameaças</strong> (VirusTotal, PhishTank e URLhaus, quando
+    ativados): recebem o <em>link</em> que você está verificando, sem o trecho
+    depois do "#", para dizer se ele já foi denunciado. Links que parecem conter
+    senha ou token <strong>não</strong> são enviados.</li>
+    <li><strong>Registro de domínios e DNS</strong> (RDAP e Cloudflare DNS): recebem
+    só o nome do domínio analisado.</li>
+    <li><strong>Visita controlada:</strong> o próprio servidor do Spectra abre o link
+    analisado; o site visitado vê o endereço do servidor, não o seu. Links com
+    senha ou token não são visitados.</li>
+    <li><strong>Assistente com IA</strong> (hoje, Google Gemini): quando você usa o
+    copiloto ou o assistente, recebe a sua pergunta e, no copiloto, o laudo que
+    está na tela. Não use o chat para enviar dados pessoais.</li>
+    <li><strong>Hospedagem e banco de dados</strong> (Render e o provedor do banco
+    configurado no servidor): guardam e processam os dados da conta.</li>
+    <li><strong>Envio de e-mail</strong> (Brevo, quando configurado): recebe seu
+    e-mail e o link de acesso.</li>
+  </ul>
+  <p>Alguns desses serviços ficam fora do Brasil (por exemplo, nos Estados
+  Unidos e na União Europeia). A transferência ocorre para executar o serviço
+  que você pediu (LGPD, art. 33, V), com fornecedores que adotam medidas de
+  segurança compatíveis.</p>
+
+  <h2>4. Por quanto tempo guardamos</h2>
+  <ul>
+    <li><strong>Conta, perfil e comunidade:</strong> enquanto a conta existir.</li>
+    <li><strong>Histórico de análises:</strong> até as 500 mais recentes por conta;
+    as mais antigas saem para dar lugar às novas.</li>
+    <li><strong>Sessões:</strong> no máximo 30 dias. <strong>Links de e-mail:</strong>
+    20 minutos e uso único. <strong>Limites de uso:</strong> 24 horas.</li>
+  </ul>
+  <p>Ao excluir a conta, apagamos na hora os dados ligados a ela. Fica apenas o
+  registro de ações administrativas, com um identificador sem nome nem e-mail,
+  para auditoria.</p>
+
+  <h2>5. Seus direitos, direto na sua conta</h2>
+  <p>A LGPD (art. 18) garante acesso, correção, portabilidade e eliminação dos
+  seus dados. No Spectra, você exerce esses direitos sozinho, em
+  <strong>Perfil → Acesso à conta</strong>:</p>
+  <ul>
+    <li><strong>Acessar e levar seus dados:</strong> botão "Baixar meus dados" (arquivo JSON com tudo o que guardamos).</li>
+    <li><strong>Corrigir:</strong> edite nome, bio e foto no perfil.</li>
+    <li><strong>Apagar o histórico:</strong> na tela Histórico, uma análise ou todas.</li>
+    <li><strong>Excluir a conta:</strong> botão "Excluir minha conta", com confirmação de senha.</li>
+    <li><strong>Trocar a senha:</strong> no mesmo quadro; as outras sessões abertas são encerradas.</li>
   </ul>
 
-  <h2>2. Como usamos os dados</h2>
-  <p>Os dados de uso alimentam o histórico da sua própria conta e os indicadores
-  do painel. Não vendemos, alugamos ou compartilhamos dados pessoais com
-  terceiros para fins de marketing.</p>
+  <h2>6. Segurança</h2>
+  <p>Senhas com Argon2id, conexão sempre criptografada (HTTPS), cookie de sessão
+  protegido (HttpOnly, SameSite), proteção contra falsificação de requisições,
+  limites contra tentativas repetidas de login e chaves de serviços guardadas só
+  no servidor. Nenhum sistema é infalível: se identificarmos um incidente que
+  possa causar risco relevante, avisaremos as pessoas afetadas.</p>
 
-  <h2>3. Por quanto tempo guardamos</h2>
-  <p>Cada conta só vê o próprio histórico. Ele fica guardado no banco de dados
-  do Spectra, com até 500 análises por conta; passando disso, as mais antigas
-  saem para dar lugar às novas. Na tela Histórico você pode apagar as análises
-  uma a uma ou todas de uma vez, e apagar a conta apaga também todas as
-  análises dela.</p>
+  <h2>7. Crianças e adolescentes</h2>
+  <p>O Spectra não é direcionado a menores de 13 anos. Adolescentes devem usar o
+  serviço com acompanhamento dos responsáveis.</p>
 
-  <h2>4. Seus direitos</h2>
-  <p>Você pode pedir a exclusão da sua conta e dos seus dados a qualquer
-  momento pelo e-mail de contato no rodapé desta página.</p>
-
-  <h2>5. Contato</h2>
-  <p>Dúvidas sobre esta política podem ser enviadas para o e-mail e WhatsApp
-  informados no rodapé.</p>
+  <h2>8. Mudanças nesta política</h2>
+  <p>Se esta política mudar, a data no topo será atualizada. Mudanças relevantes
+  serão avisadas no próprio site.</p>
 </main>
 
 <!--PARCIAL:rodape-->

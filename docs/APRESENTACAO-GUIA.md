@@ -96,12 +96,12 @@ Roda 100% offline, sem conexão nenhuma. Primeiro o endereço é **normalizado**
 | `typosquatting` | Até 2 letras de diferença do domínio oficial (distância de **Damerau-Levenshtein**: inserir, apagar, trocar ou inverter letras vizinhas). 1 letra = Crítica, 2 = Alta | Crítica/Alta |
 | `marca_com_letra_repetida` | Nome que repete letras de uma marca: `steeam.com` | Alta |
 | `marca_em_subdominio` | Nome de marca no subdomínio ou no caminho, num domínio que não é dela: `itau.seguranca-cliente.top` | Alta |
+| `marca_no_dominio` | Nome de marca colado a outras palavras no próprio domínio: `nubank-desbloqueio-pix.top`, `bradescco-segunda-via.xyz`. Com palavra de golpe junto: Alta; sem: Média | Alta/Média |
 | `palavras_isca` | 2+ palavras de golpe no endereço (login, senha, cpf, pix, boleto, desbloqueio, premio...). Média a partir de 3 | Baixa/Média |
 | `download_executavel` | O caminho termina em `.exe .apk .msi .bat .scr .js .ps1 .hta .iso`... | Alta |
 
 **Marcas monitoradas:** 35 marcas muito imitadas no Brasil, entre elas Itaú, Bradesco, Santander, Banco do Brasil, Caixa, Nubank, Inter, C6, PicPay, Mercado Pago/Livre, Magalu, Americanas, Casas Bahia, Shopee, Amazon, Correios, Receita Federal, gov.br, Serasa, Detran, INSS, iFood, OLX, Vivo, Claro, Netflix, WhatsApp, Instagram, Facebook, Google, Microsoft, Apple, Steam e Binance. O site **oficial** de cada marca nunca é acusado.
 
-> **Limite conhecido (diga se perguntarem):** o nome da marca *colado a outras palavras no próprio domínio*, como `nubank-desbloqueio-pix.top`, ainda não dispara o sinal de marca. Ele continua pegando os outros sinais (TLD de risco, palavras-isca, sem HTTPS) e a nota fica em "Alto", não "Crítico".
 
 ### A checklist de 11 critérios
 
@@ -330,6 +330,7 @@ Regras:
 - **Sem conta:** página inicial e o assistente de dúvidas. A janela de acesso só abre quando a pessoa clica em Entrar ou Cadastrar-se.
 - **Com conta:** análise de links (Verificar), Aprender (como reconhecer phishing) com glossário, Histórico (busca, filtro, apagar), Visão geral (gráficos das suas análises), perfil, comunidade (Explorar, blog dos admins, curtidas, comentários, conversas) e área de administração.
 - **Acessibilidade:** tema claro/escuro, tamanho de fonte, alto contraste, "reduzir movimento", navegação por teclado.
+- **Minha conta (LGPD):** em Perfil → Acesso à conta, a pessoa troca a senha, baixa todos os seus dados (JSON) e exclui a conta sozinha.
 - **Privacidade:** o histórico guarda **host, domínio, nota, nível, horário e códigos dos sinais**, **nunca a URL completa**.
 
 ## 11. Segurança do próprio Spectra (para perguntas da banca)
@@ -339,7 +340,7 @@ Regras:
 - **CSP com nonce** (só scripts autorizados rodam), validação de origem contra **CSRF**, limites de tamanho de requisição e de tentativas de login (8 por conta e 30 por IP em 10 minutos).
 - Anti-SSRF na saída de rede (seção 7).
 - **Chaves de API só em variáveis de ambiente do servidor**, nunca no navegador nem no GitHub. Mensagens de erro não exibem chaves nem URLs.
-- **401 testes automatizados**, todos sem acessar a internet.
+- **Cerca de 430 testes automatizados**, todos sem acessar a internet, rodando tanto no SQLite quanto num Postgres real.
 
 ## 12. Tecnologias
 
@@ -352,7 +353,7 @@ Regras:
 
 1. **"Sem sinais" ≠ seguro.** Golpe novo, com certificado válido e ainda não denunciado, pode passar com nota baixa. O laudo avisa isso.
 2. A visita **não executa JavaScript**: o que só aparece depois de rodar scripts ou depois do login fica de fora. Isso é escolha de segurança.
-3. **Marca colada a outras palavras no domínio** (`nubank-desbloqueio-pix.top`) ainda não dispara o sinal de marca.
+3. A lista de marcas monitoradas é finita (35 marcas): uma marca fora dela não dispara os sinais de imitação.
 4. Sites que bloqueiam robôs ou estão fora do ar aparecem como "Visita controlada sem resposta".
 5. As cotas gratuitas (VirusTotal: 4/min e 500/dia) limitam o uso em massa.
 6. O Spectra **não testa invasão** (SQL injection, XSS, senhas): isso exige autorização do dono do site e é outro tipo de ferramenta. Pela **Lei 12.737/2012 (art. 154-A do Código Penal)**, invadir dispositivo sem autorização é crime, e o Spectra foi desenhado para ficar do lado certo dessa linha.

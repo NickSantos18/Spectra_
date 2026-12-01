@@ -28,6 +28,7 @@ ROTULOS_SINAIS: dict[str, str] = {
     "typosquatting": "Typosquatting",
     "marca_com_letra_repetida": "Nome parecido com marca conhecida",
     "marca_em_subdominio": "Marca em domínio de terceiro",
+    "marca_no_dominio": "Marca colada no domínio",
     "palavras_isca": "Palavras típicas de golpe",
     "download_executavel": "Download de executável",
     # TLS

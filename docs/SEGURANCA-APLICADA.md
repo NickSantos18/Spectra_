@@ -47,8 +47,8 @@ Para cumprir a CSP, o Tailwind da entrada passou a ser compilado em CSS local. O
 ## Ativações pendentes
 
 1. Criar o cliente OAuth no Google Cloud e preencher as credenciais no `.env`, conforme [CONFIGURAR-GOOGLE.md](CONFIGURAR-GOOGLE.md). Até lá, o login Google fica indisponível e explica o motivo.
-2. Configurar um provedor SMTP para confirmação e recuperação por e-mail. Contas verificadas pelo Google não dependem do SMTP para entrar.
-3. Antes da publicação, configurar domínio e HTTPS, proxy confiável, volume persistente, backup externo e segredos no servidor. O `.env` e o banco local não devem ser publicados.
+2. Configurar o envio de e-mail (API da Brevo com `SPECTRA_BREVO_API_KEY`, ou SMTP) para confirmação e recuperação de senha.
+3. Antes da publicação, configurar domínio e HTTPS, proxy confiável, banco persistente (`SPECTRA_BD_URL` com Postgres gerenciado), backup e segredos no servidor. O `.env` e o banco local não devem ser publicados.
 
 ## Limites que continuam relevantes
 

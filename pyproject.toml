@@ -13,7 +13,8 @@ dependencies = ["httpx>=0.27"]
 # tldextract usa a Public Suffix List real; sem ele o módulo cai numa tabela embutida.
 # cryptography permite ler o certificado mesmo quando a cadeia não valida.
 extras = ["tldextract>=5.1", "cryptography>=42.0"]
-web = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "pydantic[email]>=2.9", "argon2-cffi>=25.1", "Pillow>=13.0", "google-auth[requests]>=2.40"]
+# psycopg: Postgres em produção (SPECTRA_BD_URL); sem a variável, o banco é SQLite.
+web = ["fastapi>=0.115", "uvicorn[standard]>=0.30", "pydantic[email]>=2.9", "argon2-cffi>=25.1", "Pillow>=13.0", "google-auth[requests]>=2.40", "psycopg[binary]>=3.2", "psycopg-pool>=3.2"]
 # Assistente com IA nos chats; sem ele (ou sem chave), os chats usam respostas por regra.
 ia = ["anthropic>=1.12"]
 # pytest-cov mede cobertura de linhas: python -m pytest --cov=spectra_link_guard

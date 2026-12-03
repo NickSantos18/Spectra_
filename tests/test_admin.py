@@ -84,7 +84,9 @@ def test_lista_traz_papel_do_autor():
     assert adm.post("/api/comunidade/blog", json=POST).status_code == 201
     assert membro.post("/api/comunidade/forum", json=POST).status_code == 201
     feed = membro.get("/api/comunidade/explorar").json()
-    assert {p["tipo"]: p["autor_papel"] for p in feed} == {"blog": "admin", "forum": "membro"}
+    assert {p["tipo"]: p["autor_papel"] for p in feed} == {"forum": "membro"}  # blog fica só no Blog
+    blog = membro.get("/api/comunidade/blog").json()
+    assert [p["autor_papel"] for p in blog] == ["admin"]
 
 
 def test_admin_exclui_publicacao_de_membro():

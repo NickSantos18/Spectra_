@@ -277,6 +277,38 @@ export const CartaoCena: React.FC<{ cena: Cena; f: number; dur: number }> = ({ c
           </div>
         </Cartao>
       );
+    case "qr": {
+      // QR Code ilustrativo (padrão fixo, não aponta para lugar nenhum).
+      const n = 21;
+      const celula = (x: number, y: number) => {
+        const canto = (cx: number, cy: number) => x >= cx && x < cx + 7 && y >= cy && y < cy + 7;
+        if (canto(0, 0) || canto(n - 7, 0) || canto(0, n - 7)) {
+          const lx = x < 7 ? x : x - (n - 7), ly = y < 7 ? y : y - (n - 7);
+          const borda = lx === 0 || lx === 6 || ly === 0 || ly === 6;
+          const miolo = lx >= 2 && lx <= 4 && ly >= 2 && ly <= 4;
+          return borda || miolo;
+        }
+        return ((x * 7 + y * 13 + x * y) % 5) < 2;
+      };
+      return (
+        <Cartao f={f} rotulo={cena.legenda} corRotulo="#FF4438">
+          <div style={{ display: "flex", alignItems: "center", gap: 40 }}>
+            <div style={{ position: "relative", padding: 18, background: "#fff", borderRadius: 16, transform: "rotate(-4deg)",
+              boxShadow: "0 0 0 6px #FF4438, 0 20px 40px rgba(0,0,0,.5)" }}>
+              <div style={{ display: "grid", gridTemplateColumns: `repeat(${n}, 14px)` }}>
+                {Array.from({ length: n * n }).map((_, i) => (
+                  <div key={i} style={{ width: 14, height: 14, background: celula(i % n, Math.floor(i / n)) ? "#0B0B10" : "#fff" }} />
+                ))}
+              </div>
+            </div>
+            <div>
+              <div style={{ fontFamily: CORPO, fontSize: 30, color: COR.texto2 }}>abre:</div>
+              <div style={{ fontFamily: MONO, fontSize: 36, color: "#FF6A60", wordBreak: "break-all", marginTop: 6 }}>{cena.url}</div>
+            </div>
+          </div>
+        </Cartao>
+      );
+    }
     default:
       return null;
   }

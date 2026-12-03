@@ -1,0 +1,65 @@
+{
+  "_sobre": "10 publicações de cibersegurança para o feed (Explorar). 'imagem' descreve a arte gerada por src/reels/Card.tsx (1080x1350). 'titulo' e 'texto' vão para a publicação.",
+  "posts": [
+    {
+      "id": "feed-01-pix-falso",
+      "imagem": { "titulo": "PIX FALSO", "golpista": true, "cena": { "tipo": "sms", "remetente": "PIX-RECEBIDO", "mensagem": "Você recebeu R$ 1.250,00. Para liberar, confirme seus dados em pix-liberar-valor.top" } },
+      "titulo": "Recebeu um Pix que precisa ser \"liberado\"? É golpe",
+      "texto": "Pix de verdade cai na conta na hora, sem precisar confirmar nada. Se chegou SMS, e-mail ou WhatsApp dizendo que você recebeu um valor e precisa clicar num link para \"liberar\", é golpe: o link leva a uma página falsa que pede seus dados ou cobra uma \"taxa de liberação\".\n\nO que fazer:\n- Confira o saldo direto no aplicativo do seu banco, nunca pelo link.\n- Desconfie de comprovante enviado por foto: comprovante não é dinheiro na conta.\n- Na dúvida, cole o link no Spectra antes de abrir.\n\n#Pix #golpe #segurança"
+    },
+    {
+      "id": "feed-02-whatsapp-clonado",
+      "imagem": { "titulo": "WHATSAPP CLONADO?", "golpista": false, "cena": { "tipo": "fichas", "cor": "seguro", "itens": ["Configurações", "Conta", "Confirmação em duas etapas"] } },
+      "titulo": "Proteja seu WhatsApp em 1 minuto: confirmação em duas etapas",
+      "texto": "O golpe do WhatsApp clonado começa com um pedido inocente: \"te mandei um código por engano, pode me passar?\". Esse código é o que o golpista precisa para entrar na sua conta e pedir dinheiro aos seus contatos.\n\nComo se proteger:\n- Nunca passe códigos que chegam por SMS, para ninguém.\n- Ative agora: Configurações > Conta > Confirmação em duas etapas. Crie um PIN de 6 dígitos e cadastre um e-mail.\n- Se um amigo pedir dinheiro por mensagem, ligue para ele antes de transferir.\n\n#WhatsApp #golpe #duasetapas"
+    },
+    {
+      "id": "feed-03-senha-fraca",
+      "imagem": { "titulo": "SENHA FRACA", "golpista": true, "cena": { "tipo": "fichas", "cor": "perigo", "itens": ["123456", "nome + ano de nascimento", "a mesma senha em tudo"] } },
+      "titulo": "Sua senha aguenta quanto tempo? Os 3 erros mais comuns",
+      "texto": "Senhas como 123456, seu nome com o ano de nascimento ou a mesma senha em todos os sites caem em segundos. E quando um site vaza, o golpista testa essa senha em todos os outros.\n\nO jeito certo:\n- Use frases longas: \"cafe-quente-na-varanda-azul\" é forte e fácil de lembrar.\n- Uma senha diferente para cada conta importante (e-mail, banco, redes).\n- Um gerenciador de senhas guarda tudo por você.\n- Comece trocando a senha do seu e-mail: é ele que recupera todas as outras.\n\n#senhas #segurança #dicas"
+    },
+    {
+      "id": "feed-04-duas-etapas",
+      "imagem": { "titulo": "DUAS ETAPAS", "golpista": false, "cena": { "tipo": "fichas", "cor": "seguro", "itens": ["app autenticador", "chave de segurança", "SMS (último caso)"] } },
+      "titulo": "Verificação em duas etapas: a camada que segura até senha vazada",
+      "texto": "Com a verificação em duas etapas, além da senha o site pede uma segunda prova de que é você. Mesmo que sua senha vaze, o golpista para nessa porta.\n\nDa mais forte para a mais fraca:\n1. Chave de segurança física ou passkey.\n2. Aplicativo autenticador (Google Authenticator, Microsoft Authenticator).\n3. SMS: melhor do que nada, mas pode ser desviado em golpes de troca de chip.\n\nAtive primeiro no e-mail, no banco e nas redes sociais.\n\n#2FA #segurança #contas"
+    },
+    {
+      "id": "feed-05-falso-suporte",
+      "imagem": { "titulo": "FALSO SUPORTE", "golpista": true, "cena": { "tipo": "ligacao", "nome": "Suporte Técnico", "numero": "0800 ••• ••••" } },
+      "titulo": "\"Instala esse app para eu resolver pra você\": o golpe do falso suporte",
+      "texto": "Alguém liga dizendo ser do banco, da operadora ou do suporte do computador e pede para você instalar um aplicativo de acesso remoto (AnyDesk, TeamViewer e parecidos) para \"resolver um problema\". Com ele, o golpista vê e controla sua tela, inclusive o aplicativo do banco.\n\nRegra de ouro:\n- Banco nenhum pede para instalar aplicativo de acesso remoto.\n- Desligue e ligue você mesmo para o número oficial, que está no verso do cartão.\n- Se já instalou, desinstale, desligue a internet e avise o banco.\n\n#golpe #acessoremoto #banco"
+    },
+    {
+      "id": "feed-06-wifi-publico",
+      "imagem": { "titulo": "WI-FI PÚBLICO", "golpista": true, "cena": { "tipo": "fichas", "cor": "atencao", "itens": ["Wi-Fi grátis e aberto", "sem senha", "nome parecido com o do local"] } },
+      "titulo": "Wi-Fi grátis no shopping ou no aeroporto: use com cuidado",
+      "texto": "Redes abertas, sem senha, são práticas, mas qualquer pessoa pode criar uma rede com o nome \"Aeroporto_Gratis\" e observar o que passa por ela.\n\nComo usar com mais segurança:\n- Confirme com o local o nome exato da rede oficial.\n- Evite entrar no banco ou fazer compras numa rede pública; prefira os dados do celular.\n- Confira o cadeado e o endereço do site antes de digitar senhas.\n- Desative a conexão automática a redes abertas.\n\n#wifi #privacidade #segurança"
+    },
+    {
+      "id": "feed-07-qr-code-falso",
+      "imagem": { "titulo": "QR CODE FALSO", "golpista": true, "cena": { "tipo": "qr", "url": "estacionamento-pague.click", "legenda": "adesivo colado por cima" } },
+      "titulo": "QR Code também pode ser golpe: confira antes de pagar",
+      "texto": "Golpistas colam adesivos com QR Code falso por cima do verdadeiro em estacionamentos, cardápios e cobranças. Ao ler, você cai numa página falsa ou paga um Pix para a pessoa errada.\n\nAntes de confirmar:\n- Veja o endereço que o QR abre: ele é do estabelecimento?\n- No Pix, confira o nome de quem vai receber antes de pagar.\n- Desconfie de adesivo torto, colado por cima ou com cara de improvisado.\n- Na dúvida, copie o link do QR e passe no Spectra.\n\n#QRCode #Pix #golpe"
+    },
+    {
+      "id": "feed-08-loja-falsa",
+      "imagem": { "titulo": "LOJA FALSA", "golpista": true, "cena": { "tipo": "url", "url": "iphone-relampago.shop", "marca": "iphone", "rotulo": "preço bom demais" } },
+      "titulo": "Preço bom demais? Como reconhecer uma loja falsa",
+      "texto": "Celular pela metade do preço, anúncio patrocinado, contagem regressiva e pagamento só por Pix: é a receita da loja falsa. O site some depois de alguns dias e o produto nunca chega.\n\nSinais de alerta:\n- Endereço estranho, com o nome do produto colado (iphone-relampago.shop).\n- Domínio criado há poucos dias e sem CNPJ ou endereço de verdade.\n- Só aceita Pix ou transferência, sem cartão nem boleto.\n\nO Spectra mostra a idade do domínio e se ele já foi denunciado. Confira antes de comprar.\n\n#compraonline #lojafalsa #golpe"
+    },
+    {
+      "id": "feed-09-atualize",
+      "imagem": { "titulo": "ATUALIZE", "golpista": false, "cena": { "tipo": "fichas", "cor": "seguro", "itens": ["sistema do celular", "aplicativos", "navegador"] } },
+      "titulo": "Aquela atualização que você adia também é segurança",
+      "texto": "Boa parte das atualizações corrige falhas que criminosos já sabem explorar. Celular e computador desatualizados são porta aberta.\n\nHábitos simples:\n- Ative a atualização automática do sistema e dos aplicativos.\n- Mantenha o navegador sempre na versão mais nova.\n- Baixe aplicativos só da loja oficial (Play Store ou App Store).\n- Desinstale os aplicativos que você não usa mais.\n\n#atualizações #celular #segurança"
+    },
+    {
+      "id": "feed-10-vazamento",
+      "imagem": { "titulo": "VAZOU?", "golpista": true, "cena": { "tipo": "vazamento", "itens": ["e-mail", "senha", "CPF"] } },
+      "titulo": "Seus dados vazaram? O que fazer agora, passo a passo",
+      "texto": "Vazamentos acontecem o tempo todo, e o risco vem depois: golpes usando seus dados reais para parecerem confiáveis.\n\nPasso a passo:\n1. Troque a senha da conta que vazou e de todas onde você usava a mesma.\n2. Ative a verificação em duas etapas.\n3. Desconfie de contatos que citam seus dados (\"confirme seu CPF\"): ter seus dados não prova que é a empresa.\n4. Consulte se seu e-mail aparece em vazamentos no site Have I Been Pwned.\n5. Acompanhe extratos e o Registrato do Banco Central.\n\n#vazamento #LGPD #segurança"
+    }
+  ]
+}

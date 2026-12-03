@@ -97,7 +97,8 @@ def test_explorar_agrega_posts_e_estado_seguindo():
     for tipo in ('blog','forum'):
         assert autor.post('/api/comunidade/'+tipo, json={'titulo':'Publicação de teste','texto':'Conteúdo para explorar e seguir autores.'}).status_code == 201
     feed = leitor.get('/api/comunidade/explorar').json()
-    assert {p['tipo'] for p in feed} == {'blog','forum'}
+    assert {p['tipo'] for p in feed} == {'forum'}  # os posts do blog ficam só no Blog
+    assert {p['tipo'] for p in leitor.get('/api/comunidade/explorar?autor='+aid).json()} == {'blog','forum'}  # no perfil, tudo
     assert all(not p['seguindo'] for p in feed)
     assert leitor.post('/api/usuarios/'+aid+'/seguir').status_code == 200
     assert leitor.post('/api/usuarios/'+aid+'/seguir').status_code == 200

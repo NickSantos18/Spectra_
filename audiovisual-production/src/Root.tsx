@@ -4,6 +4,7 @@ import { Spectra } from "./compositions/Spectra";
 import { ALTURA, DURACAO_SEGUNDOS, FPS, LARGURA } from "./config.mjs";
 import { Reel } from "./reels/Reel";
 import { Avatar } from "./reels/Avatar";
+import { Card, POSTS_FEED } from "./reels/Card";
 import { REELS, linhaDoTempo } from "./reels/dados";
 
 export const Raiz: React.FC = () => (
@@ -19,6 +20,11 @@ export const Raiz: React.FC = () => (
     {/* Avatar do assistente no site (frontend/static/mascote-spec*.png). */}
     <Composition id="mascote-avatar" component={Avatar} defaultProps={{ falando: false }} durationInFrames={1} fps={FPS} width={512} height={512} />
     <Composition id="mascote-avatar-falando" component={Avatar} defaultProps={{ falando: true }} durationInFrames={1} fps={FPS} width={512} height={512} />
+    {/* Artes das publicações do feed (reels/posts-feed.json). */}
+    {POSTS_FEED.map((post, i) => (
+      <Composition key={post.id} id={post.id} component={Card} defaultProps={{ post, numero: i + 1 }}
+        durationInFrames={1} fps={FPS} width={1080} height={1350} />
+    ))}
     {/* Reels verticais de cibersegurança para o blog (ver reels/roteiros.json). */}
     {REELS.map((dados) => (
       <Composition

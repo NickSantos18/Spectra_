@@ -1265,3 +1265,13 @@ button.gaveta-item { border: 0; }
 .interruptor:hover { border-color: var(--linha-forte); color: var(--texto-2); }
 .interruptor:focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
 .interruptor[aria-pressed="true"] { color: var(--primaria-clara); border-color: rgb(var(--primaria-rgb) / .4); }
+
+/* O canto da conta (nome, avisos, sair, ajustes, tema) fica fixo por cima da
+   barra: no layout de computador a barra reserva esse espaço, senão em telas
+   médias a busca e a pastilha do estado ("não abra") ficam embaixo dele. */
+@media (min-width: 852px) {
+  .barra { padding-right: calc(var(--vao) + 380px); }
+}
+@media (min-width: 1500px) {
+  .barra { padding-right: var(--vao); }
+}

@@ -89,3 +89,9 @@ form .mascote-mic[aria-busy="true"] { opacity: .65; cursor: progress; }
   50% { box-shadow: 0 0 0 7px rgb(var(--perigo-rgb) / 0); }
 }
 @media (prefers-reduced-motion: reduce) { form .mascote-mic[data-gravando] { animation: none; } }
+
+/* Celular: o Spec flutuante encolhe para não cobrir o conteúdo. */
+@media (max-width: 720px) {
+  .mascote-inteiro { transform: scale(.68); transform-origin: bottom right; }
+  .mascote-inteiro:hover { transform: scale(.68) translateY(-3px); }
+}

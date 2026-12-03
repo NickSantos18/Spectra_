@@ -88,6 +88,22 @@
         "SPECTRA_AZURE_SPEECH_KEY": "chave-falsa-teste-local",
         "SPECTRA_AZURE_SPEECH_REGION": "regiaoinexistente"
       }
+    },
+    {
+      "name": "spectra-revisao",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "spectra_link_guard.web.app:app",
+        "--port",
+        "8005"
+      ],
+      "port": 8005,
+      "env": {
+        "SPECTRA_SEGREDO": "dev-local-nao-usar-em-producao-troque-esta-chave",
+        "SPECTRA_BD": "dados/revisao.db"
+      }
     }
   ]
 }

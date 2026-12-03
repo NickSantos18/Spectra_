@@ -97,13 +97,13 @@
 <text x="1168.0" y="1416.0" font-family="JetBrains Mono" font-weight="400" font-size="12" fill="#56657E" text-anchor="start">--base / --texto</text>
 </g>
 <g id="Contraste / Tema claro">
-<rect x="1552.0" y="1042.0" width="368.0" height="318.0" rx="16" fill="#F3F6FA" stroke="#D5DEE8" stroke-width="1"/>
-<text x="1576.0" y="1086.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Apoio – 14px</text>
-<text x="1576.0" y="1118.0" font-family="Inter" font-weight="400" font-size="16" fill="#0D1626" text-anchor="start">Parágrafo – 16px</text>
-<text x="1576.0" y="1162.0" font-family="Hanken Grotesk" font-weight="600" font-size="24" fill="#0D1626" text-anchor="start">H4 – 24px</text>
-<text x="1576.0" y="1210.0" font-family="Hanken Grotesk" font-weight="700" font-size="28" fill="#0D1626" text-anchor="start">H3 – 28px</text>
-<text x="1576.0" y="1264.0" font-family="Hanken Grotesk" font-weight="700" font-size="34" fill="#0D1626" text-anchor="start">H2 – 34px</text>
-<text x="1576.0" y="1328.0" font-family="Hanken Grotesk" font-weight="800" font-size="40" fill="#0D1626" text-anchor="start">H1 – 40px</text>
+<rect x="1552.0" y="1042.0" width="368.0" height="318.0" rx="16" fill="#C5CDD7" stroke="#A4AEBB" stroke-width="1"/>
+<text x="1576.0" y="1086.0" font-family="Inter" font-weight="400" font-size="14" fill="#26344A" text-anchor="start">Apoio – 14px</text>
+<text x="1576.0" y="1118.0" font-family="Inter" font-weight="400" font-size="16" fill="#0C1422" text-anchor="start">Parágrafo – 16px</text>
+<text x="1576.0" y="1162.0" font-family="Hanken Grotesk" font-weight="600" font-size="24" fill="#0C1422" text-anchor="start">H4 – 24px</text>
+<text x="1576.0" y="1210.0" font-family="Hanken Grotesk" font-weight="700" font-size="28" fill="#0C1422" text-anchor="start">H3 – 28px</text>
+<text x="1576.0" y="1264.0" font-family="Hanken Grotesk" font-weight="700" font-size="34" fill="#0C1422" text-anchor="start">H2 – 34px</text>
+<text x="1576.0" y="1328.0" font-family="Hanken Grotesk" font-weight="800" font-size="40" fill="#0C1422" text-anchor="start">H1 – 40px</text>
 <text x="1552.0" y="1394.0" font-family="Hanken Grotesk" font-weight="700" font-size="18" fill="#0D1626" text-anchor="start">Tema claro</text>
 <text x="1552.0" y="1416.0" font-family="JetBrains Mono" font-weight="400" font-size="12" fill="#56657E" text-anchor="start">--base / --texto</text>
 </g>
@@ -140,9 +140,9 @@
 <rect id="--base / Escuro" x="112.0" y="1896.0" width="127.4" height="132.0" rx="14" fill="#070B14"/>
 <text x="124.0" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
 <text x="124.0" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#070B14</text>
-<rect id="--base / Claro" x="247.4" y="1896.0" width="127.4" height="132.0" rx="14" fill="#F3F6FA" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--base / Claro" x="247.4" y="1896.0" width="127.4" height="132.0" rx="14" fill="#C5CDD7"/>
 <text x="259.4" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
-<text x="259.4" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#F3F6FA</text>
+<text x="259.4" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#C5CDD7</text>
 <text x="112.0" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--base</text>
 <text x="112.0" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Fundo principal</text>
 </g>
@@ -151,9 +151,9 @@
 <rect id="--base-2 / Escuro" x="430.9" y="1896.0" width="127.4" height="132.0" rx="14" fill="#0C1220"/>
 <text x="442.9" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
 <text x="442.9" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0C1220</text>
-<rect id="--base-2 / Claro" x="566.3" y="1896.0" width="127.4" height="132.0" rx="14" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--base-2 / Claro" x="566.3" y="1896.0" width="127.4" height="132.0" rx="14" fill="#CFD6DE"/>
 <text x="578.3" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
-<text x="578.3" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#FFFFFF</text>
+<text x="578.3" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#CFD6DE</text>
 <text x="430.9" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--base-2</text>
 <text x="430.9" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Cartões e painéis</text>
 </g>
@@ -162,9 +162,9 @@
 <rect id="--base-3 / Escuro" x="749.7" y="1896.0" width="127.4" height="132.0" rx="14" fill="#121A2B"/>
 <text x="761.7" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
 <text x="761.7" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#121A2B</text>
-<rect id="--base-3 / Claro" x="885.1" y="1896.0" width="127.4" height="132.0" rx="14" fill="#EAF0F6" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--base-3 / Claro" x="885.1" y="1896.0" width="127.4" height="132.0" rx="14" fill="#BAC3CE"/>
 <text x="897.1" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
-<text x="897.1" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#EAF0F6</text>
+<text x="897.1" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#BAC3CE</text>
 <text x="749.7" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--base-3</text>
 <text x="749.7" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Superfície secundária</text>
 </g>
@@ -173,9 +173,9 @@
 <rect id="--base-4 / Escuro" x="1068.6" y="1896.0" width="127.4" height="132.0" rx="14" fill="#18223A"/>
 <text x="1080.6" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
 <text x="1080.6" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#18223A</text>
-<rect id="--base-4 / Claro" x="1204.0" y="1896.0" width="127.4" height="132.0" rx="14" fill="#DFE7F0"/>
+<rect id="--base-4 / Claro" x="1204.0" y="1896.0" width="127.4" height="132.0" rx="14" fill="#AEB8C4"/>
 <text x="1216.0" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
-<text x="1216.0" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#DFE7F0</text>
+<text x="1216.0" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#AEB8C4</text>
 <text x="1068.6" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--base-4</text>
 <text x="1068.6" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Superfície elevada</text>
 </g>
@@ -184,9 +184,9 @@
 <rect id="--linha / Escuro" x="1387.4" y="1896.0" width="127.4" height="132.0" rx="14" fill="#1C2638"/>
 <text x="1399.4" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
 <text x="1399.4" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#1C2638</text>
-<rect id="--linha / Claro" x="1522.9" y="1896.0" width="127.4" height="132.0" rx="14" fill="#D5DEE8"/>
+<rect id="--linha / Claro" x="1522.9" y="1896.0" width="127.4" height="132.0" rx="14" fill="#A4AEBB"/>
 <text x="1534.9" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
-<text x="1534.9" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#D5DEE8</text>
+<text x="1534.9" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#A4AEBB</text>
 <text x="1387.4" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--linha</text>
 <text x="1387.4" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Bordas e separadores</text>
 </g>
@@ -195,9 +195,9 @@
 <rect id="--linha-forte / Escuro" x="1706.3" y="1896.0" width="127.4" height="132.0" rx="14" fill="#2A3852"/>
 <text x="1718.3" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
 <text x="1718.3" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#2A3852</text>
-<rect id="--linha-forte / Claro" x="1841.7" y="1896.0" width="127.4" height="132.0" rx="14" fill="#BCC9D8"/>
+<rect id="--linha-forte / Claro" x="1841.7" y="1896.0" width="127.4" height="132.0" rx="14" fill="#8A96A6"/>
 <text x="1853.7" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
-<text x="1853.7" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#BCC9D8</text>
+<text x="1853.7" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#8A96A6</text>
 <text x="1706.3" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--linha-forte</text>
 <text x="1706.3" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Bordas de maior contraste</text>
 </g>
@@ -206,9 +206,9 @@
 <rect id="--texto / Escuro" x="2025.1" y="1896.0" width="127.4" height="132.0" rx="14" fill="#E7EEF0" stroke="#D5DEE8" stroke-width="1"/>
 <text x="2037.1" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="2037.1" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#E7EEF0</text>
-<rect id="--texto / Claro" x="2160.6" y="1896.0" width="127.4" height="132.0" rx="14" fill="#0D1626"/>
+<rect id="--texto / Claro" x="2160.6" y="1896.0" width="127.4" height="132.0" rx="14" fill="#0C1422"/>
 <text x="2172.6" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="2172.6" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0D1626</text>
+<text x="2172.6" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0C1422</text>
 <text x="2025.1" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--texto</text>
 <text x="2025.1" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Texto principal</text>
 </g>
@@ -217,9 +217,9 @@
 <rect id="--texto-2 / Escuro" x="112.0" y="2170.0" width="127.4" height="132.0" rx="14" fill="#9FB0C8"/>
 <text x="124.0" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="124.0" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#9FB0C8</text>
-<rect id="--texto-2 / Claro" x="247.4" y="2170.0" width="127.4" height="132.0" rx="14" fill="#3A4A63"/>
+<rect id="--texto-2 / Claro" x="247.4" y="2170.0" width="127.4" height="132.0" rx="14" fill="#26344A"/>
 <text x="259.4" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="259.4" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#3A4A63</text>
+<text x="259.4" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#26344A</text>
 <text x="112.0" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--texto-2</text>
 <text x="112.0" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Texto secundário</text>
 </g>
@@ -228,9 +228,9 @@
 <rect id="--texto-3 / Escuro" x="430.9" y="2170.0" width="127.4" height="132.0" rx="14" fill="#7E8DA6"/>
 <text x="442.9" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="442.9" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#7E8DA6</text>
-<rect id="--texto-3 / Claro" x="566.3" y="2170.0" width="127.4" height="132.0" rx="14" fill="#56657E"/>
+<rect id="--texto-3 / Claro" x="566.3" y="2170.0" width="127.4" height="132.0" rx="14" fill="#38465E"/>
 <text x="578.3" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="578.3" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#56657E</text>
+<text x="578.3" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#38465E</text>
 <text x="430.9" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--texto-3</text>
 <text x="430.9" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Texto de apoio</text>
 </g>
@@ -250,9 +250,9 @@
 <rect id="--primaria-clara / Escuro" x="1068.6" y="2170.0" width="127.4" height="132.0" rx="14" fill="#3FB6BB"/>
 <text x="1080.6" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="1080.6" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#3FB6BB</text>
-<rect id="--primaria-clara / Claro" x="1204.0" y="2170.0" width="127.4" height="132.0" rx="14" fill="#0B6E73"/>
+<rect id="--primaria-clara / Claro" x="1204.0" y="2170.0" width="127.4" height="132.0" rx="14" fill="#064C51"/>
 <text x="1216.0" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="1216.0" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0B6E73</text>
+<text x="1216.0" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#064C51</text>
 <text x="1068.6" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--primaria-clara</text>
 <text x="1068.6" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Links, foco e destaques</text>
 </g>
@@ -261,9 +261,9 @@
 <rect id="--secundaria / Escuro" x="1387.4" y="2170.0" width="127.4" height="132.0" rx="14" fill="#5B9986"/>
 <text x="1399.4" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="1399.4" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#5B9986</text>
-<rect id="--secundaria / Claro" x="1522.9" y="2170.0" width="127.4" height="132.0" rx="14" fill="#3D6E5F"/>
+<rect id="--secundaria / Claro" x="1522.9" y="2170.0" width="127.4" height="132.0" rx="14" fill="#264D41"/>
 <text x="1534.9" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="1534.9" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#3D6E5F</text>
+<text x="1534.9" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#264D41</text>
 <text x="1387.4" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--secundaria</text>
 <text x="1387.4" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Acabamento sálvia</text>
 </g>
@@ -272,9 +272,9 @@
 <rect id="--terciaria / Escuro" x="1706.3" y="2170.0" width="127.4" height="132.0" rx="14" fill="#FFFC0E" stroke="#D5DEE8" stroke-width="1"/>
 <text x="1718.3" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="1718.3" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#FFFC0E</text>
-<rect id="--terciaria / Claro" x="1841.7" y="2170.0" width="127.4" height="132.0" rx="14" fill="#806500"/>
+<rect id="--terciaria / Claro" x="1841.7" y="2170.0" width="127.4" height="132.0" rx="14" fill="#544200"/>
 <text x="1853.7" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="1853.7" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#806500</text>
+<text x="1853.7" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#544200</text>
 <text x="1706.3" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--terciaria</text>
 <text x="1706.3" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Destaques amarelos</text>
 </g>
@@ -283,9 +283,9 @@
 <rect id="--perigo / Escuro" x="2025.1" y="2170.0" width="127.4" height="132.0" rx="14" fill="#FF4438"/>
 <text x="2037.1" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="2037.1" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#FF4438</text>
-<rect id="--perigo / Claro" x="2160.6" y="2170.0" width="127.4" height="132.0" rx="14" fill="#C62E24"/>
+<rect id="--perigo / Claro" x="2160.6" y="2170.0" width="127.4" height="132.0" rx="14" fill="#861710"/>
 <text x="2172.6" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="2172.6" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#C62E24</text>
+<text x="2172.6" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#861710</text>
 <text x="2025.1" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--perigo</text>
 <text x="2025.1" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Erros e ações destrutivas</text>
 </g>
@@ -305,9 +305,9 @@
 <rect id="--astro / Escuro" x="430.9" y="2444.0" width="127.4" height="132.0" rx="14" fill="#F3E6A5"/>
 <text x="442.9" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="442.9" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#F3E6A5</text>
-<rect id="--astro / Claro" x="566.3" y="2444.0" width="127.4" height="132.0" rx="14" fill="#C77700"/>
-<text x="578.3" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
-<text x="578.3" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#C77700</text>
+<rect id="--astro / Claro" x="566.3" y="2444.0" width="127.4" height="132.0" rx="14" fill="#8A5200"/>
+<text x="578.3" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="578.3" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#8A5200</text>
 <text x="430.9" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--astro</text>
 <text x="430.9" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Ícone de lua ou sol</text>
 </g>
@@ -316,9 +316,9 @@
 <rect id="--nivel-seguro / Escuro" x="749.7" y="2444.0" width="127.4" height="132.0" rx="14" fill="#0FA05C"/>
 <text x="761.7" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="761.7" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#0FA05C</text>
-<rect id="--nivel-seguro / Claro" x="885.1" y="2444.0" width="127.4" height="132.0" rx="14" fill="#0E9254"/>
+<rect id="--nivel-seguro / Claro" x="885.1" y="2444.0" width="127.4" height="132.0" rx="14" fill="#096B3C"/>
 <text x="897.1" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="897.1" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0E9254</text>
+<text x="897.1" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#096B3C</text>
 <text x="749.7" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-seguro</text>
 <text x="749.7" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco seguro</text>
 </g>
@@ -327,9 +327,9 @@
 <rect id="--nivel-baixo / Escuro" x="1068.6" y="2444.0" width="127.4" height="132.0" rx="14" fill="#3986E4"/>
 <text x="1080.6" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="1080.6" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#3986E4</text>
-<rect id="--nivel-baixo / Claro" x="1204.0" y="2444.0" width="127.4" height="132.0" rx="14" fill="#2663C9"/>
+<rect id="--nivel-baixo / Claro" x="1204.0" y="2444.0" width="127.4" height="132.0" rx="14" fill="#1C4E9E"/>
 <text x="1216.0" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="1216.0" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#2663C9</text>
+<text x="1216.0" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#1C4E9E</text>
 <text x="1068.6" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-baixo</text>
 <text x="1068.6" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco baixo</text>
 </g>
@@ -338,9 +338,9 @@
 <rect id="--nivel-atencao / Escuro" x="1387.4" y="2444.0" width="127.4" height="132.0" rx="14" fill="#B88C19"/>
 <text x="1399.4" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="1399.4" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#B88C19</text>
-<rect id="--nivel-atencao / Claro" x="1522.9" y="2444.0" width="127.4" height="132.0" rx="14" fill="#C69612"/>
-<text x="1534.9" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
-<text x="1534.9" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#C69612</text>
+<rect id="--nivel-atencao / Claro" x="1522.9" y="2444.0" width="127.4" height="132.0" rx="14" fill="#8C6908"/>
+<text x="1534.9" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="1534.9" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#8C6908</text>
 <text x="1387.4" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-atencao</text>
 <text x="1387.4" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco de atenção</text>
 </g>
@@ -349,9 +349,9 @@
 <rect id="--nivel-alto / Escuro" x="1706.3" y="2444.0" width="127.4" height="132.0" rx="14" fill="#AD4A00"/>
 <text x="1718.3" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
 <text x="1718.3" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#AD4A00</text>
-<rect id="--nivel-alto / Claro" x="1841.7" y="2444.0" width="127.4" height="132.0" rx="14" fill="#993F00"/>
+<rect id="--nivel-alto / Claro" x="1841.7" y="2444.0" width="127.4" height="132.0" rx="14" fill="#7A3100"/>
 <text x="1853.7" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="1853.7" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#993F00</text>
+<text x="1853.7" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#7A3100</text>
 <text x="1706.3" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-alto</text>
 <text x="1706.3" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco alto</text>
 </g>
@@ -360,14 +360,14 @@
 <rect id="--nivel-critico / Escuro" x="2025.1" y="2444.0" width="127.4" height="132.0" rx="14" fill="#ED4074"/>
 <text x="2037.1" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
 <text x="2037.1" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#ED4074</text>
-<rect id="--nivel-critico / Claro" x="2160.6" y="2444.0" width="127.4" height="132.0" rx="14" fill="#E22767"/>
+<rect id="--nivel-critico / Claro" x="2160.6" y="2444.0" width="127.4" height="132.0" rx="14" fill="#AE1849"/>
 <text x="2172.6" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
-<text x="2172.6" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#E22767</text>
+<text x="2172.6" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#AE1849</text>
 <text x="2025.1" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-critico</text>
 <text x="2025.1" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco crítico</text>
 </g>
-<text x="96.0" y="2722.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">No alto contraste, a interface reutiliza a borda forte e o texto principal do tema ativo nos elementos secundários.</text>
-<text x="96.0" y="2748.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">Os níveis de risco também aparecem por nome e nota.</text>
+<text x="96.0" y="2722.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">No alto contraste, a interface reutiliza a borda forte e o texto principal do tema ativo nos elementos secundários e no ícone de lua ou sol.</text>
+<text x="96.0" y="2748.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">Os níveis de risco também aparecem por nome e nota. Tema claro atualizado em 12/2026: tons de cinza-azulado, sem branco puro, com contraste AA.</text>
 </g>
 <g id="Brilhos, efeitos e utilitários">
 <text x="96.0" y="2882.0" font-family="Hanken Grotesk" font-weight="700" font-size="40" fill="#0D1626" text-anchor="start" letter-spacing="0.8">BRILHOS, EFEITOS E UTILITÁRIOS</text>
@@ -376,14 +376,14 @@
 <rect id="Brilho teal #118E94" x="96.0" y="2962.0" width="186.2" height="120.0" rx="14" fill="#118E94"/>
 <text x="108.0" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#118E94</text>
 <text x="96.0" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Brilho teal</text>
-<text x="96.0" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">9% no tema escuro e 7% no</text>
+<text x="96.0" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">9% no tema escuro e 6% no</text>
 <text x="96.0" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">claro.</text>
 </g>
 <g id="Utilitário / #2548A0">
 <rect id="Brilho azul #2548A0" x="298.2" y="2962.0" width="186.2" height="120.0" rx="14" fill="#2548A0"/>
 <text x="310.2" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#2548A0</text>
 <text x="298.2" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Brilho azul</text>
-<text x="298.2" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">10% no tema escuro e 6%</text>
+<text x="298.2" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">10% no tema escuro e 5%</text>
 <text x="298.2" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">no claro.</text>
 </g>
 <g id="Utilitário / #1A6D72">

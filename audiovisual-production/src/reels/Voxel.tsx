@@ -1,6 +1,7 @@
 // Personagens em blocos (voxel) feitos só com CSS 3D: cada peça é um cuboide
 // de seis faces com sombreamento fixo (topo claro, lateral escura).
 import React from "react";
+import { Img, staticFile } from "remotion";
 
 type Face = "frente" | "tras" | "direita" | "esquerda" | "topo" | "base";
 
@@ -96,10 +97,9 @@ export const Mascote: React.FC<{ fala: number; aceno: number; piscar: boolean; o
       {/* tronco com escudo */}
       <Cubo x={0} y={40} w={150} h={140} d={92} cor={METAL}
         frente={
-          <div style={{ position: "absolute", left: 47, top: 30, width: 56, height: 66, background: TEAL,
-            clipPath: "polygon(50% 0, 100% 18%, 100% 55%, 50% 100%, 0 55%, 0 18%)", boxShadow: "0 0 18px #3FB6BB" }}>
-            <div style={{ position: "absolute", left: 18, top: 20, width: 20, height: 26, borderRight: "6px solid #04191A",
-              borderBottom: "6px solid #04191A", transform: "rotate(40deg)" }} />
+          <div style={{ position: "absolute", left: 21, top: 14, width: 108, height: 108, borderRadius: 16, background: VISOR,
+            boxShadow: `inset 0 0 0 4px ${TEAL}, 0 0 26px rgba(63,255,247,${0.35 + fala * 0.4})`, display: "grid", placeItems: "center" }}>
+            <Img src={staticFile("assets/simbolo-s.png")} style={{ width: 92, height: 92, filter: `drop-shadow(0 0 ${6 + fala * 10}px #3FFFF7)` }} />
           </div>
         } />
       <Cubo x={0} y={-36} w={164} h={14} d={100} cor={TEAL} />

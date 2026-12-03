@@ -105,6 +105,8 @@ limitador = _Limitador()
 limitador_chat = _Limitador(maximo=40)
 #: Cada "Ouvir" gasta cota do Azure Speech: freio por conta, não por IP.
 limitador_voz = _Limitador(maximo=25)
+#: Cada áudio enviado ao Spec também gasta cota (reconhecimento de fala).
+limitador_escuta = _Limitador(maximo=20)
 guard = LinkGuard()
 registro = logging.getLogger("spectra.web")
 _CONEXOES=BoundedSemaphore(6)
@@ -321,6 +323,29 @@ async def falar(pedido: PedidoVoz, request: Request) -> Response:
     return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
 
 
+@app.post("/api/assistente/ouvir", summary="Transcreve o que a pessoa falou para o Spec")
+async def ouvir(request: Request) -> dict[str, str]:
+    """Recebe WAV (mono, 16 kHz, até 30 s) e devolve {"texto": ...}.
+    Mesma chave do Azure da voz; sem ela, 503 e o navegador transcreve sozinho.
+    O áudio não é gravado em lugar nenhum."""
+    usuario = usuario_atual(request.cookies.get("spectra_sessao"))
+    if usuario is None:
+        raise HTTPException(status_code=401, detail="Entre na sua conta para falar com o Spec.")
+    if not voz.configurado():
+        raise HTTPException(status_code=503, detail="Reconhecimento de voz não configurado.")
+    if not limitador_escuta.permitido(f"conta:{usuario['id']}"):
+        raise HTTPException(status_code=429, detail="Muitos áudios em pouco tempo. Aguarde alguns minutos.")
+    audio = await request.body()
+    if not voz.wav_valido(audio):
+        raise HTTPException(status_code=415, detail="Envie o áudio gravado pelo próprio chat (WAV, até 30 segundos).")
+    try:
+        texto = await voz.transcrever(audio)
+    except Exception as erro:
+        registro.warning("reconhecimento de voz falhou: %s", type(erro).__name__)
+        raise HTTPException(status_code=502, detail="Não consegui ouvir agora. Tente de novo ou digite.")
+    return {"texto": texto}
+
+
 @app.get("/api/saude", summary="Estado do serviço e dos provedores")
 async def saude() -> dict[str, Any]:
     cfg = guard.config
@@ -342,6 +367,7 @@ async def saude() -> dict[str, Any]:
         },
         "assistente_ia": assistente.disponivel(),
         "voz_mascote": voz.configurado(),
+        "escuta_mascote": voz.configurado(),
     }
 
 

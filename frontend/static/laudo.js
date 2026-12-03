@@ -1121,7 +1121,7 @@ function montarAtalhos() {
   }
 }
 
-async function perguntar(texto) {
+async function perguntar(texto, opcoes = {}) {
   const pergunta = texto.trim();
   if (!pergunta || respondendo) return;
   falar(pergunta, "eu");
@@ -1143,7 +1143,9 @@ async function perguntar(texto) {
     resposta = respostaSobreLaudo(pergunta);
   }
   bolha.textContent = resposta;
-  window.SpectraMascote?.ouvir(bolha, resposta);
+  const ouvir = window.SpectraMascote?.ouvir(bolha, resposta);
+  // Perguntou falando: o Spec responde falando.
+  if (opcoes.porVoz && ouvir) ouvir.click();
   historicoIA.push({ papel: "assistente", texto: resposta });
   conversa.scrollTop = conversa.scrollHeight;
   conversa.removeAttribute("aria-busy");
@@ -1170,6 +1172,9 @@ function abrirCopiloto(abrir) {
 
 $("abrir-copiloto").addEventListener("click", () => abrirCopiloto(copiloto.hidden));
 $("fechar-copiloto").addEventListener("click", () => abrirCopiloto(false));
+// Falar com o Spec: o microfone fica ao lado do botão de enviar.
+window.SpectraMascote?.microfone($("copiloto-form"), $("copiloto-campo"), perguntar);
+
 $("copiloto-form").addEventListener("submit", (evento) => {
   evento.preventDefault();
   perguntar($("copiloto-campo").value);

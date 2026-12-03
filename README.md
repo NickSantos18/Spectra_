@@ -12,7 +12,7 @@ comprova, sozinho, que um site seja seguro.
 - **Marca colada no domínio** (`marca_no_dominio`): `nubank-desbloqueio-pix.top`, `bradescco-segunda-via.xyz`.
 - **Banco persistente:** com `SPECTRA_BD_URL` (ou `DATABASE_URL`) o Spectra usa Postgres (Supabase, Neon...) em vez do arquivo SQLite, que some a cada deploy no Render gratuito. Ver [HOSPEDAGEM.md](docs/HOSPEDAGEM.md).
 - **E-mail pela API da Brevo** (`SPECTRA_BREVO_API_KEY`), que funciona onde as portas SMTP são bloqueadas.
-- **Spec, o mascote:** o robô dos vídeos virou o avatar do assistente e do copiloto, com botão **Ouvir** em cada resposta e a mesma voz neural dos vídeos (Azure AI Speech; ver [CONFIGURAR-VOZ.md](docs/CONFIGURAR-VOZ.md)). Sem chave, usa a voz do navegador.
+- **Spec, o mascote:** o robô dos vídeos virou o avatar do assistente e do copiloto, com botão **Ouvir** em cada resposta, **microfone** para falar com ele (o áudio vira texto e a resposta volta falada) e a mesma voz neural dos vídeos (Azure AI Speech; ver [CONFIGURAR-VOZ.md](docs/CONFIGURAR-VOZ.md)). Sem chave, usa a voz do navegador.
 - **Minha conta (LGPD):** trocar senha, baixar todos os dados (JSON) e excluir a conta, em Perfil → Acesso à conta. Política de Privacidade reescrita.
 - **Acesso:** analisar links exige conta; a janela de login só abre quando a pessoa clica em Entrar ou Cadastrar-se.
 - **Tema claro** em tons de cinza-azulado, sem branco puro, com contraste AA.

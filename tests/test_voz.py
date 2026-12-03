@@ -117,3 +117,94 @@ def test_limite_por_conta(monkeypatch):
     assert c.post("/api/assistente/voz", json={"texto": "um"}).status_code == 200
     assert c.post("/api/assistente/voz", json={"texto": "dois"}).status_code == 200
     assert c.post("/api/assistente/voz", json={"texto": "três"}).status_code == 429
+
+
+# --------------------------------------------------------------------------- #
+# Ouvir: a pessoa fala e o Spec transcreve
+# --------------------------------------------------------------------------- #
+
+def wav(segundos: float = 1.0, taxa: int = 16000, canais: int = 1) -> bytes:
+    import io
+    import wave
+
+    buf = io.BytesIO()
+    with wave.open(buf, "wb") as w:
+        w.setnchannels(canais)
+        w.setsampwidth(2)
+        w.setframerate(taxa)
+        w.writeframes(b"\x00\x00" * int(taxa * segundos) * canais)
+    return buf.getvalue()
+
+
+def enviar_audio(c: TestClient, corpo: bytes):
+    return c.post("/api/assistente/ouvir", content=corpo, headers={"Content-Type": "audio/wav"})
+
+
+def simular_escuta(monkeypatch, resposta: dict, status: int = 200):
+    pedidos: list[httpx.Request] = []
+
+    def responder(req: httpx.Request) -> httpx.Response:
+        pedidos.append(req)
+        return httpx.Response(status, json=resposta)
+
+    original = voz.transcrever
+
+    async def transcrever(audio, *, transporte=None):
+        return await original(audio, transporte=httpx.MockTransport(responder))
+
+    monkeypatch.setattr(voz, "transcrever", transcrever)
+    monkeypatch.setattr(modulo_app, "limitador_escuta", modulo_app._Limitador(maximo=20))
+    return pedidos
+
+
+def test_ouvir_transcreve_o_audio(monkeypatch):
+    configurar(monkeypatch)
+    pedidos = simular_escuta(monkeypatch, {"RecognitionStatus": "Success", "DisplayText": "Esse link é golpe?"})
+    r = enviar_audio(logado(), wav())
+    assert r.status_code == 200
+    assert r.json() == {"texto": "Esse link é golpe?"}
+    pedido = pedidos[0]
+    assert pedido.url.host == "brazilsouth.stt.speech.microsoft.com"
+    assert pedido.url.params["language"] == "pt-BR"
+    assert "samplerate=16000" in pedido.headers["Content-Type"]
+
+
+def test_ouvir_silencio_devolve_texto_vazio(monkeypatch):
+    configurar(monkeypatch)
+    simular_escuta(monkeypatch, {"RecognitionStatus": "InitialSilenceTimeout"})
+    assert enviar_audio(logado(), wav()).json() == {"texto": ""}
+
+
+def test_ouvir_exige_conta_e_configuracao(monkeypatch):
+    assert enviar_audio(logado(), wav()).status_code == 503
+    configurar(monkeypatch)
+    assert enviar_audio(TestClient(app), wav()).status_code == 401
+
+
+def test_ouvir_recusa_audio_fora_do_formato(monkeypatch):
+    configurar(monkeypatch)
+    simular_escuta(monkeypatch, {"RecognitionStatus": "Success", "DisplayText": "x"})
+    c = logado()
+    assert enviar_audio(c, b"nao e audio" * 10).status_code == 415
+    assert enviar_audio(c, wav(taxa=44100)).status_code == 415      # taxa errada
+    assert enviar_audio(c, wav(canais=2)).status_code == 415        # estéreo
+    assert enviar_audio(c, wav(segundos=40)).status_code == 415     # mais de 30 s
+    assert enviar_audio(c, wav(segundos=70)).status_code == 413     # passa de 2 MB
+
+
+def test_ouvir_so_aceita_wav_nessa_rota(monkeypatch):
+    configurar(monkeypatch)
+    c = logado()
+    r = c.post("/api/assistente", content=wav(), headers={"Content-Type": "audio/wav"})
+    assert r.status_code == 415
+
+
+def test_ouvir_falha_do_azure_vira_502(monkeypatch):
+    configurar(monkeypatch)
+    simular_escuta(monkeypatch, {"erro": "x"}, status=500)
+    assert enviar_audio(logado(), wav()).status_code == 502
+
+
+def test_microfone_liberado_so_para_o_proprio_site():
+    r = TestClient(app).get("/inicio")
+    assert "microphone=(self)" in r.headers["permissions-policy"]

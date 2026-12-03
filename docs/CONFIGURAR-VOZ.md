@@ -1,5 +1,11 @@
 # Voz do Spec (Azure AI Speech)
 
+A mesma chave liga as duas direções da conversa:
+
+- **Falar:** o Spec lê as respostas em voz alta (botão **Ouvir**).
+- **Ouvir:** a pessoa toca no **microfone** do chat, fala, e o áudio vira texto
+  (reconhecimento de fala em pt-BR). A pergunta falada recebe resposta falada.
+
 O Spec, mascote do Spectra, responde no chat da página inicial e no copiloto
 do laudo. Cada resposta tem um botão **Ouvir**, que toca a resposta com a
 mesma voz dos vídeos do blog: `pt-BR-FranciscaNeural`, do Azure AI Speech
@@ -11,6 +17,12 @@ português. Pessoas sem conta também ouvem a voz do navegador, porque a voz do
 servidor gasta cota e só funciona para quem está logado.
 
 ## Custo
+
+Reconhecimento de fala (o microfone): o plano F0 dá **5 horas de áudio por
+mês**. Cada fala tem no máximo 30 segundos e cada conta pode mandar 20 áudios a
+cada 5 minutos.
+
+Voz (o botão Ouvir):
 
 O plano gratuito (**F0**) dá **500 mil caracteres por mês** de voz neural. Uma
 resposta do chat tem, em média, 300 a 600 caracteres, então são cerca de mil
@@ -42,12 +54,21 @@ resposta do chat tem, em média, 300 a 600 caracteres, então são cerca de mil
    | `SPECTRA_AZURE_SPEECH_REGION` | a região, em minúsculas e sem espaço (ex.: `brazilsouth`) |
 
 7. Clique em **Save, rebuild, and deploy**.
-8. Abra `/api/saude`: deve aparecer `"voz_mascote": true`.
+8. Abra `/api/saude`: deve aparecer `"voz_mascote": true` e `"escuta_mascote": true`.
 
 A chave fica só no Render. Não coloque no Git nem mande em chat.
 
+## Sem a chave
+
+- O microfone usa o reconhecimento de fala do próprio navegador (Chrome, Edge e
+  Safari). O Firefox não tem esse recurso: lá, sem a chave, o microfone avisa
+  para digitar a pergunta.
+- O navegador pede permissão de microfone na primeira vez. O site só libera o
+  microfone para o próprio domínio (`Permissions-Policy: microphone=(self)`).
+
 ## Privacidade
 
-Só o texto da resposta que a pessoa pediu para ouvir vai para a Microsoft.
-Nome, e-mail, IP e o link analisado não vão. Isso está descrito na Política de
+Vão para a Microsoft só o texto da resposta que a pessoa pediu para ouvir e o
+áudio que ela gravou no microfone (que volta como texto e não é guardado pelo
+Spectra). Nome, e-mail, IP e o link analisado não vão. Isso está descrito na Política de
 Privacidade (`/privacidade`, seção de operadores).

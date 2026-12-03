@@ -114,6 +114,64 @@ async def sintetizar(texto: str, *, transporte: httpx.AsyncBaseTransport | None 
     return audio
 
 
+# --------------------------------------------------------------------------- #
+# Ouvir: a pessoa fala com o Spec e o áudio vira texto (Azure, mesma chave).
+# --------------------------------------------------------------------------- #
+
+#: O navegador grava assim: WAV PCM, mono, 16 kHz, 16 bits, até 30 segundos.
+TAXA_ESCUTA = 16000
+MAX_SEGUNDOS_ESCUTA = 30
+#: Silêncio ou ruído sem fala: não é erro, só não há o que transcrever.
+_SEM_FALA = {"NoMatch", "InitialSilenceTimeout", "BabbleTimeout"}
+
+
+def wav_valido(raw: bytes) -> bool:
+    """Confere que é o WAV que o site grava, antes de gastar cota do Azure."""
+    import io
+    import wave
+
+    if len(raw) < 44 or raw[:4] != b"RIFF" or raw[8:12] != b"WAVE":
+        return False
+    try:
+        with wave.open(io.BytesIO(raw)) as w:
+            return (
+                w.getnchannels() == 1
+                and w.getsampwidth() == 2
+                and w.getframerate() == TAXA_ESCUTA
+                and 0 < w.getnframes() <= TAXA_ESCUTA * (MAX_SEGUNDOS_ESCUTA + 1)
+            )
+    except (wave.Error, EOFError):
+        return False
+
+
+async def transcrever(wav: bytes, *, transporte: httpx.AsyncBaseTransport | None = None) -> str:
+    """Texto do que foi dito ("" se não houve fala). O áudio não é guardado."""
+    cfg = _config()
+    if cfg is None:
+        raise RuntimeError("voz não configurada")
+    chave, regiao, _ = cfg
+    async with httpx.AsyncClient(timeout=20.0, transport=transporte) as cliente:
+        resposta = await cliente.post(
+            f"https://{regiao}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1",
+            params={"language": "pt-BR", "format": "simple", "profanity": "masked"},
+            content=wav,
+            headers={
+                "Ocp-Apim-Subscription-Key": chave,
+                "Content-Type": f"audio/wav; codecs=audio/pcm; samplerate={TAXA_ESCUTA}",
+                "Accept": "application/json",
+                "User-Agent": "spectra-link-guard",
+            },
+        )
+        resposta.raise_for_status()
+        dados = resposta.json()
+    status = dados.get("RecognitionStatus")
+    if status in _SEM_FALA:
+        return ""
+    if status != "Success":
+        raise httpx.HTTPError(f"reconhecimento: {status}")
+    return str(dados.get("DisplayText", "")).strip()[:2000]
+
+
 def limpar_cache() -> None:
     with _trava:
         _cache.clear()

@@ -56,12 +56,37 @@
     {
       "name": "spectra-mascote",
       "runtimeExecutable": ".venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "uvicorn", "spectra_link_guard.web.app:app", "--port", "8003"],
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "spectra_link_guard.web.app:app",
+        "--port",
+        "8003"
+      ],
       "port": 8003,
       "env": {
         "SPECTRA_SEGREDO": "dev-local-nao-usar-em-producao-troque-esta-chave",
         "SPECTRA_BD": "dados/mascote.db",
         "SPECTRA_VISITA": "0"
+      }
+    },
+    {
+      "name": "spectra-mascote-azure-falso",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": [
+        "-m",
+        "uvicorn",
+        "spectra_link_guard.web.app:app",
+        "--port",
+        "8004"
+      ],
+      "port": 8004,
+      "env": {
+        "SPECTRA_SEGREDO": "dev-local-nao-usar-em-producao-troque-esta-chave",
+        "SPECTRA_BD": "dados/mascote.db",
+        "SPECTRA_VISITA": "0",
+        "SPECTRA_AZURE_SPEECH_KEY": "chave-falsa-teste-local",
+        "SPECTRA_AZURE_SPEECH_REGION": "regiaoinexistente"
       }
     }
   ]

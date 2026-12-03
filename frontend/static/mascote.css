@@ -67,3 +67,25 @@
 /* O Spec de corpo inteiro é mais alto que o botão antigo: o painel cede espaço. */
 .copiloto { height: min(460px, calc(100dvh - 222px)); }
 #chat { max-height: calc(100dvh - 170px); }
+
+/* Microfone: falar com o Spec. */
+form .mascote-mic {
+  width: 40px; height: 40px; flex: none; display: grid; place-items: center;
+  border: 1px solid var(--linha-forte); border-radius: 8px;
+  background: transparent; color: var(--texto-2); cursor: pointer;
+  transition: border-color .15s, color .15s, background .15s;
+}
+.copiloto-form .mascote-mic { width: 38px; height: 38px; border-radius: 0; }
+form .mascote-mic svg { width: 17px; height: 17px; }
+form .mascote-mic:hover { border-color: var(--primaria); color: var(--primaria-clara); filter: none; }
+form .mascote-mic:focus-visible { outline: 2px solid var(--primaria-clara); outline-offset: 2px; }
+form .mascote-mic[data-gravando] {
+  border-color: var(--perigo); background: var(--perigo); color: #fff;
+  animation: mascote-gravando 1.1s ease-in-out infinite;
+}
+form .mascote-mic[aria-busy="true"] { opacity: .65; cursor: progress; }
+@keyframes mascote-gravando {
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--perigo-rgb) / .45); }
+  50% { box-shadow: 0 0 0 7px rgb(var(--perigo-rgb) / 0); }
+}
+@media (prefers-reduced-motion: reduce) { form .mascote-mic[data-gravando] { animation: none; } }

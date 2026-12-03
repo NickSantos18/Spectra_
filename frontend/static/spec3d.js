@@ -131,6 +131,7 @@
 
   const instancias = [];
   let falando = false;
+  let ouvindo = false;
   let mouse = 0;
 
   /** Troca a imagem pelo boneco 3D: busto (cabeça e peito) ou corpo inteiro. */
@@ -167,17 +168,21 @@
       const fala = falando ? 0.5 + 0.5 * Math.abs(Math.sin(tt * 9)) : 0;
       const pulo = falando && mover ? Math.abs(Math.sin(tt * 4.2)) * 8 : Math.sin(tt * 1.6) * 2;
       p.raiz.style.transform = `translate3d(0px,${-pulo}px,0px)`;
-      p.cabeca.style.transform = `${p.cabeca.dataset.base} rotateY(${mover ? Math.sin(tt / 2.3) * 8 + mouse * 10 : 4}deg) rotateZ(${fala * 2}deg)`;
+      // Ouvindo: cabeça inclinada, como quem presta atenção.
+      const inclina = ouvindo ? -12 : fala * 2;
+      p.cabeca.style.transform = `${p.cabeca.dataset.base} rotateY(${mover && !ouvindo ? Math.sin(tt / 2.3) * 8 + mouse * 10 : 4}deg) rotateZ(${inclina}deg)`;
       const aceno = falando && mover ? 70 + Math.sin(tt * 6) * 25 : 8 + Math.sin(tt * 1.2) * 3;
       p.bracoD.style.transform = `${p.bracoD.dataset.base} rotateZ(${-6 - aceno}deg)`;
       p.bracoE.style.transform = `${p.bracoE.dataset.base} rotateZ(${6 + fala * 4}deg)`;
       const piscar = mover && tt % 3.4 > 3.25;
       for (const o of p.olhos) {
-        o.style.height = piscar ? "6px" : "34px";
-        o.style.marginTop = piscar ? "14px" : "0";
-        o.style.transform = `translateX(${mouse * 8}px)`;
+        o.style.height = piscar && !ouvindo ? "6px" : ouvindo ? "40px" : "34px";
+        o.style.marginTop = piscar && !ouvindo ? "14px" : ouvindo ? "-4px" : "0";
+        o.style.transform = `translateX(${ouvindo ? 0 : mouse * 8}px)`;
       }
       p.boca.style.height = `${6 + fala * 16}px`;
+      // Antena pisca enquanto ouve.
+      p.luz.style.opacity = ouvindo && mover ? String(0.45 + 0.55 * Math.abs(Math.sin(tt * 5))) : "1";
       p.placa.style.boxShadow = `inset 0 0 0 4px ${TEAL},0 0 ${26 + fala * 18}px rgba(63,255,247,${0.35 + fala * 0.4})`;
       p.simbolo.style.filter = `drop-shadow(0 0 ${6 + fala * 10}px #3FFFF7)`;
     }
@@ -195,6 +200,7 @@
 
   window.SpectraSpec3D = {
     falar(sim) { falando = Boolean(sim); },
+    ouvir(sim) { ouvindo = Boolean(sim); },
   };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", iniciar);

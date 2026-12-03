@@ -475,7 +475,7 @@ async function perguntarIA(bolha) {
   return texto.trim() ? texto : null;
 }
 
-async function enviar(texto) {
+async function enviar(texto, opcoes = {}) {
   const pergunta = texto.trim();
   if (!pergunta || respondendo) return;
 
@@ -499,7 +499,9 @@ async function enviar(texto) {
   }
   espera.textContent = resposta;
   espera.classList.remove("text-txt-3");
-  window.SpectraMascote?.ouvir(espera, resposta);
+  const ouvir = window.SpectraMascote?.ouvir(espera, resposta);
+  // Perguntou falando: o Spec responde falando.
+  if (opcoes.porVoz && ouvir) ouvir.click();
   historicoIA.push({ papel: "assistente", texto: resposta });
   mensagens.scrollTop = mensagens.scrollHeight;
   mensagens.removeAttribute("aria-busy");
@@ -538,6 +540,9 @@ function alternarChat(abrir) {
 
 botaoChat.addEventListener("click", () => alternarChat(chat.hidden));
 $("fechar-chat").addEventListener("click", () => alternarChat(false));
+
+// Falar com o Spec: o microfone fica ao lado do botão de enviar.
+window.SpectraMascote?.microfone($("chat-form"), $("chat-campo"), enviar);
 
 $("chat-form").addEventListener("submit", (evento) => {
   evento.preventDefault();

@@ -34,7 +34,8 @@ class ProtecaoHTTP:
                 headers[b'x-content-type-options']=b'nosniff'
                 headers[b'x-frame-options']=b'DENY'
                 headers[b'referrer-policy']=b'no-referrer'
-                headers[b'permissions-policy']=b'camera=(), microphone=(), geolocation=()'
+                # Microfone só para o próprio site: falar com o Spec no chat.
+                headers[b'permissions-policy']=b'camera=(), microphone=(self), geolocation=()'
                 headers[b'content-security-policy']=(f"default-src 'self'; script-src 'self' 'nonce-{nonce}' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'").encode()
                 if caminho.startswith(('/api/','/painel','/auth/','/redefinir-senha','/confirmar-email')):
                     headers[b'cache-control']=b'no-store'
@@ -52,7 +53,8 @@ class ProtecaoHTTP:
             if not protecao.origem_permitida(request): return await erro(403,'Origem inválida.')
             tipo=request.headers.get('content-type','').split(';')[0].strip().lower()
             # Ações sem corpo (sair, seguir, excluir) continuam válidas.
-            if caminho!='/api/midias' and tipo and tipo!='application/json':
+            audio_do_spec=caminho=='/api/assistente/ouvir' and tipo=='audio/wav'
+            if caminho!='/api/midias' and not audio_do_spec and tipo and tipo!='application/json':
                 return await erro(415,'Envie dados em JSON.')
             try:
                 acao,maximo,janela='api-escrita',120,60
@@ -63,10 +65,11 @@ class ProtecaoHTTP:
                 elif caminho.startswith('/api/chat'): acao,maximo,janela='mensagem',40,60
                 elif caminho=='/api/analisar': acao,maximo,janela='analise',30,300
                 elif caminho=='/api/assistente': acao,maximo,janela='assistente',40,300
+                elif caminho=='/api/assistente/ouvir': acao,maximo,janela='escuta',30,300
                 await asyncio.to_thread(protecao.limitar,request,acao,maximo,janela)
             except HTTPException as e:
                 return await erro(e.status_code,e.detail,e.headers)
-        limite=(40*1024*1024 if caminho=='/api/midias' else 1024*1024)
+        limite=(40*1024*1024 if caminho=='/api/midias' else 2*1024*1024 if caminho=='/api/assistente/ouvir' else 1024*1024)
         try:
             declarado=int(request.headers.get('content-length','0'))
             if declarado<0: return await erro(400,'Tamanho inválido.')

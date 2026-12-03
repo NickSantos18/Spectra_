@@ -1,0 +1,57 @@
+{
+  "_sobre": "Roteiros dos reels de cibersegurança do blog do Spectra. Cada fala vira áudio (voz neural pt-BR) e legenda palavra por palavra. 'destaques' ficam em amarelo na legenda. 'cena' escolhe o que aparece no alto da tela.",
+  "reels": [
+    {
+      "id": "reel-01-link-falso",
+      "titulo": "5 sinais de link falso",
+      "post": {
+        "titulo": "5 sinais de que um link é golpe (em 45 segundos)",
+        "texto": "Chegou um SMS dizendo que sua conta foi bloqueada? Antes de tocar no link, confira estes cinco sinais: marca colada no domínio, final estranho como .top ou .xyz, pressa e ameaça, link encurtado e página pedindo senha ou código. Na dúvida, cole o link no Spectra e veja o laudo antes de abrir."
+      },
+      "falas": [
+        { "voz": "narrador", "texto": "Chegou um SMS dizendo que sua conta foi bloqueada?", "destaques": ["bloqueada"], "cena": { "tipo": "sms", "remetente": "BANCO-AVISO", "mensagem": "Sua conta foi BLOQUEADA. Regularize em 24h: nubank-desbloqueio-pix.top" }, "titulo": "LINK FALSO?" },
+        { "voz": "narrador", "texto": "Calma. Antes de tocar, confere esses cinco sinais.", "destaques": ["cinco", "sinais"], "cena": { "tipo": "contador", "numero": "5", "legenda": "sinais de golpe" }, "titulo": "5 SINAIS" },
+        { "voz": "narrador", "texto": "Um: o nome do banco colado em outras palavras no domínio.", "destaques": ["colado"], "cena": { "tipo": "url", "url": "nubank-desbloqueio-pix.top", "marca": "nubank", "rotulo": "marca colada" }, "titulo": "1. MARCA COLADA" },
+        { "voz": "narrador", "texto": "Dois: um final estranho, tipo ponto top, ponto xyz ou ponto click.", "destaques": ["top", "xyz", "click"], "cena": { "tipo": "fichas", "itens": [".top", ".xyz", ".click"], "cor": "perigo" }, "titulo": "2. FINAL ESTRANHO" },
+        { "voz": "narrador", "texto": "Três: pressa e ameaça. Vinte e quatro horas, senão você perde tudo.", "destaques": ["pressa", "ameaça"], "cena": { "tipo": "relogio", "texto": "23:59:41", "legenda": "prazo falso" }, "titulo": "3. PRESSA" },
+        { "voz": "narrador", "texto": "Quatro: link encurtado, que esconde para onde você vai.", "destaques": ["encurtado"], "cena": { "tipo": "url", "url": "bit.ly/3xK9pQ", "marca": "bit.ly", "rotulo": "destino escondido" }, "titulo": "4. ENCURTADOR" },
+        { "voz": "narrador", "texto": "Cinco: a página pede senha, código ou dados do cartão.", "destaques": ["senha", "código", "cartão"], "cena": { "tipo": "formulario", "campos": ["Senha do app", "Código SMS", "Número do cartão"] }, "titulo": "5. PEDE SENHA" },
+        { "voz": "mascote", "texto": "Na dúvida, cola o link no Spectra e vê o laudo antes de abrir.", "destaques": ["Spectra", "laudo"], "cena": { "tipo": "laudo", "url": "nubank-desbloqueio-pix.top", "nota": 92, "nivel": "CRÍTICO" }, "titulo": "NA DÚVIDA?" }
+      ]
+    },
+    {
+      "id": "reel-02-phishing-smishing-vishing",
+      "titulo": "Phishing x Smishing x Vishing",
+      "post": {
+        "titulo": "Phishing, smishing e vishing: não é a mesma coisa",
+        "texto": "Os três são o mesmo golpe com roupas diferentes: phishing chega por e-mail, smishing por SMS e WhatsApp, vishing por ligação. Em todos, o golpista finge ser alguém de confiança, cria urgência e pede dados. A defesa é a mesma: não clicar no impulso, desligar e procurar o canal oficial."
+      },
+      "falas": [
+        { "voz": "narrador", "texto": "Phishing, smishing e vishing. Não é a mesma coisa.", "destaques": ["Phishing", "smishing", "vishing"], "cena": { "tipo": "trio", "itens": ["PHISHING", "SMISHING", "VISHING"] }, "titulo": "NÃO É A MESMA COISA" },
+        { "voz": "narrador", "texto": "Phishing chega por e-mail, com logo bonitinho e um botão: verificar conta.", "destaques": ["e-mail", "verificar"], "cena": { "tipo": "email", "de": "seguranca@banco-verificacao.click", "assunto": "Atividade incomum na sua conta", "botao": "Verificar conta" }, "titulo": "PHISHING" },
+        { "voz": "narrador", "texto": "Smishing é o mesmo golpe, só que por SMS ou WhatsApp. Taxa da encomenda, Pix pendente.", "destaques": ["SMS", "WhatsApp"], "cena": { "tipo": "sms", "remetente": "CORREIOS-INFO", "mensagem": "Sua encomenda está retida. Pague a taxa de R$ 4,90: rastreio-taxa.xyz" }, "titulo": "SMISHING" },
+        { "voz": "narrador", "texto": "E vishing é por ligação. Alguém da central diz que viu uma compra suspeita.", "destaques": ["ligação", "central"], "cena": { "tipo": "ligacao", "nome": "Central de Segurança", "numero": "0800 ••• ••••" }, "titulo": "VISHING" },
+        { "voz": "narrador", "texto": "Nos três, o golpista finge ser de confiança, cria urgência e pede seus dados.", "destaques": ["confiança", "urgência", "dados"], "cena": { "tipo": "fichas", "itens": ["finge confiança", "cria urgência", "pede dados"], "cor": "atencao" }, "titulo": "O MESMO TRUQUE" },
+        { "voz": "mascote", "texto": "A defesa também é a mesma: não age no impulso. Desliga, e procura o canal oficial.", "destaques": ["impulso", "oficial"], "cena": { "tipo": "fichas", "itens": ["respira", "desliga", "canal oficial"], "cor": "seguro" }, "titulo": "A DEFESA" },
+        { "voz": "mascote", "texto": "E se chegou um link, passa no Spectra primeiro.", "destaques": ["Spectra"], "cena": { "tipo": "laudo", "url": "banco-verificacao.click", "nota": 86, "nivel": "CRÍTICO" }, "titulo": "SPECTRA" }
+      ]
+    },
+    {
+      "id": "reel-03-o-que-acontece-no-clique",
+      "titulo": "O que acontece quando você clica",
+      "post": {
+        "titulo": "O que acontece quando você clica num link de golpe",
+        "texto": "Um clique pode passar por vários redirecionamentos, cair numa página idêntica à do seu banco e gravar tudo o que você digita. Cookies e scripts escondidos ajudam o golpista a rastrear e reaproveitar o acesso. Por isso o Spectra faz uma visita controlada: abre o link como um navegador anônimo, sem executar nada, e conta o que encontrou."
+      },
+      "falas": [
+        { "voz": "narrador", "texto": "O que acontece quando você clica num link de golpe?", "destaques": ["clica"], "cena": { "tipo": "clique", "url": "promo-cashback.top/resgatar" }, "titulo": "1 CLIQUE" },
+        { "voz": "narrador", "texto": "Primeiro, ele te joga por vários redirecionamentos, pra esconder o destino.", "destaques": ["redirecionamentos"], "cena": { "tipo": "saltos", "itens": ["promo-cashback.top", "trk.redir-7.xyz", "cdn-auth.click", "itau-login.app.top"] }, "titulo": "REDIRECIONAMENTOS" },
+        { "voz": "narrador", "texto": "No fim, cai numa página igualzinha à do seu banco.", "destaques": ["igualzinha"], "cena": { "tipo": "formulario", "campos": ["Agência e conta", "Senha de 6 dígitos", "Token"] }, "titulo": "PÁGINA CLONE" },
+        { "voz": "narrador", "texto": "Tudo o que você digita vai direto pro golpista. Senha, código, cartão.", "destaques": ["golpista"], "cena": { "tipo": "vazamento", "itens": ["senha", "código", "cartão"] }, "titulo": "DADOS VAZADOS" },
+        { "voz": "narrador", "texto": "E cookies e scripts escondidos ajudam a te rastrear e reaproveitar o acesso.", "destaques": ["cookies", "scripts"], "cena": { "tipo": "fichas", "itens": ["cookie de rastreio", "script ofuscado", "iframe oculto"], "cor": "perigo" }, "titulo": "ESCONDIDO" },
+        { "voz": "mascote", "texto": "Por isso o Spectra faz uma visita controlada. Abre o link por você, sem executar nada.", "destaques": ["visita", "controlada"], "cena": { "tipo": "saltos", "itens": ["Spectra visita", "segue 4 saltos", "lê cookies", "sem executar nada"], "cor": "seguro" }, "titulo": "VISITA CONTROLADA" },
+        { "voz": "mascote", "texto": "E te mostra o laudo, antes de você colocar seus dados em risco.", "destaques": ["laudo"], "cena": { "tipo": "laudo", "url": "promo-cashback.top", "nota": 100, "nivel": "CRÍTICO" }, "titulo": "VÊ O LAUDO" }
+      ]
+    }
+  ]
+}

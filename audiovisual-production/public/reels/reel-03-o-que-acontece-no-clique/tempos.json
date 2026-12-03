@@ -1,0 +1,471 @@
+{
+ "falas": [
+  {
+   "arquivo": "reels/reel-03-o-que-acontece-no-clique/fala-01.mp3",
+   "duracao": 3.552,
+   "palavras": [
+    {
+     "texto": "O",
+     "inicio": 0.096,
+     "fim": 0.212
+    },
+    {
+     "texto": "que",
+     "inicio": 0.224,
+     "fim": 0.328
+    },
+    {
+     "texto": "acontece",
+     "inicio": 0.339,
+     "fim": 0.953
+    },
+    {
+     "texto": "quando",
+     "inicio": 0.964,
+     "fim": 1.173
+    },
+    {
+     "texto": "você",
+     "inicio": 1.184,
+     "fim": 1.439
+    },
+    {
+     "texto": "clica",
+     "inicio": 1.45,
+     "fim": 1.798
+    },
+    {
+     "texto": "num",
+     "inicio": 1.809,
+     "fim": 1.96
+    },
+    {
+     "texto": "link",
+     "inicio": 1.971,
+     "fim": 2.272
+    },
+    {
+     "texto": "de",
+     "inicio": 2.284,
+     "fim": 2.376
+    },
+    {
+     "texto": "golpe?",
+     "inicio": 2.388,
+     "fim": 2.747
+    }
+   ]
+  },
+  {
+   "arquivo": "reels/reel-03-o-que-acontece-no-clique/fala-02.mp3",
+   "duracao": 4.92,
+   "palavras": [
+    {
+     "texto": "Primeiro,",
+     "inicio": 0.096,
+     "fim": 0.536
+    },
+    {
+     "texto": "ele",
+     "inicio": 0.768,
+     "fim": 0.895
+    },
+    {
+     "texto": "te",
+     "inicio": 0.906,
+     "fim": 0.999
+    },
+    {
+     "texto": "joga",
+     "inicio": 1.011,
+     "fim": 1.393
+    },
+    {
+     "texto": "por",
+     "inicio": 1.404,
+     "fim": 1.543
+    },
+    {
+     "texto": "vários",
+     "inicio": 1.555,
+     "fim": 1.867
+    },
+    {
+     "texto": "redirecionamentos,",
+     "inicio": 1.879,
+     "fim": 2.77
+    },
+    {
+     "texto": "pra",
+     "inicio": 2.978,
+     "fim": 3.129
+    },
+    {
+     "texto": "esconder",
+     "inicio": 3.14,
+     "fim": 3.557
+    },
+    {
+     "texto": "o",
+     "inicio": 3.568,
+     "fim": 3.615
+    },
+    {
+     "texto": "destino.",
+     "inicio": 3.626,
+     "fim": 4.112
+    }
+   ]
+  },
+  {
+   "arquivo": "reels/reel-03-o-que-acontece-no-clique/fala-03.mp3",
+   "duracao": 3.552,
+   "palavras": [
+    {
+     "texto": "No",
+     "inicio": 0.096,
+     "fim": 0.258
+    },
+    {
+     "texto": "fim,",
+     "inicio": 0.27,
+     "fim": 0.548
+    },
+    {
+     "texto": "cai",
+     "inicio": 0.756,
+     "fim": 0.906
+    },
+    {
+     "texto": "numa",
+     "inicio": 0.918,
+     "fim": 1.126
+    },
+    {
+     "texto": "página",
+     "inicio": 1.138,
+     "fim": 1.485
+    },
+    {
+     "texto": "igualzinha",
+     "inicio": 1.497,
+     "fim": 2.006
+    },
+    {
+     "texto": "à",
+     "inicio": 2.018,
+     "fim": 2.041
+    },
+    {
+     "texto": "do",
+     "inicio": 2.052,
+     "fim": 2.156
+    },
+    {
+     "texto": "seu",
+     "inicio": 2.168,
+     "fim": 2.353
+    },
+    {
+     "texto": "banco.",
+     "inicio": 2.365,
+     "fim": 2.735
+    }
+   ]
+  },
+  {
+   "arquivo": "reels/reel-03-o-que-acontece-no-clique/fala-04.mp3",
+   "duracao": 5.856,
+   "palavras": [
+    {
+     "texto": "Tudo",
+     "inicio": 0.096,
+     "fim": 0.328
+    },
+    {
+     "texto": "o",
+     "inicio": 0.339,
+     "fim": 0.362
+    },
+    {
+     "texto": "que",
+     "inicio": 0.374,
+     "fim": 0.455
+    },
+    {
+     "texto": "você",
+     "inicio": 0.467,
+     "fim": 0.71
+    },
+    {
+     "texto": "digita",
+     "inicio": 0.721,
+     "fim": 1.161
+    },
+    {
+     "texto": "vai",
+     "inicio": 1.173,
+     "fim": 1.312
+    },
+    {
+     "texto": "direto",
+     "inicio": 1.323,
+     "fim": 1.717
+    },
+    {
+     "texto": "pro",
+     "inicio": 1.728,
+     "fim": 1.867
+    },
+    {
+     "texto": "golpista.",
+     "inicio": 1.879,
+     "fim": 2.423
+    },
+    {
+     "texto": "Senha,",
+     "inicio": 3.218,
+     "fim": 3.681
+    },
+    {
+     "texto": "código,",
+     "inicio": 3.889,
+     "fim": 4.352
+    },
+    {
+     "texto": "cartão.",
+     "inicio": 4.56,
+     "fim": 5.058
+    }
+   ]
+  },
+  {
+   "arquivo": "reels/reel-03-o-que-acontece-no-clique/fala-05.mp3",
+   "duracao": 5.04,
+   "palavras": [
+    {
+     "texto": "E",
+     "inicio": 0.096,
+     "fim": 0.212
+    },
+    {
+     "texto": "cookies",
+     "inicio": 0.224,
+     "fim": 0.559
+    },
+    {
+     "texto": "e",
+     "inicio": 0.571,
+     "fim": 0.652
+    },
+    {
+     "texto": "scripts",
+     "inicio": 0.663,
+     "fim": 1.126
+    },
+    {
+     "texto": "escondidos",
+     "inicio": 1.138,
+     "fim": 1.705
+    },
+    {
+     "texto": "ajudam",
+     "inicio": 1.717,
+     "fim": 2.226
+    },
+    {
+     "texto": "a",
+     "inicio": 2.237,
+     "fim": 2.272
+    },
+    {
+     "texto": "te",
+     "inicio": 2.284,
+     "fim": 2.388
+    },
+    {
+     "texto": "rastrear",
+     "inicio": 2.4,
+     "fim": 2.944
+    },
+    {
+     "texto": "e",
+     "inicio": 2.955,
+     "fim": 2.978
+    },
+    {
+     "texto": "reaproveitar",
+     "inicio": 2.99,
+     "fim": 3.673
+    },
+    {
+     "texto": "o",
+     "inicio": 3.684,
+     "fim": 3.731
+    },
+    {
+     "texto": "acesso.",
+     "inicio": 3.742,
+     "fim": 4.24
+    }
+   ]
+  },
+  {
+   "arquivo": "reels/reel-03-o-que-acontece-no-clique/fala-06.mp3",
+   "duracao": 5.784,
+   "palavras": [
+    {
+     "texto": "Por",
+     "inicio": 0.097,
+     "fim": 0.227
+    },
+    {
+     "texto": "isso",
+     "inicio": 0.239,
+     "fim": 0.498
+    },
+    {
+     "texto": "o",
+     "inicio": 0.51,
+     "fim": 0.545
+    },
+    {
+     "texto": "Spectra",
+     "inicio": 0.557,
+     "fim": 1.029
+    },
+    {
+     "texto": "faz",
+     "inicio": 1.041,
+     "fim": 1.206
+    },
+    {
+     "texto": "uma",
+     "inicio": 1.217,
+     "fim": 1.453
+    },
+    {
+     "texto": "visita",
+     "inicio": 1.465,
+     "fim": 1.842
+    },
+    {
+     "texto": "controlada.",
+     "inicio": 1.854,
+     "fim": 2.526
+    },
+    {
+     "texto": "Abre",
+     "inicio": 2.771,
+     "fim": 3.019
+    },
+    {
+     "texto": "o",
+     "inicio": 3.031,
+     "fim": 3.054
+    },
+    {
+     "texto": "link",
+     "inicio": 3.066,
+     "fim": 3.349
+    },
+    {
+     "texto": "por",
+     "inicio": 3.361,
+     "fim": 3.491
+    },
+    {
+     "texto": "você,",
+     "inicio": 3.502,
+     "fim": 3.833
+    },
+    {
+     "texto": "sem",
+     "inicio": 3.856,
+     "fim": 4.068
+    },
+    {
+     "texto": "executar",
+     "inicio": 4.08,
+     "fim": 4.552
+    },
+    {
+     "texto": "nada.",
+     "inicio": 4.564,
+     "fim": 4.965
+    }
+   ]
+  },
+  {
+   "arquivo": "reels/reel-03-o-que-acontece-no-clique/fala-07.mp3",
+   "duracao": 4.296,
+   "palavras": [
+    {
+     "texto": "E",
+     "inicio": 0.097,
+     "fim": 0.191
+    },
+    {
+     "texto": "te",
+     "inicio": 0.203,
+     "fim": 0.309
+    },
+    {
+     "texto": "mostra",
+     "inicio": 0.321,
+     "fim": 0.675
+    },
+    {
+     "texto": "o",
+     "inicio": 0.687,
+     "fim": 0.722
+    },
+    {
+     "texto": "laudo,",
+     "inicio": 0.734,
+     "fim": 1.111
+    },
+    {
+     "texto": "antes",
+     "inicio": 1.194,
+     "fim": 1.477
+    },
+    {
+     "texto": "de",
+     "inicio": 1.489,
+     "fim": 1.559
+    },
+    {
+     "texto": "você",
+     "inicio": 1.571,
+     "fim": 1.819
+    },
+    {
+     "texto": "colocar",
+     "inicio": 1.831,
+     "fim": 2.302
+    },
+    {
+     "texto": "seus",
+     "inicio": 2.314,
+     "fim": 2.55
+    },
+    {
+     "texto": "dados",
+     "inicio": 2.562,
+     "fim": 2.845
+    },
+    {
+     "texto": "em",
+     "inicio": 2.857,
+     "fim": 3.022
+    },
+    {
+     "texto": "risco.",
+     "inicio": 3.034,
+     "fim": 3.47
+    }
+   ]
+  }
+ ]
+}

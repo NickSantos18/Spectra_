@@ -61,3 +61,34 @@ audiovisual-production/
 - **Links da demonstração:** o link montado do Itaú (`203.0.113.7` é um IP reservado para documentação), a página de teste de segurança WICAR e o GitHub como site legítimo. Golpes reais são derrubados em poucas horas, por isso não sustentam uma gravação reproduzível.
 - **As notas mostradas são as que o site publicado deu na captura.** Se refizer a captura outro dia, notas que dependem do VirusTotal podem mudar. A cena "Nota" lista os 5 sinais do link montado, que não dependem de nenhuma fonte externa.
 - O aplicativo **não foi alterado para o vídeo**. As duas correções feitas no laudo durante a produção (alerta de "pede senha" e o texto do card de motores) foram bugs reais, encontrados ao revisar as capturas e publicados no site.
+
+## Reels de cibersegurança para o blog
+
+Três vídeos verticais (1080x1920, cerca de 40 s cada) para o blog do Spectra,
+no formato de reels: mascote em blocos 3D (o Spec, feito só com CSS 3D), cartão
+da cena no alto, narração com voz neural em português e legenda palavra por
+palavra com as palavras-chave em amarelo. Personagens, cenas e roteiros são
+originais.
+
+| Composição | Tema |
+| --- | --- |
+| `reel-01-link-falso` | 5 sinais de que um link é golpe |
+| `reel-02-phishing-smishing-vishing` | Phishing, smishing e vishing: não é a mesma coisa |
+| `reel-03-o-que-acontece-no-clique` | O que acontece quando você clica num link de golpe |
+
+Como refazer:
+
+```bash
+pip install edge-tts
+python scripts/render/vozes.py      # narração + tempo de cada palavra (public/reels/<id>/)
+npx remotion render src/index.ts reel-01-link-falso output/reel-01-link-falso.mp4 --codec=h264 --audio-codec=aac --crf=23
+```
+
+- **Roteiros e textos dos posts:** `reels/roteiros.json` (cada fala tem voz, texto,
+  destaques da legenda, título e o tipo de cartão da cena).
+- **Código:** `src/reels/` (`Reel.tsx` monta o vídeo, `Cenas.tsx` tem os cartões,
+  `Voxel.tsx` os personagens, `dados.ts` a linha do tempo).
+- **Voz:** `pt-BR-AntonioNeural` (narrador) e `pt-BR-FranciscaNeural` (mascote),
+  pelas vozes neurais da Microsoft. O texto dos roteiros vai para esse serviço,
+  então não coloque dados pessoais neles.
+- **Publicar:** Admin → Blog e avisos → Post do blog, com o MP4 como capa (limite de 40 MB).

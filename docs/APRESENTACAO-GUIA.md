@@ -10,7 +10,7 @@ Roteiro para explicar o Spectra a um público de cerca de 60 pessoas, do "o que 
 2. **Acorde o servidor 5 minutos antes.** O Render gratuito "dorme" depois de um tempo sem acesso, e a primeira visita leva perto de **1 minuto** com uma tela preta escrita "SERVICE WAKING UP". Abra https://spectra-jo6j.onrender.com antes de começar.
 3. **Confira as fontes de reputação:** https://spectra-jo6j.onrender.com/api/saude deve mostrar `"virustotal": true` e `"phishtank": true`.
 4. **Tenha os links da demonstração num bloco de notas**, nunca abertos no navegador (lista na seção 9).
-5. **Contatos do rodapé ainda são de exemplo:** `(11) 99999-9999`, `@spectra.seguranca` e `contato@spectra.app` aparecem em todas as páginas. Troque pelos reais em `frontend/parciais/rodape.html` antes da apresentação, ou avise que são ilustrativos.
+5. **Abra o site uns 5 minutos antes:** o plano gratuito do Render "dorme" depois de 15 minutos sem acesso, e a primeira visita pode levar quase 1 minuto. Entre na conta antes de começar.
 6. **Limite de uso:** cada IP pode fazer **30 análises a cada 5 minutos**, e o VirusTotal gratuito responde **4 consultas por minuto**. Se a plateia toda usar o mesmo Wi-Fi, alguns verão "Muitas análises em pouco tempo". Na demonstração, faça uma análise por vez, com uns 15 segundos entre elas.
 
 ---

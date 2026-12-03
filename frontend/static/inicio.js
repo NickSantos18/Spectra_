@@ -338,7 +338,10 @@ const RESPOSTAS = [
   {
     gatilho: ["suporte", "contato", "atendente", "falar com", "whatsapp", "e mail", "email"],
     rotulo: "Falar com o suporte",
-    texto: "Você pode escrever para contato@spectra.app. Os outros canais estão no rodapé da página.",
+    texto:
+      "O atendimento é feito aqui mesmo, pela plataforma: me pergunte o que precisar e, " +
+      "com uma conta, você também pode publicar sua dúvida no Explorar ou mandar " +
+      "mensagem em Conversas.",
   },
   {
     gatilho: ["posso fazer", "da pra fazer", "da para fazer", "funcionalidade", "recursos"],

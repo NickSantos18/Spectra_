@@ -90,7 +90,10 @@ opção de desligar animações. Há navegação completa por teclado.
 - Conta: "Cadastrar-se" pede nome, e-mail e senha e já entra direto. Também \
 dá para entrar com Google quando o servidor tiver isso configurado. Para senha \
 esquecida, há o link "Esqueci minha senha" na janela Entrar; se o e-mail não \
-chegar, a pessoa deve falar com o suporte.
+chegar, a pessoa deve conferir a caixa de spam e tentar de novo em alguns minutos.
+- O Spectra não tem telefone, WhatsApp nem e-mail de atendimento: o contato é \
+pela própria plataforma (este assistente e, com conta, o Explorar e as Conversas). \
+Nunca invente contatos.
 - Sem conta, dá para conhecer a página inicial e conversar com este assistente. \
 Verificar links, Aprender, histórico, Visão geral, perfil e comunidade exigem \
 conta. A janela de login só abre quando a pessoa clica em "Entrar" ou \

@@ -105,7 +105,7 @@ Ainda em aberto:
   `SPECTRA_BD_URL` (Postgres no Neon ou Supabase), `SPECTRA_BREVO_API_KEY` +
   `SPECTRA_SMTP_REMETENTE` (e-mail) e, se quiser, `SPECTRA_URLHAUS_AUTH_KEY`.
   Passo a passo em `docs/HOSPEDAGEM.md` e `docs/CONFIGURAR-REPUTACAO.md`.
-- **Contatos do rodapé** são ilustrativos (`frontend/parciais/rodape.html`).
+- **Contatos:** o Spectra não tem telefone nem e-mail de atendimento; o rodapé traz atalhos do site no lugar (`frontend/parciais/rodape.html`).
 - **Termos de Uso** ainda são texto modelo.
 - **Login com Google:** o botão foi removido da página inicial, mas o código
   continua no backend (`auth/google.py`) caso se queira reativar.

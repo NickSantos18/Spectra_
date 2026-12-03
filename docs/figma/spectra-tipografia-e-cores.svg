@@ -1,0 +1,464 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="3382" viewBox="0 0 2400 3382">
+<rect id="Fundo" x="0.0" y="0.0" width="2400.0" height="3382" rx="0" fill="#FFFFFF"/>
+<g id="Cabeçalho">
+<text x="96.0" y="124.0" font-family="Hanken Grotesk" font-weight="800" font-size="26" fill="#118E94" text-anchor="start" letter-spacing="11.7">SPECTRA</text>
+<text x="96.0" y="212.0" font-family="Hanken Grotesk" font-weight="800" font-size="72" fill="#0D1626" text-anchor="start" letter-spacing="-1">Manual de tipografia e cores</text>
+<text x="96.0" y="262.0" font-family="Inter" font-weight="400" font-size="22" fill="#3A4A63" text-anchor="start">As fontes que organizam títulos, explicações e dados técnicos no Spectra, e os tokens de cor da interface nos temas escuro e claro.</text>
+</g>
+<g id="Tipografia">
+<text x="96.0" y="400.0" font-family="Hanken Grotesk" font-weight="700" font-size="40" fill="#0D1626" text-anchor="start" letter-spacing="0.8">TIPOGRAFIA</text>
+<text x="96.0" y="440.0" font-family="Inter" font-weight="400" font-size="18" fill="#3A4A63" text-anchor="start">Três famílias com papéis fixos: títulos e ações, leitura e dados técnicos.</text>
+<g id="Família / Hanken Grotesk">
+<rect x="96.0" y="480.0" width="714.7" height="480.0" rx="20" fill="#F3F6FA" stroke="#D5DEE8" stroke-width="1"/>
+<text x="128.0" y="532.0" font-family="Inter" font-weight="600" font-size="13" fill="#0B6E73" text-anchor="start" letter-spacing="1.3">TÍTULOS E AÇÕES</text>
+<text x="124.0" y="670.0" font-family="Hanken Grotesk" font-weight="800" font-size="120" fill="#0D1626" text-anchor="start">Aa</text>
+<text x="128.0" y="732.0" font-family="Hanken Grotesk" font-weight="700" font-size="34" fill="#0D1626" text-anchor="start">Hanken Grotesk</text>
+<text x="128.0" y="772.0" font-family="Inter" font-weight="400" font-size="18" fill="#3A4A63" text-anchor="start">Títulos, vereditos e botões.</text>
+<text x="128.0" y="830.0" font-family="Hanken Grotesk" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">ABCDEFGHIJKLMNOPQRSTUVWXYZ</text>
+<text x="128.0" y="860.0" font-family="Hanken Grotesk" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">abcdefghijklmnopqrstuvwxyz</text>
+<text x="128.0" y="890.0" font-family="Hanken Grotesk" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">0123456789 · áéíóúâêôãõç</text>
+<text x="128.0" y="928.0" font-family="JetBrains Mono" font-weight="400" font-size="13" fill="#56657E" text-anchor="start">Regular · SemiBold · Bold · ExtraBold</text>
+</g>
+<g id="Família / Inter">
+<rect x="842.7" y="480.0" width="714.7" height="480.0" rx="20" fill="#F3F6FA" stroke="#D5DEE8" stroke-width="1"/>
+<text x="874.7" y="532.0" font-family="Inter" font-weight="600" font-size="13" fill="#0B6E73" text-anchor="start" letter-spacing="1.3">LEITURA</text>
+<text x="870.7" y="670.0" font-family="Inter" font-weight="400" font-size="120" fill="#0D1626" text-anchor="start">Aa</text>
+<text x="874.7" y="732.0" font-family="Inter" font-weight="600" font-size="34" fill="#0D1626" text-anchor="start">Inter</text>
+<text x="874.7" y="772.0" font-family="Inter" font-weight="400" font-size="18" fill="#3A4A63" text-anchor="start">Parágrafos e textos de apoio.</text>
+<text x="874.7" y="830.0" font-family="Inter" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">ABCDEFGHIJKLMNOPQRSTUVWXYZ</text>
+<text x="874.7" y="860.0" font-family="Inter" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">abcdefghijklmnopqrstuvwxyz</text>
+<text x="874.7" y="890.0" font-family="Inter" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">0123456789 · áéíóúâêôãõç</text>
+<text x="874.7" y="928.0" font-family="JetBrains Mono" font-weight="400" font-size="13" fill="#56657E" text-anchor="start">Regular · Medium · Semi Bold</text>
+</g>
+<g id="Família / JetBrains Mono">
+<rect x="1589.3" y="480.0" width="714.7" height="480.0" rx="20" fill="#F3F6FA" stroke="#D5DEE8" stroke-width="1"/>
+<text x="1621.3" y="532.0" font-family="Inter" font-weight="600" font-size="13" fill="#0B6E73" text-anchor="start" letter-spacing="1.3">DADOS TÉCNICOS</text>
+<text x="1617.3" y="670.0" font-family="JetBrains Mono" font-weight="500" font-size="120" fill="#0D1626" text-anchor="start">Aa</text>
+<text x="1621.3" y="732.0" font-family="JetBrains Mono" font-weight="700" font-size="34" fill="#0D1626" text-anchor="start">JetBrains Mono</text>
+<text x="1621.3" y="772.0" font-family="Inter" font-weight="400" font-size="18" fill="#3A4A63" text-anchor="start">Domínios, códigos e rótulos.</text>
+<text x="1621.3" y="830.0" font-family="JetBrains Mono" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">ABCDEFGHIJKLMNOPQRSTUVWXYZ</text>
+<text x="1621.3" y="860.0" font-family="JetBrains Mono" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">abcdefghijklmnopqrstuvwxyz</text>
+<text x="1621.3" y="890.0" font-family="JetBrains Mono" font-weight="400" font-size="18" fill="#56657E" text-anchor="start">0123456789 · áéíóúâêôãõç</text>
+<text x="1621.3" y="928.0" font-family="JetBrains Mono" font-weight="400" font-size="13" fill="#56657E" text-anchor="start">Regular · Medium · Bold</text>
+</g>
+</g>
+<g id="Escala de referência">
+<rect x="96.0" y="1010.0" width="1040.0" height="624.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<text x="128.0" y="1060.0" font-family="Inter" font-weight="600" font-size="13" fill="#0B6E73" text-anchor="start" letter-spacing="1.3">ESCALA DE REFERÊNCIA</text>
+<text x="128.0" y="1090.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">Tamanhos para telas maiores / celulares, em pixels, seguidos do peso da fonte.</text>
+<g id="Escala / H1">
+<rect x="128.0" y="1122.0" width="976.0" height="1.0" rx="0" fill="#D5DEE8"/>
+<text x="128.0" y="1169.0" font-family="JetBrains Mono" font-weight="500" font-size="14" fill="#0B6E73" text-anchor="start">H1</text>
+<text x="266.0" y="1178.0" font-family="Hanken Grotesk" font-weight="800" font-size="40" fill="#0D1626" text-anchor="start">Laudo de link</text>
+<text x="1104.0" y="1169.0" font-family="JetBrains Mono" font-weight="400" font-size="15" fill="#56657E" text-anchor="end">40 / 32 px · 800</text>
+</g>
+<g id="Escala / H2">
+<rect x="128.0" y="1206.0" width="976.0" height="1.0" rx="0" fill="#D5DEE8"/>
+<text x="128.0" y="1253.0" font-family="JetBrains Mono" font-weight="500" font-size="14" fill="#0B6E73" text-anchor="start">H2</text>
+<text x="266.0" y="1259.9" font-family="Hanken Grotesk" font-weight="700" font-size="34" fill="#0D1626" text-anchor="start">Resumo da análise</text>
+<text x="1104.0" y="1253.0" font-family="JetBrains Mono" font-weight="400" font-size="15" fill="#56657E" text-anchor="end">34 / 26 px · 700</text>
+</g>
+<g id="Escala / H3">
+<rect x="128.0" y="1290.0" width="976.0" height="1.0" rx="0" fill="#D5DEE8"/>
+<text x="128.0" y="1337.0" font-family="JetBrains Mono" font-weight="500" font-size="14" fill="#0B6E73" text-anchor="start">H3</text>
+<text x="266.0" y="1341.8" font-family="Hanken Grotesk" font-weight="700" font-size="28" fill="#0D1626" text-anchor="start">Certificado válido</text>
+<text x="1104.0" y="1337.0" font-family="JetBrains Mono" font-weight="400" font-size="15" fill="#56657E" text-anchor="end">28 / 22 px · 700</text>
+</g>
+<g id="Escala / H4">
+<rect x="128.0" y="1374.0" width="976.0" height="1.0" rx="0" fill="#D5DEE8"/>
+<text x="128.0" y="1421.0" font-family="JetBrains Mono" font-weight="500" font-size="14" fill="#0B6E73" text-anchor="start">H4</text>
+<text x="266.0" y="1424.4" font-family="Hanken Grotesk" font-weight="600" font-size="24" fill="#0D1626" text-anchor="start">Detalhes da conexão</text>
+<text x="1104.0" y="1421.0" font-family="JetBrains Mono" font-weight="400" font-size="15" fill="#56657E" text-anchor="end">24 / 19 px · 600</text>
+</g>
+<g id="Escala / Parágrafo">
+<rect x="128.0" y="1458.0" width="976.0" height="1.0" rx="0" fill="#D5DEE8"/>
+<text x="128.0" y="1505.0" font-family="JetBrains Mono" font-weight="500" font-size="14" fill="#0B6E73" text-anchor="start">Parágrafo</text>
+<text x="266.0" y="1505.6" font-family="Inter" font-weight="400" font-size="16" fill="#0D1626" text-anchor="start">Confira o endereço antes de continuar.</text>
+<text x="1104.0" y="1505.0" font-family="JetBrains Mono" font-weight="400" font-size="15" fill="#56657E" text-anchor="end">16 px · 400</text>
+</g>
+<g id="Escala / Apoio">
+<rect x="128.0" y="1542.0" width="976.0" height="1.0" rx="0" fill="#D5DEE8"/>
+<text x="128.0" y="1589.0" font-family="JetBrains Mono" font-weight="500" font-size="14" fill="#0B6E73" text-anchor="start">Apoio</text>
+<text x="266.0" y="1588.9" font-family="Inter" font-weight="400" font-size="14" fill="#0D1626" text-anchor="start">A consulta usa informações públicas.</text>
+<text x="1104.0" y="1589.0" font-family="JetBrains Mono" font-weight="400" font-size="15" fill="#56657E" text-anchor="end">14 px · 400</text>
+</g>
+</g>
+<g id="Contrastes">
+<text x="1168.0" y="1022.0" font-family="Inter" font-weight="600" font-size="13" fill="#0B6E73" text-anchor="start" letter-spacing="1.3">CONTRASTES</text>
+<g id="Contraste / Tema escuro">
+<rect x="1168.0" y="1042.0" width="368.0" height="318.0" rx="16" fill="#070B14"/>
+<text x="1192.0" y="1086.0" font-family="Inter" font-weight="400" font-size="14" fill="#9FB0C8" text-anchor="start">Apoio – 14px</text>
+<text x="1192.0" y="1118.0" font-family="Inter" font-weight="400" font-size="16" fill="#E7EEF0" text-anchor="start">Parágrafo – 16px</text>
+<text x="1192.0" y="1162.0" font-family="Hanken Grotesk" font-weight="600" font-size="24" fill="#E7EEF0" text-anchor="start">H4 – 24px</text>
+<text x="1192.0" y="1210.0" font-family="Hanken Grotesk" font-weight="700" font-size="28" fill="#E7EEF0" text-anchor="start">H3 – 28px</text>
+<text x="1192.0" y="1264.0" font-family="Hanken Grotesk" font-weight="700" font-size="34" fill="#E7EEF0" text-anchor="start">H2 – 34px</text>
+<text x="1192.0" y="1328.0" font-family="Hanken Grotesk" font-weight="800" font-size="40" fill="#E7EEF0" text-anchor="start">H1 – 40px</text>
+<text x="1168.0" y="1394.0" font-family="Hanken Grotesk" font-weight="700" font-size="18" fill="#0D1626" text-anchor="start">Tema escuro</text>
+<text x="1168.0" y="1416.0" font-family="JetBrains Mono" font-weight="400" font-size="12" fill="#56657E" text-anchor="start">--base / --texto</text>
+</g>
+<g id="Contraste / Tema claro">
+<rect x="1552.0" y="1042.0" width="368.0" height="318.0" rx="16" fill="#F3F6FA" stroke="#D5DEE8" stroke-width="1"/>
+<text x="1576.0" y="1086.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Apoio – 14px</text>
+<text x="1576.0" y="1118.0" font-family="Inter" font-weight="400" font-size="16" fill="#0D1626" text-anchor="start">Parágrafo – 16px</text>
+<text x="1576.0" y="1162.0" font-family="Hanken Grotesk" font-weight="600" font-size="24" fill="#0D1626" text-anchor="start">H4 – 24px</text>
+<text x="1576.0" y="1210.0" font-family="Hanken Grotesk" font-weight="700" font-size="28" fill="#0D1626" text-anchor="start">H3 – 28px</text>
+<text x="1576.0" y="1264.0" font-family="Hanken Grotesk" font-weight="700" font-size="34" fill="#0D1626" text-anchor="start">H2 – 34px</text>
+<text x="1576.0" y="1328.0" font-family="Hanken Grotesk" font-weight="800" font-size="40" fill="#0D1626" text-anchor="start">H1 – 40px</text>
+<text x="1552.0" y="1394.0" font-family="Hanken Grotesk" font-weight="700" font-size="18" fill="#0D1626" text-anchor="start">Tema claro</text>
+<text x="1552.0" y="1416.0" font-family="JetBrains Mono" font-weight="400" font-size="12" fill="#56657E" text-anchor="start">--base / --texto</text>
+</g>
+<g id="Contraste / Sobre a primária">
+<rect x="1936.0" y="1042.0" width="368.0" height="318.0" rx="16" fill="#118E94"/>
+<text x="1960.0" y="1086.0" font-family="Inter" font-weight="400" font-size="14" fill="#04191A" text-anchor="start">Apoio – 14px</text>
+<text x="1960.0" y="1118.0" font-family="Inter" font-weight="400" font-size="16" fill="#04191A" text-anchor="start">Parágrafo – 16px</text>
+<text x="1960.0" y="1162.0" font-family="Hanken Grotesk" font-weight="600" font-size="24" fill="#04191A" text-anchor="start">H4 – 24px</text>
+<text x="1960.0" y="1210.0" font-family="Hanken Grotesk" font-weight="700" font-size="28" fill="#04191A" text-anchor="start">H3 – 28px</text>
+<text x="1960.0" y="1264.0" font-family="Hanken Grotesk" font-weight="700" font-size="34" fill="#04191A" text-anchor="start">H2 – 34px</text>
+<text x="1960.0" y="1328.0" font-family="Hanken Grotesk" font-weight="800" font-size="40" fill="#04191A" text-anchor="start">H1 – 40px</text>
+<text x="1936.0" y="1394.0" font-family="Hanken Grotesk" font-weight="700" font-size="18" fill="#0D1626" text-anchor="start">Sobre a primária</text>
+<text x="1936.0" y="1416.0" font-family="JetBrains Mono" font-weight="400" font-size="12" fill="#56657E" text-anchor="start">--primaria / --sobre-primaria</text>
+</g>
+</g>
+<g id="No laudo / exemplo de veredito">
+<text x="1168.0" y="1458.0" font-family="Inter" font-weight="600" font-size="13" fill="#0B6E73" text-anchor="start" letter-spacing="1.3">NO LAUDO · EXEMPLO DE VEREDITO</text>
+<rect x="1168.0" y="1478.0" width="1136.0" height="156.0" rx="20" fill="#0C1220" stroke="#1C2638" stroke-width="1"/>
+<rect x="1196.0" y="1504.0" width="104.0" height="30.0" rx="15" fill="#B88C19"/>
+<text x="1248.0" y="1524.0" font-family="Hanken Grotesk" font-weight="800" font-size="14" fill="#070B14" text-anchor="middle" letter-spacing="1.6">ATENÇÃO</text>
+<text x="1324.0" y="1525.0" font-family="Inter" font-weight="400" font-size="18" fill="#E7EEF0" text-anchor="start">Confirme o endereço por um canal oficial antes de abrir o link.</text>
+<text x="1196.0" y="1574.0" font-family="Inter" font-weight="400" font-size="13" fill="#7E8DA6" text-anchor="start">Domínio</text>
+<text x="1196.0" y="1604.0" font-family="JetBrains Mono" font-weight="500" font-size="20" fill="#E7EEF0" text-anchor="start">example.com</text>
+<text x="1416.0" y="1574.0" font-family="Inter" font-weight="400" font-size="13" fill="#7E8DA6" text-anchor="start">Protocolo</text>
+<text x="1416.0" y="1604.0" font-family="JetBrains Mono" font-weight="500" font-size="20" fill="#E7EEF0" text-anchor="start">HTTPS</text>
+<text x="1636.0" y="1574.0" font-family="Inter" font-weight="400" font-size="13" fill="#7E8DA6" text-anchor="start">Nota de risco</text>
+<text x="1636.0" y="1604.0" font-family="JetBrains Mono" font-weight="700" font-size="20" fill="#B88C19" text-anchor="start">32 / 100</text>
+</g>
+<g id="Cores">
+<text x="96.0" y="1800.0" font-family="Hanken Grotesk" font-weight="700" font-size="40" fill="#0D1626" text-anchor="start" letter-spacing="0.8">CORES</text>
+<text x="96.0" y="1840.0" font-family="Inter" font-weight="400" font-size="18" fill="#3A4A63" text-anchor="start">Os 21 tokens de cor da interface nos temas escuro e claro, com a função de cada um.</text>
+<g id="Token / --base">
+<rect x="96.0" y="1880.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--base / Escuro" x="112.0" y="1896.0" width="127.4" height="132.0" rx="14" fill="#070B14"/>
+<text x="124.0" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="124.0" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#070B14</text>
+<rect id="--base / Claro" x="247.4" y="1896.0" width="127.4" height="132.0" rx="14" fill="#F3F6FA" stroke="#D5DEE8" stroke-width="1"/>
+<text x="259.4" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
+<text x="259.4" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#F3F6FA</text>
+<text x="112.0" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--base</text>
+<text x="112.0" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Fundo principal</text>
+</g>
+<g id="Token / --base-2">
+<rect x="414.9" y="1880.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--base-2 / Escuro" x="430.9" y="1896.0" width="127.4" height="132.0" rx="14" fill="#0C1220"/>
+<text x="442.9" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="442.9" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0C1220</text>
+<rect id="--base-2 / Claro" x="566.3" y="1896.0" width="127.4" height="132.0" rx="14" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<text x="578.3" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
+<text x="578.3" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#FFFFFF</text>
+<text x="430.9" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--base-2</text>
+<text x="430.9" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Cartões e painéis</text>
+</g>
+<g id="Token / --base-3">
+<rect x="733.7" y="1880.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--base-3 / Escuro" x="749.7" y="1896.0" width="127.4" height="132.0" rx="14" fill="#121A2B"/>
+<text x="761.7" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="761.7" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#121A2B</text>
+<rect id="--base-3 / Claro" x="885.1" y="1896.0" width="127.4" height="132.0" rx="14" fill="#EAF0F6" stroke="#D5DEE8" stroke-width="1"/>
+<text x="897.1" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
+<text x="897.1" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#EAF0F6</text>
+<text x="749.7" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--base-3</text>
+<text x="749.7" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Superfície secundária</text>
+</g>
+<g id="Token / --base-4">
+<rect x="1052.6" y="1880.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--base-4 / Escuro" x="1068.6" y="1896.0" width="127.4" height="132.0" rx="14" fill="#18223A"/>
+<text x="1080.6" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="1080.6" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#18223A</text>
+<rect id="--base-4 / Claro" x="1204.0" y="1896.0" width="127.4" height="132.0" rx="14" fill="#DFE7F0"/>
+<text x="1216.0" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
+<text x="1216.0" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#DFE7F0</text>
+<text x="1068.6" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--base-4</text>
+<text x="1068.6" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Superfície elevada</text>
+</g>
+<g id="Token / --linha">
+<rect x="1371.4" y="1880.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--linha / Escuro" x="1387.4" y="1896.0" width="127.4" height="132.0" rx="14" fill="#1C2638"/>
+<text x="1399.4" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="1399.4" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#1C2638</text>
+<rect id="--linha / Claro" x="1522.9" y="1896.0" width="127.4" height="132.0" rx="14" fill="#D5DEE8"/>
+<text x="1534.9" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
+<text x="1534.9" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#D5DEE8</text>
+<text x="1387.4" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--linha</text>
+<text x="1387.4" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Bordas e separadores</text>
+</g>
+<g id="Token / --linha-forte">
+<rect x="1690.3" y="1880.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--linha-forte / Escuro" x="1706.3" y="1896.0" width="127.4" height="132.0" rx="14" fill="#2A3852"/>
+<text x="1718.3" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="1718.3" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#2A3852</text>
+<rect id="--linha-forte / Claro" x="1841.7" y="1896.0" width="127.4" height="132.0" rx="14" fill="#BCC9D8"/>
+<text x="1853.7" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
+<text x="1853.7" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#BCC9D8</text>
+<text x="1706.3" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--linha-forte</text>
+<text x="1706.3" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Bordas de maior contraste</text>
+</g>
+<g id="Token / --texto">
+<rect x="2009.1" y="1880.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--texto / Escuro" x="2025.1" y="1896.0" width="127.4" height="132.0" rx="14" fill="#E7EEF0" stroke="#D5DEE8" stroke-width="1"/>
+<text x="2037.1" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="2037.1" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#E7EEF0</text>
+<rect id="--texto / Claro" x="2160.6" y="1896.0" width="127.4" height="132.0" rx="14" fill="#0D1626"/>
+<text x="2172.6" y="1918.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="2172.6" y="2016.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0D1626</text>
+<text x="2025.1" y="2066.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--texto</text>
+<text x="2025.1" y="2094.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Texto principal</text>
+</g>
+<g id="Token / --texto-2">
+<rect x="96.0" y="2154.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--texto-2 / Escuro" x="112.0" y="2170.0" width="127.4" height="132.0" rx="14" fill="#9FB0C8"/>
+<text x="124.0" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="124.0" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#9FB0C8</text>
+<rect id="--texto-2 / Claro" x="247.4" y="2170.0" width="127.4" height="132.0" rx="14" fill="#3A4A63"/>
+<text x="259.4" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="259.4" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#3A4A63</text>
+<text x="112.0" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--texto-2</text>
+<text x="112.0" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Texto secundário</text>
+</g>
+<g id="Token / --texto-3">
+<rect x="414.9" y="2154.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--texto-3 / Escuro" x="430.9" y="2170.0" width="127.4" height="132.0" rx="14" fill="#7E8DA6"/>
+<text x="442.9" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="442.9" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#7E8DA6</text>
+<rect id="--texto-3 / Claro" x="566.3" y="2170.0" width="127.4" height="132.0" rx="14" fill="#56657E"/>
+<text x="578.3" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="578.3" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#56657E</text>
+<text x="430.9" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--texto-3</text>
+<text x="430.9" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Texto de apoio</text>
+</g>
+<g id="Token / --primaria">
+<rect x="733.7" y="2154.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--primaria / Escuro" x="749.7" y="2170.0" width="127.4" height="132.0" rx="14" fill="#118E94"/>
+<text x="761.7" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="761.7" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#118E94</text>
+<rect id="--primaria / Claro" x="885.1" y="2170.0" width="127.4" height="132.0" rx="14" fill="#118E94"/>
+<text x="897.1" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="897.1" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#118E94</text>
+<text x="749.7" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--primaria</text>
+<text x="749.7" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Ações principais</text>
+</g>
+<g id="Token / --primaria-clara">
+<rect x="1052.6" y="2154.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--primaria-clara / Escuro" x="1068.6" y="2170.0" width="127.4" height="132.0" rx="14" fill="#3FB6BB"/>
+<text x="1080.6" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="1080.6" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#3FB6BB</text>
+<rect id="--primaria-clara / Claro" x="1204.0" y="2170.0" width="127.4" height="132.0" rx="14" fill="#0B6E73"/>
+<text x="1216.0" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="1216.0" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0B6E73</text>
+<text x="1068.6" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--primaria-clara</text>
+<text x="1068.6" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Links, foco e destaques</text>
+</g>
+<g id="Token / --secundaria">
+<rect x="1371.4" y="2154.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--secundaria / Escuro" x="1387.4" y="2170.0" width="127.4" height="132.0" rx="14" fill="#5B9986"/>
+<text x="1399.4" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="1399.4" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#5B9986</text>
+<rect id="--secundaria / Claro" x="1522.9" y="2170.0" width="127.4" height="132.0" rx="14" fill="#3D6E5F"/>
+<text x="1534.9" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="1534.9" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#3D6E5F</text>
+<text x="1387.4" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--secundaria</text>
+<text x="1387.4" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Acabamento sálvia</text>
+</g>
+<g id="Token / --terciaria">
+<rect x="1690.3" y="2154.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--terciaria / Escuro" x="1706.3" y="2170.0" width="127.4" height="132.0" rx="14" fill="#FFFC0E" stroke="#D5DEE8" stroke-width="1"/>
+<text x="1718.3" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="1718.3" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#FFFC0E</text>
+<rect id="--terciaria / Claro" x="1841.7" y="2170.0" width="127.4" height="132.0" rx="14" fill="#806500"/>
+<text x="1853.7" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="1853.7" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#806500</text>
+<text x="1706.3" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--terciaria</text>
+<text x="1706.3" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Destaques amarelos</text>
+</g>
+<g id="Token / --perigo">
+<rect x="2009.1" y="2154.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--perigo / Escuro" x="2025.1" y="2170.0" width="127.4" height="132.0" rx="14" fill="#FF4438"/>
+<text x="2037.1" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="2037.1" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#FF4438</text>
+<rect id="--perigo / Claro" x="2160.6" y="2170.0" width="127.4" height="132.0" rx="14" fill="#C62E24"/>
+<text x="2172.6" y="2192.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="2172.6" y="2290.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#C62E24</text>
+<text x="2025.1" y="2340.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--perigo</text>
+<text x="2025.1" y="2368.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Erros e ações destrutivas</text>
+</g>
+<g id="Token / --sobre-primaria">
+<rect x="96.0" y="2428.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--sobre-primaria / Escuro" x="112.0" y="2444.0" width="127.4" height="132.0" rx="14" fill="#04191A"/>
+<text x="124.0" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="124.0" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#04191A</text>
+<rect id="--sobre-primaria / Claro" x="247.4" y="2444.0" width="127.4" height="132.0" rx="14" fill="#04191A"/>
+<text x="259.4" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="259.4" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#04191A</text>
+<text x="112.0" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--sobre-primaria</text>
+<text x="112.0" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Texto sobre a cor primária</text>
+</g>
+<g id="Token / --astro">
+<rect x="414.9" y="2428.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--astro / Escuro" x="430.9" y="2444.0" width="127.4" height="132.0" rx="14" fill="#F3E6A5"/>
+<text x="442.9" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="442.9" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#F3E6A5</text>
+<rect id="--astro / Claro" x="566.3" y="2444.0" width="127.4" height="132.0" rx="14" fill="#C77700"/>
+<text x="578.3" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
+<text x="578.3" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#C77700</text>
+<text x="430.9" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--astro</text>
+<text x="430.9" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Ícone de lua ou sol</text>
+</g>
+<g id="Token / --nivel-seguro">
+<rect x="733.7" y="2428.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--nivel-seguro / Escuro" x="749.7" y="2444.0" width="127.4" height="132.0" rx="14" fill="#0FA05C"/>
+<text x="761.7" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="761.7" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#0FA05C</text>
+<rect id="--nivel-seguro / Claro" x="885.1" y="2444.0" width="127.4" height="132.0" rx="14" fill="#0E9254"/>
+<text x="897.1" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="897.1" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#0E9254</text>
+<text x="749.7" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-seguro</text>
+<text x="749.7" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco seguro</text>
+</g>
+<g id="Token / --nivel-baixo">
+<rect x="1052.6" y="2428.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--nivel-baixo / Escuro" x="1068.6" y="2444.0" width="127.4" height="132.0" rx="14" fill="#3986E4"/>
+<text x="1080.6" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="1080.6" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#3986E4</text>
+<rect id="--nivel-baixo / Claro" x="1204.0" y="2444.0" width="127.4" height="132.0" rx="14" fill="#2663C9"/>
+<text x="1216.0" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="1216.0" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#2663C9</text>
+<text x="1068.6" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-baixo</text>
+<text x="1068.6" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco baixo</text>
+</g>
+<g id="Token / --nivel-atencao">
+<rect x="1371.4" y="2428.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--nivel-atencao / Escuro" x="1387.4" y="2444.0" width="127.4" height="132.0" rx="14" fill="#B88C19"/>
+<text x="1399.4" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="1399.4" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#B88C19</text>
+<rect id="--nivel-atencao / Claro" x="1522.9" y="2444.0" width="127.4" height="132.0" rx="14" fill="#C69612"/>
+<text x="1534.9" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Claro</text>
+<text x="1534.9" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#C69612</text>
+<text x="1387.4" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-atencao</text>
+<text x="1387.4" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco de atenção</text>
+</g>
+<g id="Token / --nivel-alto">
+<rect x="1690.3" y="2428.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--nivel-alto / Escuro" x="1706.3" y="2444.0" width="127.4" height="132.0" rx="14" fill="#AD4A00"/>
+<text x="1718.3" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Escuro</text>
+<text x="1718.3" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#AD4A00</text>
+<rect id="--nivel-alto / Claro" x="1841.7" y="2444.0" width="127.4" height="132.0" rx="14" fill="#993F00"/>
+<text x="1853.7" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="1853.7" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#993F00</text>
+<text x="1706.3" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-alto</text>
+<text x="1706.3" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco alto</text>
+</g>
+<g id="Token / --nivel-critico">
+<rect x="2009.1" y="2428.0" width="294.9" height="250.0" rx="20" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<rect id="--nivel-critico / Escuro" x="2025.1" y="2444.0" width="127.4" height="132.0" rx="14" fill="#ED4074"/>
+<text x="2037.1" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#0D1626" text-anchor="start">Escuro</text>
+<text x="2037.1" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#ED4074</text>
+<rect id="--nivel-critico / Claro" x="2160.6" y="2444.0" width="127.4" height="132.0" rx="14" fill="#E22767"/>
+<text x="2172.6" y="2466.0" font-family="Inter" font-weight="500" font-size="12" fill="#FFFFFF" text-anchor="start">Claro</text>
+<text x="2172.6" y="2564.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#E22767</text>
+<text x="2025.1" y="2614.0" font-family="JetBrains Mono" font-weight="500" font-size="16" fill="#0D1626" text-anchor="start">--nivel-critico</text>
+<text x="2025.1" y="2642.0" font-family="Inter" font-weight="400" font-size="14" fill="#3A4A63" text-anchor="start">Risco crítico</text>
+</g>
+<text x="96.0" y="2722.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">No alto contraste, a interface reutiliza a borda forte e o texto principal do tema ativo nos elementos secundários.</text>
+<text x="96.0" y="2748.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">Os níveis de risco também aparecem por nome e nota.</text>
+</g>
+<g id="Brilhos, efeitos e utilitários">
+<text x="96.0" y="2882.0" font-family="Hanken Grotesk" font-weight="700" font-size="40" fill="#0D1626" text-anchor="start" letter-spacing="0.8">BRILHOS, EFEITOS E UTILITÁRIOS</text>
+<text x="96.0" y="2922.0" font-family="Inter" font-weight="400" font-size="18" fill="#3A4A63" text-anchor="start">Cores complementares declaradas no código. A opacidade muda a aparência conforme o fundo.</text>
+<g id="Utilitário / #118E94">
+<rect id="Brilho teal #118E94" x="96.0" y="2962.0" width="186.2" height="120.0" rx="14" fill="#118E94"/>
+<text x="108.0" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#118E94</text>
+<text x="96.0" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Brilho teal</text>
+<text x="96.0" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">9% no tema escuro e 7% no</text>
+<text x="96.0" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">claro.</text>
+</g>
+<g id="Utilitário / #2548A0">
+<rect id="Brilho azul #2548A0" x="298.2" y="2962.0" width="186.2" height="120.0" rx="14" fill="#2548A0"/>
+<text x="310.2" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#2548A0</text>
+<text x="298.2" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Brilho azul</text>
+<text x="298.2" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">10% no tema escuro e 6%</text>
+<text x="298.2" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">no claro.</text>
+</g>
+<g id="Utilitário / #1A6D72">
+<rect id="Cubo animado #1A6D72" x="500.4" y="2962.0" width="186.2" height="120.0" rx="14" fill="#1A6D72"/>
+<text x="512.4" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#1A6D72</text>
+<text x="500.4" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Cubo animado</text>
+<text x="500.4" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Tom complementar do</text>
+<text x="500.4" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">efeito de cubos.</text>
+</g>
+<g id="Utilitário / #2E7F7A">
+<rect id="Cubo animado #2E7F7A" x="702.5" y="2962.0" width="186.2" height="120.0" rx="14" fill="#2E7F7A"/>
+<text x="714.5" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#2E7F7A</text>
+<text x="702.5" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Cubo animado</text>
+<text x="702.5" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Tom complementar do</text>
+<text x="702.5" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">efeito de cubos.</text>
+</g>
+<g id="Utilitário / #000000">
+<rect id="Preto #000000" x="904.7" y="2962.0" width="186.2" height="120.0" rx="14" fill="#000000"/>
+<text x="916.7" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#000000</text>
+<text x="904.7" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Preto</text>
+<text x="904.7" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Sombras, máscaras,</text>
+<text x="904.7" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">sobreposições e o preto</text>
+<text x="904.7" y="3174.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">transparente #0000.</text>
+</g>
+<g id="Utilitário / #FFFFFF">
+<rect id="Branco #FFFFFF" x="1106.9" y="2962.0" width="186.2" height="120.0" rx="14" fill="#FFFFFF" stroke="#D5DEE8" stroke-width="1"/>
+<text x="1118.9" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#FFFFFF</text>
+<text x="1106.9" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Branco</text>
+<text x="1106.9" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Texto do contador de</text>
+<text x="1106.9" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">notificações e</text>
+<text x="1106.9" y="3174.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">utilitários.</text>
+</g>
+<g id="Utilitário / #2563EB">
+<rect id="Azul #2563EB" x="1309.1" y="2962.0" width="186.2" height="120.0" rx="14" fill="#2563EB"/>
+<text x="1321.1" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#2563EB</text>
+<text x="1309.1" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Azul</text>
+<text x="1309.1" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Cor predefinida do CSS</text>
+<text x="1309.1" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">compilado.</text>
+</g>
+<g id="Utilitário / #3B82F6">
+<rect id="Azul #3B82F6" x="1511.3" y="2962.0" width="186.2" height="120.0" rx="14" fill="#3B82F6"/>
+<text x="1523.3" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#3B82F6</text>
+<text x="1511.3" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Azul</text>
+<text x="1511.3" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Anel predefinido do</text>
+<text x="1511.3" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Tailwind, com 50% de</text>
+<text x="1511.3" y="3174.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">opacidade.</text>
+</g>
+<g id="Utilitário / #6B7280">
+<rect id="Cinza #6B7280" x="1713.5" y="2962.0" width="186.2" height="120.0" rx="14" fill="#6B7280"/>
+<text x="1725.5" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#FFFFFF" text-anchor="start">#6B7280</text>
+<text x="1713.5" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Cinza</text>
+<text x="1713.5" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Cor predefinida do CSS</text>
+<text x="1713.5" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">compilado.</text>
+</g>
+<g id="Utilitário / #9CA3AF">
+<rect id="Cinza #9CA3AF" x="1915.6" y="2962.0" width="186.2" height="120.0" rx="14" fill="#9CA3AF"/>
+<text x="1927.6" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#9CA3AF</text>
+<text x="1915.6" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Cinza</text>
+<text x="1915.6" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Cor predefinida do CSS</text>
+<text x="1915.6" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">compilado.</text>
+</g>
+<g id="Utilitário / #E5E7EB">
+<rect id="Cinza #E5E7EB" x="2117.8" y="2962.0" width="186.2" height="120.0" rx="14" fill="#E5E7EB"/>
+<text x="2129.8" y="3068.0" font-family="JetBrains Mono" font-weight="700" font-size="15" fill="#0D1626" text-anchor="start">#E5E7EB</text>
+<text x="2117.8" y="3112.0" font-family="Hanken Grotesk" font-weight="700" font-size="17" fill="#0D1626" text-anchor="start">Cinza</text>
+<text x="2117.8" y="3136.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">Cor predefinida do CSS</text>
+<text x="2117.8" y="3155.0" font-family="Inter" font-weight="400" font-size="13" fill="#3A4A63" text-anchor="start">compilado.</text>
+</g>
+<text x="96.0" y="3212.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">Gradientes reutilizam os tokens com diferentes opacidades. As cores de logotipos, fotos, vídeos e outros conteúdos enviados por usuários variam conforme a imagem.</text>
+<text x="96.0" y="3238.0" font-family="Inter" font-weight="400" font-size="16" fill="#3A4A63" text-anchor="start">A referência cobre as cores declaradas da interface.</text>
+</g>
+<g id="Rodapé">
+<rect x="96.0" y="3282.0" width="2208.0" height="1.0" rx="0" fill="#D5DEE8"/>
+<text x="96.0" y="3322.0" font-family="Inter" font-weight="600" font-size="14" fill="#0B6E73" text-anchor="start">Fontes no repositório</text>
+<text x="276.0" y="3322.0" font-family="JetBrains Mono" font-weight="400" font-size="14" fill="#56657E" text-anchor="start">tokens.css  ·  cubos.js  ·  utilitarios.css</text>
+<text x="2304.0" y="3322.0" font-family="Inter" font-weight="400" font-size="14" fill="#56657E" text-anchor="end">Spectra  |  Tipografia e cores</text>
+</g>
+</svg>

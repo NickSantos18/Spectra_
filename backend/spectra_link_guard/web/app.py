@@ -326,20 +326,22 @@ async def falar(pedido: PedidoVoz, request: Request) -> Response:
 @app.post("/api/assistente/ouvir", summary="Transcreve o que a pessoa falou para o Spec")
 async def ouvir(request: Request) -> dict[str, str]:
     """Recebe WAV (mono, 16 kHz, até 30 s) e devolve {"texto": ...}.
-    Mesma chave do Azure da voz; sem ela, 503 e o navegador transcreve sozinho.
-    O áudio não é gravado em lugar nenhum."""
-    usuario = usuario_atual(request.cookies.get("spectra_sessao"))
-    if usuario is None:
-        raise HTTPException(status_code=401, detail="Entre na sua conta para falar com o Spec.")
-    if not voz.configurado():
+
+    Transcreve com o Azure AI Speech (mesma chave da voz) e, sem ele, com o
+    Gemini que já responde o chat. Vale também para visitantes, com limite por
+    conta ou por IP. O áudio não é gravado em lugar nenhum."""
+    if not voz.escuta_disponivel():
         raise HTTPException(status_code=503, detail="Reconhecimento de voz não configurado.")
-    if not limitador_escuta.permitido(f"conta:{usuario['id']}"):
+    usuario = usuario_atual(request.cookies.get("spectra_sessao"))
+    ip = request.client.host if request.client else "desconhecido"
+    quem = f"conta:{usuario['id']}" if usuario else f"ip:{ip}"
+    if not limitador_escuta.permitido(quem):
         raise HTTPException(status_code=429, detail="Muitos áudios em pouco tempo. Aguarde alguns minutos.")
     audio = await request.body()
     if not voz.wav_valido(audio):
         raise HTTPException(status_code=415, detail="Envie o áudio gravado pelo próprio chat (WAV, até 30 segundos).")
     try:
-        texto = await voz.transcrever(audio)
+        texto = await (voz.transcrever(audio) if voz.configurado() else voz.transcrever_gemini(audio))
     except Exception as erro:
         registro.warning("reconhecimento de voz falhou: %s", type(erro).__name__)
         raise HTTPException(status_code=502, detail="Não consegui ouvir agora. Tente de novo ou digite.")
@@ -367,7 +369,7 @@ async def saude() -> dict[str, Any]:
         },
         "assistente_ia": assistente.disponivel(),
         "voz_mascote": voz.configurado(),
-        "escuta_mascote": voz.configurado(),
+        "escuta_mascote": voz.escuta_disponivel(),
     }
 
 

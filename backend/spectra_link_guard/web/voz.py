@@ -172,6 +172,66 @@ async def transcrever(wav: bytes, *, transporte: httpx.AsyncBaseTransport | None
     return str(dados.get("DisplayText", "")).strip()[:2000]
 
 
+_SEM_FALA_GEMINI = "<SEM_FALA>"
+_PEDIDO_TRANSCRICAO = (
+    "Transcreva exatamente o que a pessoa disse neste áudio, em português do Brasil, "
+    "com pontuação. Responda somente com a transcrição, sem comentários nem aspas. "
+    f"Se não houver fala compreensível, responda apenas {_SEM_FALA_GEMINI}."
+)
+
+
+def gemini_disponivel() -> bool:
+    """Reserva sem Azure: a mesma chave do Gemini que já responde o chat."""
+    return os.getenv("SPECTRA_IA", "1") != "0" and bool(os.getenv("GEMINI_API_KEY", "").strip())
+
+
+def escuta_disponivel() -> bool:
+    return configurado() or gemini_disponivel()
+
+
+async def transcrever_gemini(wav: bytes, *, transporte: httpx.AsyncBaseTransport | None = None) -> str:
+    """Transcreve com o Gemini (áudio inline). Tenta o modelo principal e o reserva."""
+    import base64
+
+    from . import assistente
+
+    chave = os.getenv("GEMINI_API_KEY", "").strip()
+    if not chave:
+        raise RuntimeError("Gemini não configurado")
+    principal = os.getenv("SPECTRA_GEMINI_MODELO", "").strip() or assistente.MODELO_GEMINI
+    modelos = [principal] + ([assistente.MODELO_GEMINI_RESERVA] if principal != assistente.MODELO_GEMINI_RESERVA else [])
+    corpo = {
+        "contents": [{
+            "role": "user",
+            "parts": [
+                {"text": _PEDIDO_TRANSCRICAO},
+                {"inline_data": {"mime_type": "audio/wav", "data": base64.b64encode(wav).decode("ascii")}},
+            ],
+        }],
+        "generationConfig": {"temperature": 0, "maxOutputTokens": 1024},
+    }
+    ultimo: Exception | None = None
+    async with httpx.AsyncClient(timeout=30.0, transport=transporte) as cliente:
+        for modelo in modelos:
+            try:
+                resposta = await cliente.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent",
+                    json=corpo, headers={"x-goog-api-key": chave},
+                )
+                resposta.raise_for_status()
+                dados = resposta.json()
+            except (httpx.HTTPError, ValueError) as erro:
+                ultimo = erro
+                continue
+            partes = ((dados.get("candidates") or [{}])[0].get("content") or {}).get("parts") or []
+            texto = " ".join(p.get("text", "") for p in partes if not p.get("thought")).strip()
+            texto = texto.strip().strip('"“”').strip()
+            if not texto or _SEM_FALA_GEMINI in texto:
+                return ""
+            return texto[:2000]
+    raise httpx.HTTPError(f"Gemini não transcreveu: {type(ultimo).__name__}")
+
+
 def limpar_cache() -> None:
     with _trava:
         _cache.clear()

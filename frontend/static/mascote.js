@@ -116,6 +116,18 @@
     return verificacao;
   }
 
+  /* O servidor transcreve áudio (Azure ou Gemini)? Vale também sem conta. */
+  let verificacaoEscuta = null;
+  function escutaNoServidor() {
+    if (!verificacaoEscuta) {
+      verificacaoEscuta = fetch("/api/saude")
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((s) => Boolean(s.escuta_mascote))
+        .catch(() => false);
+    }
+    return verificacaoEscuta;
+  }
+
   async function tocar(texto, botao) {
     if (atual && atual.botao === botao) { parar(); return; }
     parar();
@@ -226,7 +238,7 @@
     const proc = ctx.createScriptProcessor(4096, 1, 1);
     const pedacos = [];
     const inicio = performance.now();
-    let falou = false, silencioDesde = 0, terminar;
+    let falou = false, silencioDesde = 0, manual = false, terminar;
     const fim = new Promise((r) => { terminar = r; });
     proc.onaudioprocess = (e) => {
       const dados = e.inputBuffer.getChannelData(0);
@@ -234,20 +246,22 @@
       let soma = 0;
       for (let i = 0; i < dados.length; i++) soma += dados[i] * dados[i];
       const agora = performance.now();
-      if (Math.sqrt(soma / dados.length) > 0.02) { falou = true; silencioDesde = 0; }
+      if (Math.sqrt(soma / dados.length) > 0.008) { falou = true; silencioDesde = 0; }
       else if (falou && !silencioDesde) silencioDesde = agora;
       if ((falou && silencioDesde && agora - silencioDesde > SILENCIO_MS) || agora - inicio > MAX_MS || (!falou && agora - inicio > ESPERA_MS)) terminar();
     };
     fonte.connect(proc);
     proc.connect(ctx.destination);
-    escutando = { parar: () => terminar() };
+    escutando = { parar: () => { manual = true; terminar(); } };
     aoComecar();
     await fim;
     proc.disconnect(); fonte.disconnect();
     stream.getTracks().forEach((t) => t.stop());
     const taxa = ctx.sampleRate;
     ctx.close();
-    return falou ? wav(pedacos, taxa) : null;
+    // Parou pelo botão: manda mesmo se o volume foi baixo (o servidor decide).
+    const duracao = performance.now() - inicio;
+    return falou || (manual && duracao > 600) ? wav(pedacos, taxa) : null;
   }
 
   /** Reconhecimento do próprio navegador (sem conta ou sem Azure). */
@@ -308,7 +322,8 @@
       const comecou = () => { estado(true); campo.placeholder = "Ouvindo… fale agora"; };
       try {
         let texto = "";
-        if (podeGravar && vozServidor && (await servidorDisponivel())) {
+        const noServidor = podeGravar && (await escutaNoServidor());
+        if (noServidor) {
           const audio = await gravar(comecou);
           escutando = null;
           estado(false, true);
@@ -318,13 +333,18 @@
           const resp = await fetch("/api/assistente/ouvir", { method: "POST", headers: { "Content-Type": "audio/wav" }, body: audio });
           campo.placeholder = placeholder;
           const corpo = await resp.json().catch(() => ({}));
-          if (!resp.ok) { avisar(campo, corpo.erro || "Não consegui ouvir agora. Tente digitar."); return; }
+          if (!resp.ok) {
+            if (resp.status === 503) verificacaoEscuta = Promise.resolve(false);
+            avisar(campo, corpo.erro || "Não consegui ouvir agora. Tente digitar.");
+            return;
+          }
           texto = (corpo.texto || "").trim();
         } else if (Reconhecimento) {
           const r = await reconhecerNoNavegador(campo, comecou);
           escutando = null;
           campo.placeholder = placeholder;
           if (r.erro === "not-allowed" || r.erro === "service-not-allowed") { avisar(campo, "Permita o microfone para falar com o Spec."); return; }
+          if (r.erro && r.erro !== "no-speech" && r.erro !== "aborted") { avisar(campo, "Este navegador não transcreveu a voz. Digite sua dúvida."); return; }
           texto = r.texto;
         } else {
           avisar(campo, "Seu navegador não permite falar com o Spec. Digite sua dúvida.");

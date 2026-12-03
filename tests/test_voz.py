@@ -175,10 +175,52 @@ def test_ouvir_silencio_devolve_texto_vazio(monkeypatch):
     assert enviar_audio(logado(), wav()).json() == {"texto": ""}
 
 
-def test_ouvir_exige_conta_e_configuracao(monkeypatch):
+def test_ouvir_sem_azure_nem_gemini_responde_503():
     assert enviar_audio(logado(), wav()).status_code == 503
+    assert TestClient(app).get("/api/saude").json()["escuta_mascote"] is False
+
+
+def test_ouvir_vale_para_visitante_com_limite_por_ip(monkeypatch):
     configurar(monkeypatch)
-    assert enviar_audio(TestClient(app), wav()).status_code == 401
+    simular_escuta(monkeypatch, {"RecognitionStatus": "Success", "DisplayText": "Oi, Spec"})
+    monkeypatch.setattr(modulo_app, "limitador_escuta", modulo_app._Limitador(maximo=1))
+    visitante = TestClient(app)
+    assert enviar_audio(visitante, wav()).json() == {"texto": "Oi, Spec"}
+    assert enviar_audio(visitante, wav()).status_code == 429
+
+
+def test_ouvir_sem_azure_usa_o_gemini(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chave-gemini-teste")
+    monkeypatch.setattr(modulo_app, "limitador_escuta", modulo_app._Limitador(maximo=20))
+    pedidos: list[httpx.Request] = []
+
+    def responder(req: httpx.Request) -> httpx.Response:
+        pedidos.append(req)
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "Esse link é seguro?"}]}}]})
+
+    original = voz.transcrever_gemini
+
+    async def falso(audio, *, transporte=None):
+        return await original(audio, transporte=httpx.MockTransport(responder))
+
+    monkeypatch.setattr(voz, "transcrever_gemini", falso)
+    c = TestClient(app)
+    assert c.get("/api/saude").json()["escuta_mascote"] is True
+    assert enviar_audio(c, wav()).json() == {"texto": "Esse link é seguro?"}
+    pedido = pedidos[0]
+    assert pedido.url.host == "generativelanguage.googleapis.com"
+    assert pedido.headers["x-goog-api-key"] == "chave-gemini-teste"
+    assert b"audio/wav" in pedido.content
+
+
+def test_gemini_sem_fala_devolve_vazio(monkeypatch):
+    monkeypatch.setenv("GEMINI_API_KEY", "chave-gemini-teste")
+    import asyncio
+
+    def responder(req: httpx.Request) -> httpx.Response:
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": "<SEM_FALA>"}]}}]})
+
+    assert asyncio.run(voz.transcrever_gemini(wav(), transporte=httpx.MockTransport(responder))) == ""
 
 
 def test_ouvir_recusa_audio_fora_do_formato(monkeypatch):

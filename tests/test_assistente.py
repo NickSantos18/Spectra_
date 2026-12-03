@@ -415,5 +415,52 @@ def test_gemini_tenta_modelo_reserva_quando_o_principal_retorna_503(cliente, mon
     assert resp.text == "Resposta."
     assert [pedido.url.path.split("/")[-1] for pedido in pedidos] == [
         "gemini-3.8-flash:streamGenerateContent",
+        "gemini-3.8-flash:generateContent",
         "gemini-3.5-flash-lite:streamGenerateContent",
     ]
+
+
+def _gemini_falso(monkeypatch, tratar):
+    monkeypatch.setenv("GEMINI_API_KEY", "chave-gemini-de-teste")
+    original = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **opcoes: original(
+        transport=httpx.MockTransport(tratar), **opcoes
+    ))
+
+
+def test_gemini_cai_no_modo_sem_streaming_quando_o_fluxo_falha(cliente, monkeypatch):
+    """O fluxo em pedaços termina sem texto (ou com erro desconhecido): a mesma
+    pergunta vai sem streaming, que é o caminho que segue funcionando."""
+    pedidos = []
+
+    def tratar(pedido):
+        pedidos.append(pedido.url.path.split("/")[-1])
+        if pedido.url.path.endswith(":streamGenerateContent"):
+            return httpx.Response(200, content=_fluxo(_evento_gemini([{"text": "pensando", "thought": True}])))
+        return httpx.Response(200, json=_evento_gemini([{"text": "Resposta completa."}], "STOP"))
+
+    _gemini_falso(monkeypatch, tratar)
+    resp = cliente.post("/api/assistente", json={"historico": PERGUNTA})
+    assert resp.status_code == 200
+    assert resp.text == "Resposta completa."
+    assert pedidos == ["gemini-3.8-flash:streamGenerateContent", "gemini-3.8-flash:generateContent"]
+
+
+def test_gemini_fluxo_com_texto_sem_sinal_de_fim_e_aceito(cliente, monkeypatch):
+    _gemini_falso(monkeypatch, lambda pedido: httpx.Response(
+        200, content=_fluxo(_evento_gemini([{"text": "Tudo certo."}]))))
+    resp = cliente.post("/api/assistente", json={"historico": PERGUNTA})
+    assert resp.status_code == 200
+    assert resp.text == "Tudo certo."
+
+
+def test_gemini_erro_400_tambem_tenta_os_outros_caminhos(cliente, monkeypatch):
+    def tratar(pedido):
+        if "flash-lite" in pedido.url.path:
+            return httpx.Response(200, content=_fluxo(_evento_gemini([{"text": "Reserva ok."}], "STOP")))
+        return httpx.Response(400, json={"error": {"message": "modelo indisponível"}})
+
+    _gemini_falso(monkeypatch, tratar)
+    resp = cliente.post("/api/assistente", json={"historico": PERGUNTA})
+    assert resp.status_code == 200
+    assert resp.text == "Reserva ok."

@@ -17,6 +17,7 @@ consegue é uma resposta esquisita, exibida com textContent.
 from __future__ import annotations
 
 import json
+import logging
 import os
 from collections.abc import AsyncIterator
 from typing import Any, Literal
@@ -196,8 +197,39 @@ def montar_sistema(contexto: Contexto, laudo: dict[str, Any] | None) -> list[dic
     return blocos
 
 
+_registro = logging.getLogger("spectra.assistente")
+
+
 class GeminiTemporariamenteIndisponivel(RuntimeError):
     """O provedor retornou um erro tempor?rio antes de concluir."""
+
+
+#: Modelos que "pensam" antes de responder podem levar dezenas de segundos até
+#: o primeiro pedaço: o limite de leitura precisa comportar isso.
+_TEMPO_GEMINI = httpx.Timeout(60.0, connect=10.0)
+
+
+def _corpo_gemini(sistema: list[dict[str, Any]], mensagens: list[dict[str, str]]) -> dict[str, Any]:
+    return {
+        "systemInstruction": {"parts": [{"text": bloco["text"]} for bloco in sistema]},
+        "contents": [
+            {
+                "role": "model" if mensagem["role"] == "assistant" else "user",
+                "parts": [{"text": mensagem["content"]}],
+            }
+            for mensagem in mensagens
+        ],
+        # Folga para o raciocínio interno, que também conta no limite de saída.
+        "generationConfig": {"maxOutputTokens": 4096},
+    }
+
+
+def _textos(candidato: dict[str, Any]) -> list[str]:
+    return [
+        parte["text"]
+        for parte in (candidato.get("content") or {}).get("parts") or []
+        if parte.get("text") and not parte.get("thought")
+    ]
 
 
 async def _fluxo_gemini(
@@ -207,22 +239,12 @@ async def _fluxo_gemini(
     modelo: str,
 ) -> AsyncIterator[str]:
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:streamGenerateContent"
-    corpo = {
-        "systemInstruction": {"parts": [{"text": bloco["text"]} for bloco in sistema]},
-        "contents": [
-            {
-                "role": "model" if mensagem["role"] == "assistant" else "user",
-                "parts": [{"text": mensagem["content"]}],
-            }
-            for mensagem in mensagens
-        ],
-        "generationConfig": {"maxOutputTokens": 2048},
-    }
-    async with httpx.AsyncClient(timeout=15.0) as cliente:
+    enviou = False
+    async with httpx.AsyncClient(timeout=_TEMPO_GEMINI) as cliente:
         async with cliente.stream(
-            "POST", url, params={"alt": "sse"}, json=corpo, headers={"x-goog-api-key": chave}
+            "POST", url, params={"alt": "sse"}, json=_corpo_gemini(sistema, mensagens), headers={"x-goog-api-key": chave}
         ) as resposta:
-            if resposta.status_code in (500, 502, 503, 504):
+            if resposta.status_code in (429, 500, 502, 503, 504):
                 raise GeminiTemporariamenteIndisponivel(f"Gemini respondeu {resposta.status_code}")
             if resposta.status_code != 200:
                 raise RuntimeError(f"Gemini respondeu {resposta.status_code}")
@@ -235,17 +257,39 @@ async def _fluxo_gemini(
                 for candidato in evento.get("candidates") or []:
                     fim = candidato.get("finishReason")
                     if fim and fim not in ("STOP", "MAX_TOKENS", "FINISH_REASON_UNSPECIFIED"):
-                        raise RuntimeError("Gemini interrompeu a resposta")
-                    for parte in (candidato.get("content") or {}).get("parts") or []:
-                        texto = parte.get("text")
-                        if texto and not parte.get("thought"):
-                            yield texto
+                        raise RuntimeError(f"Gemini interrompeu a resposta ({fim})")
+                    for texto in _textos(candidato):
+                        enviou = True
+                        yield texto
                     if fim == "MAX_TOKENS":
                         yield "…"
                         return
                     if fim == "STOP":
                         return
-    raise RuntimeError("A resposta do Gemini terminou sem confirmação de conclusão")
+    # Terminou sem o sinal de fim: se o texto chegou, vale a resposta.
+    if not enviou:
+        raise RuntimeError("A resposta do Gemini terminou sem texto")
+
+
+async def _gerar_gemini(
+    sistema: list[dict[str, Any]],
+    mensagens: list[dict[str, str]],
+    chave: str,
+    modelo: str,
+) -> str:
+    """Mesma pergunta sem streaming: o caminho que segue funcionando quando o
+    fluxo em pedaços falha (é o mesmo usado na transcrição de voz)."""
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{modelo}:generateContent"
+    async with httpx.AsyncClient(timeout=_TEMPO_GEMINI) as cliente:
+        resposta = await cliente.post(url, json=_corpo_gemini(sistema, mensagens), headers={"x-goog-api-key": chave})
+    if resposta.status_code != 200:
+        raise RuntimeError(f"Gemini respondeu {resposta.status_code}")
+    dados = resposta.json()
+    candidato = (dados.get("candidates") or [{}])[0]
+    texto = "".join(_textos(candidato)).strip()
+    if not texto:
+        raise RuntimeError(f"Gemini não devolveu texto ({candidato.get('finishReason')})")
+    return texto
 
 
 async def _responder_gemini(
@@ -253,8 +297,11 @@ async def _responder_gemini(
     mensagens: list[dict[str, str]],
     chave: str,
 ) -> AsyncIterator[str]:
+    """Tenta, para cada modelo: streaming e, se falhar antes do primeiro
+    pedaço, a mesma pergunta sem streaming. Só desiste depois de todos."""
     principal = os.environ.get("SPECTRA_GEMINI_MODELO", "").strip() or MODELO_GEMINI
     modelos = (principal, MODELO_GEMINI_RESERVA) if principal != MODELO_GEMINI_RESERVA else (principal,)
+    ultimo: Exception | None = None
     for modelo in modelos:
         enviou_texto = False
         try:
@@ -262,11 +309,18 @@ async def _responder_gemini(
                 enviou_texto = True
                 yield pedaco
             return
-        except (GeminiTemporariamenteIndisponivel, httpx.TimeoutException) as erro:
-            if enviou_texto or modelo == modelos[-1]:
-                if isinstance(erro, httpx.TimeoutException):
-                    raise GeminiTemporariamenteIndisponivel("Gemini excedeu o tempo de resposta") from erro
+        except Exception as erro:  # noqa: BLE001 - qualquer falha aqui tem plano B
+            if enviou_texto:
                 raise
+            ultimo = erro
+            _registro.warning("Gemini (%s) em streaming falhou: %s: %s", modelo, type(erro).__name__, erro)
+        try:
+            yield await _gerar_gemini(sistema, mensagens, chave, modelo)
+            return
+        except Exception as erro:  # noqa: BLE001
+            ultimo = erro
+            _registro.warning("Gemini (%s) sem streaming falhou: %s: %s", modelo, type(erro).__name__, erro)
+    raise GeminiTemporariamenteIndisponivel(f"Gemini não respondeu: {type(ultimo).__name__}: {ultimo}")
 
 
 async def _responder_groq(

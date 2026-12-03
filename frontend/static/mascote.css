@@ -1,0 +1,69 @@
+/* Spec, o mascote do assistente: avatar, botão flutuante e o botão "Ouvir". */
+
+.mascote-avatar {
+  display: block; object-fit: contain; flex: none;
+  image-rendering: auto; pointer-events: none; user-select: none;
+}
+
+/* Cabeçalho do chat: retrato do Spec num quadro escuro com borda teal. */
+.mascote-topo {
+  width: 56px; height: 56px; flex: none; overflow: hidden;
+  border-radius: 10px; border: 1px solid var(--primaria);
+  background: radial-gradient(circle at 50% 35%, rgba(63, 182, 187, .28), var(--base) 70%);
+}
+.mascote-topo .mascote-avatar { width: 100%; height: 100%; transform: translateY(2px) scale(1.12); }
+.spec3d { pointer-events: none; }
+
+/* Botão flutuante: o próprio Spec, de corpo inteiro, em pé num brilho. */
+.mascote-flutuante { overflow: hidden; padding: 0; }
+.mascote-flutuante .mascote-avatar { width: 112%; height: 112%; transform: translateY(5%); }
+.mascote-inteiro {
+  position: relative; display: grid; place-items: end center;
+  width: 96px; height: 128px; padding: 0 0 8px; overflow: visible;
+  border: 0; border-radius: 16px; background: transparent; cursor: pointer;
+  transition: transform .18s;
+}
+.mascote-inteiro::before {
+  content: ""; position: absolute; left: 6px; right: 6px; bottom: 0; height: 26px; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(63, 182, 187, .65), rgba(63, 182, 187, 0));
+}
+.mascote-inteiro img.mascote-avatar { width: 96px; height: 120px; object-fit: contain; transform: none; }
+.mascote-inteiro:hover { transform: translateY(-3px); }
+.mascote-inteiro:focus-visible { outline: 2px solid var(--primaria-clara); outline-offset: 4px; }
+.mascote-inteiro[data-falando] { animation: none; }
+.mascote-inteiro[data-falando]::before { background: radial-gradient(closest-side, rgba(63, 255, 247, .85), rgba(63, 182, 187, 0)); }
+
+/* Enquanto fala: brilho pulsando em volta do retrato. */
+[data-falando] .mascote-topo,
+.mascote-topo[data-falando],
+.mascote-flutuante[data-falando] {
+  animation: mascote-pulso 1s ease-in-out infinite;
+}
+@keyframes mascote-pulso {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(63, 255, 247, .0); }
+  50% { box-shadow: 0 0 0 4px rgba(63, 182, 187, .35), 0 0 18px rgba(63, 255, 247, .45); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-falando] .mascote-topo, .mascote-topo[data-falando], .mascote-flutuante[data-falando] { animation: none; }
+}
+
+/* Botão "Ouvir" embaixo de cada resposta. */
+.mascote-ouvir {
+  align-self: flex-start;
+  display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 6px; padding: 4px 10px;
+  border: 1px solid var(--linha-forte); border-radius: 999px;
+  background: transparent; color: var(--texto-2);
+  font: 500 .72rem/1.2 var(--fonte-corpo, Inter, system-ui, sans-serif);
+  cursor: pointer; transition: border-color .15s, color .15s;
+}
+.copiloto-conversa > .mascote-ouvir { margin-top: -4px; }
+.mascote-ouvir svg { width: 14px; height: 14px; flex: none; }
+.mascote-ouvir:hover { border-color: var(--primaria); color: var(--primaria-clara); }
+.mascote-ouvir:focus-visible { outline: 2px solid var(--primaria-clara); outline-offset: 2px; }
+.mascote-ouvir[aria-pressed="true"] { border-color: var(--primaria); color: var(--primaria-clara); }
+.mascote-ouvir[aria-busy="true"] { opacity: .7; cursor: progress; }
+
+/* O Spec de corpo inteiro é mais alto que o botão antigo: o painel cede espaço. */
+.copiloto { height: min(460px, calc(100dvh - 222px)); }
+#chat { max-height: calc(100dvh - 170px); }

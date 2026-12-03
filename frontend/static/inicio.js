@@ -289,7 +289,7 @@ const botaoChat = $("abrir-chat");
 const mensagens = $("chat-mensagens");
 const sugestoes = $("chat-sugestoes");
 
-const BOAS_VINDAS = "Olá! Como posso te ajudar a navegar por esta página hoje?";
+const BOAS_VINDAS = "Oi! Eu sou o Spec, o mascote do Spectra. Como posso te ajudar hoje?";
 
 // Respostas por regra: só entram quando a IA do servidor não está disponível
 // (sem chave configurada, rede fora). Os rótulos também viram as sugestões.
@@ -371,7 +371,7 @@ const CONVERSA = [
   {
     gatilho: /\b(quem e (voce|vc|tu)|seu nome|(voce|vc) se chama|(voce|vc) e (uma |um )?(ia|robo|bot|humano|pessoa))\b/,
     texto:
-      "Sou o assistente do Spectra. No momento respondo com um roteiro de perguntas " +
+      "Sou o Spec, o robô-guardião e assistente do Spectra. No momento respondo com um roteiro de perguntas " +
       "frequentes, então me saio melhor em dúvidas sobre a conta e sobre como a análise funciona.",
   },
   {
@@ -499,6 +499,7 @@ async function enviar(texto) {
   }
   espera.textContent = resposta;
   espera.classList.remove("text-txt-3");
+  window.SpectraMascote?.ouvir(espera, resposta);
   historicoIA.push({ papel: "assistente", texto: resposta });
   mensagens.scrollTop = mensagens.scrollHeight;
   mensagens.removeAttribute("aria-busy");
@@ -525,11 +526,12 @@ function alternarChat(abrir) {
   botaoChat.setAttribute("aria-expanded", String(abrir));
   if (abrir) {
     if (!mensagens.childElementCount) {
-      balao(BOAS_VINDAS, "bot");
+      window.SpectraMascote?.ouvir(balao(BOAS_VINDAS, "bot"), BOAS_VINDAS);
       montarSugestoes();
     }
     $("chat-campo").focus();
   } else {
+    window.SpectraMascote?.parar();
     botaoChat.focus();
   }
 }

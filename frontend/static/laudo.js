@@ -1143,6 +1143,7 @@ async function perguntar(texto) {
     resposta = respostaSobreLaudo(pergunta);
   }
   bolha.textContent = resposta;
+  window.SpectraMascote?.ouvir(bolha, resposta);
   historicoIA.push({ papel: "assistente", texto: resposta });
   conversa.scrollTop = conversa.scrollHeight;
   conversa.removeAttribute("aria-busy");
@@ -1153,16 +1154,15 @@ function abrirCopiloto(abrir) {
   copiloto.hidden = !abrir;
   $("abrir-copiloto").setAttribute("aria-expanded", String(abrir));
   if (!abrir) {
+    window.SpectraMascote?.parar();
     $("abrir-copiloto").focus();
     return;
   }
   if (!conversa.childElementCount) {
-    falar(
-      laudoAtual
-        ? `Analisei ${laudoAtual.host}. ${laudoAtual.resumo}\n\nSe o site é seu, pergunte "como melhoro esse site?" que eu monto um plano.`
-        : "Cole um link na barra de cima e eu explico, em português, o que a análise encontrou.",
-      "bot"
-    );
+    const saudacao = laudoAtual
+      ? `Analisei ${laudoAtual.host}. ${laudoAtual.resumo}\n\nSe o site é seu, pergunte "como melhoro esse site?" que eu monto um plano.`
+      : "Oi, eu sou o Spec! Cole um link na barra de cima e eu explico, em português, o que a análise encontrou.";
+    window.SpectraMascote?.ouvir(falar(saudacao, "bot"), saudacao);
     montarAtalhos();
   }
   $("copiloto-campo").focus();

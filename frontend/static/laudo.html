@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/static/tokens.css">
 <link rel="stylesheet" href="/static/laudo.css">
+<link rel="stylesheet" href="/static/mascote.css">
 <link rel="stylesheet" href="/static/rodape.css">
 <link rel="stylesheet" href="/static/animacoes.css">
 <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon-spectra.png">
@@ -308,13 +309,11 @@
 <div class="copiloto-caixa">
   <section id="copiloto" hidden class="copiloto" aria-label="Copiloto do laudo">
     <header class="copiloto-topo">
-      <span class="copiloto-marca" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-        </svg>
+      <span class="mascote-topo" data-mascote-caixa aria-hidden="true">
+        <img class="mascote-avatar" data-mascote src="/static/mascote-spec.png" alt="" width="56" height="56">
       </span>
       <span class="copiloto-titulo">
-        <strong>Copiloto</strong>
+        <strong>Spec · copiloto do laudo</strong>
         <span class="copiloto-ctx mono" id="copiloto-ctx">sem laudo aberto</span>
       </span>
       <button type="button" id="fechar-copiloto" aria-label="Fechar copiloto" class="copiloto-x">
@@ -334,11 +333,9 @@
     </form>
   </section>
 
-  <button type="button" id="abrir-copiloto" class="copiloto-botao" aria-expanded="false" aria-controls="copiloto">
-    <span class="oculto">Abrir copiloto</span>
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-    </svg>
+  <button type="button" id="abrir-copiloto" class="mascote-flutuante mascote-inteiro" data-mascote-caixa aria-expanded="false" aria-controls="copiloto">
+    <span class="oculto">Abrir o Spec, copiloto do laudo</span>
+    <img class="mascote-avatar" data-mascote data-enquadramento="inteiro" src="/static/mascote-spec.png" alt="" width="96" height="120">
   </button>
 </div>
 
@@ -346,6 +343,8 @@
 <script src="/static/glossario.js"></script>
 <script src="/static/caminhos.js"></script>
 <script src="/static/melhorias.js"></script>
+<script src="/static/spec3d.js"></script>
+<script src="/static/mascote.js"></script>
 <script src="/static/laudo.js"></script>
 </body>
 </html>

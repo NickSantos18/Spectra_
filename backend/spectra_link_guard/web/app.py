@@ -39,7 +39,7 @@ from ..analisador import ConfiguracaoLinkGuard, LinkGuard
 from ..auth import bd as bd_auth
 from ..auth import router as router_auth
 from ..auth import usuario_atual
-from . import acessos, admin, analises, assistente, comunidade, explorar, desafios, interacoes
+from . import acessos, admin, analises, assistente, comunidade, explorar, desafios, interacoes, voz
 from .protecao import ProtecaoHTTP, NONCE
 from ..auth import protecao as protecao_auth
 from ..auth import papeis
@@ -103,6 +103,8 @@ limitador = _Limitador()
 #: O chat da página inicial é público e cada pergunta custa uma chamada ao
 #: modelo: freio próprio, separado do da análise.
 limitador_chat = _Limitador(maximo=40)
+#: Cada "Ouvir" gasta cota do Azure Speech: freio por conta, não por IP.
+limitador_voz = _Limitador(maximo=25)
 guard = LinkGuard()
 registro = logging.getLogger("spectra.web")
 _CONEXOES=BoundedSemaphore(6)
@@ -292,6 +294,33 @@ async def conversar(pedido: PedidoAssistente, request: Request) -> StreamingResp
     )
 
 
+class PedidoVoz(BaseModel):
+    texto: str = Field(min_length=1, max_length=8000)
+
+
+@app.post("/api/assistente/voz", summary="Resposta do assistente falada pelo Spec (MP3)")
+async def falar(pedido: PedidoVoz, request: Request) -> Response:
+    """Voz neural do mascote (Azure AI Speech). Exige conta: a cota é paga
+    por caractere. 503 quando não configurada: o navegador usa a voz local."""
+    usuario = usuario_atual(request.cookies.get("spectra_sessao"))
+    if usuario is None:
+        raise HTTPException(status_code=401, detail="Entre na sua conta para ouvir o Spec.")
+    if not voz.configurado():
+        raise HTTPException(status_code=503, detail="Voz do mascote não configurada.")
+    if not limitador_voz.permitido(f"conta:{usuario['id']}"):
+        raise HTTPException(status_code=429, detail="Muitos áudios em pouco tempo. Aguarde alguns minutos.")
+    texto = voz.limpar(pedido.texto)
+    if not texto:
+        raise HTTPException(status_code=422, detail="Não há texto para falar.")
+    try:
+        audio = await voz.sintetizar(texto)
+    except Exception as erro:
+        # Só o tipo do erro: a chave e o texto nunca vão para o log.
+        registro.warning("voz do mascote falhou: %s", type(erro).__name__)
+        raise HTTPException(status_code=502, detail="A voz do Spec não respondeu agora.")
+    return Response(audio, media_type="audio/mpeg", headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/saude", summary="Estado do serviço e dos provedores")
 async def saude() -> dict[str, Any]:
     cfg = guard.config
@@ -312,6 +341,7 @@ async def saude() -> dict[str, Any]:
             "urlhaus": bool(cfg.chave_urlhaus),
         },
         "assistente_ia": assistente.disponivel(),
+        "voz_mascote": voz.configurado(),
     }
 
 
@@ -446,7 +476,7 @@ async def inicio(request: Request) -> Response:
     """
     if usuario_atual(request.cookies.get("spectra_sessao")) is not None:
         return RedirectResponse("/painel", status_code=303)
-    return _pagina("inicio.html", *_ATIVOS_BASE, "fundo.js", "caminhos.js", "inicio.js", "inicio-rolagem.css", "inicio-rolagem.js")
+    return _pagina("inicio.html", *_ATIVOS_BASE, "fundo.js", "caminhos.js", "inicio.js", "inicio-rolagem.css", "inicio-rolagem.js", "mascote.css", "mascote.js", "spec3d.js")
 
 
 @app.get("/painel", include_in_schema=False)
@@ -457,7 +487,7 @@ async def painel_app(request: Request) -> Response:
         return RedirectResponse("/inicio?erro=entre_primeiro", status_code=303)
     return _pagina(
         "laudo.html", *_ATIVOS_PAINEL,
-        "glossario.js", "caminhos.js", "melhorias.js", "laudo.js", menu="verificar",
+        "glossario.js", "caminhos.js", "melhorias.js", "laudo.js", "mascote.css", "mascote.js", "spec3d.js", menu="verificar",
     )
 
 

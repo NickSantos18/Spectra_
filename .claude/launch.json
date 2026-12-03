@@ -52,6 +52,17 @@
         "SPECTRA_SEGREDO": "dev-local-nao-usar-em-producao-troque-esta-chave",
         "SPECTRA_BD": "dados/assistente.db"
       }
+    },
+    {
+      "name": "spectra-mascote",
+      "runtimeExecutable": ".venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "spectra_link_guard.web.app:app", "--port", "8003"],
+      "port": 8003,
+      "env": {
+        "SPECTRA_SEGREDO": "dev-local-nao-usar-em-producao-troque-esta-chave",
+        "SPECTRA_BD": "dados/mascote.db",
+        "SPECTRA_VISITA": "0"
+      }
     }
   ]
 }

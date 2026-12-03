@@ -20,6 +20,7 @@
 <script src="https://unpkg.com/lucide@0.462.0/dist/umd/lucide.js" defer
         integrity="sha384-WBRt9V/J/erVtkEuP91HUFRv9MvHzFiFOp4/zTDp4xkcMG7aOeIv2asTV4yxFLWa" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="/static/utilitarios.css">
+<link rel="stylesheet" href="/static/mascote.css">
 
 
 <style>
@@ -416,14 +417,12 @@
            aria-label="Assistente Spectra">
 
     <div class="flex items-center gap-3 border-b border-linha px-4 py-3">
-      <span class="grid h-8 w-8 flex-none place-items-center rounded bg-marca text-sobre-marca" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4">
-          <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-        </svg>
+      <span class="mascote-topo" data-mascote-caixa aria-hidden="true">
+        <img class="mascote-avatar" data-mascote src="/static/mascote-spec.png" alt="" width="56" height="56">
       </span>
       <div class="min-w-0">
-        <p class="font-display text-sm font-bold leading-tight">Assistente Spectra</p>
-        <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-sage">online</p>
+        <p class="font-display text-sm font-bold leading-tight">Spec</p>
+        <p class="font-mono text-[10px] uppercase tracking-[0.1em] text-sage">assistente do Spectra · online</p>
       </div>
       <button type="button" id="fechar-chat" aria-label="Fechar conversa"
               class="ml-auto grid h-8 w-8 place-items-center rounded text-txt-3 transition hover:bg-sup-2 hover:text-txt focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-claro">
@@ -447,11 +446,9 @@
   </section>
 
   <button type="button" id="abrir-chat" aria-expanded="false" aria-controls="chat"
-          class="grid h-14 w-14 place-items-center rounded-full bg-marca text-sobre-marca shadow-alta transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-marca-claro">
-    <span class="sr-only">Abrir conversa com o assistente</span>
-    <svg id="icone-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-6 w-6">
-      <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/>
-    </svg>
+          class="mascote-flutuante mascote-inteiro" data-mascote-caixa>
+    <span class="sr-only">Abrir conversa com o Spec, o assistente do Spectra</span>
+    <img class="mascote-avatar" data-mascote data-enquadramento="inteiro" src="/static/mascote-spec.png" alt="" width="96" height="120">
   </button>
 </div>
 
@@ -459,6 +456,8 @@
 
 <script src="/static/fundo.js" defer></script>
 <script src="/static/caminhos.js"></script>
+<script src="/static/spec3d.js"></script>
+<script src="/static/mascote.js"></script>
 <script src="/static/inicio.js"></script>
 <script src="/static/inicio-rolagem.js"></script>
 </body>

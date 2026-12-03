@@ -158,3 +158,51 @@ def test_acoes_de_admin_ficam_registradas():
         acoes = [tuple(r) for r in con.execute("SELECT acao, alvo FROM admin_registro WHERE autor=? ORDER BY id", (aid,))]
     assert [a for a, _ in acoes] == ["publicar_blog", "publicar_aviso", "editar", "desafixar", "excluir"]
     assert acoes[0][1] == blog and acoes[2][1] == outro_blog and acoes[3][1] == aviso
+
+
+# --------------------------------------------------------------------------- #
+# Trocar a imagem de uma publicação ao editar
+# --------------------------------------------------------------------------- #
+
+def _png() -> bytes:
+    import io
+
+    from PIL import Image
+
+    buf = io.BytesIO()
+    Image.new("RGB", (8, 8), (17, 142, 148)).save(buf, "PNG")
+    return buf.getvalue()
+
+
+PNG = _png()
+
+
+def enviar_foto(cliente):
+    r = cliente.post("/api/midias", content=PNG, headers={"Content-Type": "image/png"})
+    assert r.status_code == 201, r.text
+    return r.json()["id"]
+
+
+def midias_do_post(cliente, ident):
+    post = next(p for p in cliente.get("/api/comunidade/explorar").json() if p["id"] == ident)
+    return [m["id"] for m in post["midias"]]
+
+
+def test_editar_troca_a_imagem_e_sem_midias_mantem():
+    autor, _ = conta("autora@example.com", "Autora Teste")
+    primeira = enviar_foto(autor)
+    ident = autor.post("/api/comunidade/forum", json={**POST, "midias": [primeira]}).json()["id"]
+    nova = enviar_foto(autor)
+    assert autor.put(f"/api/publicacoes/{ident}", json={**POST, "midias": [nova]}).status_code == 200
+    assert midias_do_post(autor, ident) == [nova]
+    # Sem o campo, a edição não mexe nas mídias.
+    assert autor.put(f"/api/publicacoes/{ident}", json={**POST, "titulo": "Golpe do Pix falso (atualizado)"}).status_code == 200
+    assert midias_do_post(autor, ident) == [nova]
+
+
+def test_editar_nao_aceita_midia_de_outra_conta():
+    autor, _ = conta("autora@example.com", "Autora Teste")
+    outra, _ = conta("outra@example.com", "Outra Pessoa")
+    ident = autor.post("/api/comunidade/forum", json=POST).json()["id"]
+    alheia = enviar_foto(outra)
+    assert autor.put(f"/api/publicacoes/{ident}", json={**POST, "midias": [alheia]}).status_code == 403

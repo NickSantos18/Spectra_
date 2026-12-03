@@ -101,6 +101,8 @@ def marcar_lidas(request: Request):
 class Edicao(BaseModel):
     titulo: str = Field(min_length=5, max_length=180)
     texto: str = Field(min_length=10, max_length=20000)
+    #: Opcional: troca as fotos/vídeos da publicação (None mantém as atuais).
+    midias: list[str] | None = Field(default=None, max_length=4)
 
 
 @router.put("/api/publicacoes/{identificador}")
@@ -115,6 +117,11 @@ def editar(identificador: str, p: Edicao, request: Request):
         if not pub or (pub["autor"] != u["id"] and not gestao):
             raise HTTPException(404, "Publicação não encontrada.")
         con.execute("UPDATE publicacoes SET titulo=?, texto=? WHERE id=?", (p.titulo.strip(), p.texto.strip(), identificador))
+        if p.midias is not None:
+            # As mídias antigas ficam soltas e saem na limpeza de mídias sem publicação.
+            from .explorar import vincular
+            con.execute("DELETE FROM publicacao_midias WHERE publicacao=?", (identificador,))
+            vincular(con, u["id"], identificador, p.midias)
     if gestao:
         papeis.registrar_acao(u["id"], "editar", identificador, p.titulo.strip())
     return {"ok": True}

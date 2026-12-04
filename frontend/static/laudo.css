@@ -1275,3 +1275,48 @@ button.gaveta-item { border: 0; }
 @media (min-width: 1500px) {
   .barra { padding-right: var(--vao); }
 }
+
+/* ═══════════════════════════════════════ seletor de vereditos (Histórico) */
+.seletor { position: relative; }
+.seletor-botao {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 40px; min-width: 210px;
+  padding: 0 12px; border: 1px solid var(--linha); background: var(--base-2); color: var(--texto);
+  font-family: var(--fonte-corpo); font-size: .82rem; cursor: pointer;
+  transition: border-color .18s, background .18s, box-shadow .18s;
+}
+.seletor-botao:hover { border-color: var(--primaria); background: var(--base-3); }
+.seletor-botao:focus-visible { outline: 2px solid var(--primaria-clara); outline-offset: 2px; }
+.seletor.aberto .seletor-botao { border-color: var(--primaria-clara); box-shadow: 0 0 0 3px rgb(var(--primaria-rgb) / .18); }
+.seletor-nome { flex: 1; text-align: left; white-space: nowrap; }
+.seletor-conta {
+  min-width: 24px; padding: 1px 7px; border-radius: 999px; background: var(--base-4);
+  font-family: var(--fonte-mono); font-size: .66rem; color: var(--texto-2); text-align: center;
+}
+.seletor-seta {
+  width: 8px; height: 8px; border-right: 2px solid var(--texto-2); border-bottom: 2px solid var(--texto-2);
+  transform: translateY(-2px) rotate(45deg); transition: transform .2s;
+}
+.seletor.aberto .seletor-seta { transform: translateY(2px) rotate(225deg); }
+.seletor-ponto { width: 10px; height: 10px; border-radius: 50%; flex: none; box-shadow: 0 0 8px currentColor; }
+.seletor-ponto[data-nivel="todos"] { background: conic-gradient(var(--nivel-seguro), var(--nivel-baixo), var(--nivel-atencao), var(--nivel-alto), var(--nivel-critico), var(--nivel-seguro)); color: transparent; box-shadow: none; }
+.seletor-ponto[data-nivel="seguro"] { background: var(--nivel-seguro); color: var(--nivel-seguro); }
+.seletor-ponto[data-nivel="baixo"] { background: var(--nivel-baixo); color: var(--nivel-baixo); }
+.seletor-ponto[data-nivel="atencao"] { background: var(--nivel-atencao); color: var(--nivel-atencao); }
+.seletor-ponto[data-nivel="alto"] { background: var(--nivel-alto); color: var(--nivel-alto); }
+.seletor-ponto[data-nivel="critico"] { background: var(--nivel-critico); color: var(--nivel-critico); }
+.seletor-lista {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 40; min-width: 100%; margin: 0; padding: 6px; list-style: none;
+  background: var(--base-2); border: 1px solid var(--linha-forte); border-radius: 12px;
+  box-shadow: 0 24px 50px -24px rgb(0 0 0 / .95); outline: none;
+  animation: seletor-abrir .18s var(--ease-saida, ease-out);
+}
+@keyframes seletor-abrir { from { opacity: 0; transform: translateY(-6px) scale(.98); } to { opacity: 1; transform: none; } }
+.seletor-opcao {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 8px; cursor: pointer;
+  font-size: .82rem; color: var(--texto-2); transition: background .12s, color .12s;
+}
+.seletor-opcao.ativa { background: var(--base-3); color: var(--texto); }
+.seletor-opcao[aria-selected="true"] { color: var(--texto); font-weight: 600; }
+.seletor-opcao[aria-selected="true"] .seletor-nome::after { content: "  ✓"; color: var(--primaria-clara); }
+:root[data-movimento="off"] .seletor-lista { animation: none; }
+@media (max-width: 850px) { .seletor, .seletor-botao { width: 100%; } .seletor-botao { min-height: 44px; } }

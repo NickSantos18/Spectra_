@@ -45,11 +45,12 @@
       </div>
       <div class="foto-acoes">
         <button type="button" id="alterar-foto" aria-describedby="foto-ajuda">Alterar foto</button>
+        <button type="button" id="tirar-foto" class="secundario"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg>Tirar foto</button>
         <input id="foto" type="file" accept="image/*" hidden>
         <button type="button" id="ajustar-foto" hidden>Ajustar enquadramento</button>
         <button type="button" id="remover-foto" hidden>Remover foto</button>
       </div>
-      <small id="foto-ajuda">Arraste e ajuste o zoom antes de aplicar a foto.</small>
+      <small id="foto-ajuda">Escolha uma imagem ou tire uma foto agora. Depois, arraste e ajuste o zoom antes de aplicar.</small>
     </div>
     <div class="social-form"><label for="nome">Nome</label><input id="nome" minlength="3" maxlength="120" required>
     <label for="bio">Sobre você</label><textarea id="bio" maxlength="1000" rows="4" placeholder="Seus interesses em cibersegurança"></textarea>
@@ -88,19 +89,37 @@
   <div><h2 id="membro-nome"></h2><p id="membro-bio"></p><p id="membro-total" class="post-meta"></p><div class="post-acoes"><button id="membro-seguir" type="button" hidden>Seguir</button><a id="membro-editar" href="/painel/perfil" hidden>Editar meu perfil</a></div></div>
 </section>
 <section id="chat" class="chat-grade" hidden>
- <aside class="social-card"><label for="busca">Suas conexões</label><input id="busca" maxlength="120" placeholder="Buscar nas suas conexões"><a href="/painel/explorar">Encontrar pessoas no Explorar</a><div id="contatos" class="contatos"></div></aside>
- <div class="social-card conversa"><h2 id="contato-nome">Escolha uma pessoa</h2><div id="mensagens" class="mensagens" role="log" aria-label="Mensagens da conversa" aria-live="polite"></div>
- <form id="form-mensagem" class="enviar"><label class="sr-only" for="mensagem">Mensagem</label><textarea id="mensagem" maxlength="4000" rows="2" required placeholder="Escreva sua mensagem" disabled></textarea><button id="enviar" disabled>Enviar</button></form></div>
+ <aside class="social-card contatos-painel">
+   <div class="contatos-topo"><h2>Conversas</h2><a href="/painel/explorar#feed" class="contatos-explorar">+ Encontrar pessoas</a></div>
+   <label class="sr-only" for="busca">Buscar nas suas conexões</label>
+   <input id="busca" maxlength="120" placeholder="Buscar nas suas conexões" type="search">
+   <div id="contatos" class="contatos"></div>
+ </aside>
+ <div class="social-card conversa">
+   <header id="conversa-topo" class="conversa-topo"><div class="conversa-escolher"><strong>Suas conversas ficam aqui</strong><span>Escolha uma pessoa na lista para começar.</span></div></header>
+   <div id="mensagens" class="mensagens" role="log" aria-label="Mensagens da conversa" aria-live="polite"></div>
+   <form id="form-mensagem" class="enviar">
+     <div id="emojis" class="emojis" hidden role="group" aria-label="Emojis"></div>
+     <button type="button" id="emoji" class="enviar-emoji" aria-label="Inserir emoji" aria-expanded="false" aria-controls="emojis" disabled>😊</button>
+     <label class="sr-only" for="mensagem">Mensagem</label>
+     <textarea id="mensagem" maxlength="4000" rows="1" required placeholder="Escreva uma mensagem… (Enter envia, Shift+Enter quebra a linha)" disabled></textarea>
+     <button id="enviar" class="enviar-botao" disabled aria-label="Enviar mensagem"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span>Enviar</span></button>
+   </form>
+ </div>
 </section>
 <section id="publicacoes" hidden>
  <h2 id="perfil-postagens" hidden>Publicações</h2>
  
  <form id="form-publicacao" class="social-card social-form" hidden><h2 id="compor-titulo">Nova publicação</h2><label for="post-titulo">Título</label><input id="post-titulo" minlength="5" maxlength="180" required placeholder="Sobre o que vamos conversar?"><label for="post-texto">Conteúdo</label><textarea id="post-texto" minlength="10" maxlength="20000" rows="6" required placeholder="Compartilhe conhecimento sobre cibersegurança"></textarea>
+ <div class="midias-linha">
  <label class="midias-botao" title="Adicionar fotos ou vídeos">
    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 14V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h9"/><path d="m3 16 5-5 4 4 2.5-2.5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M19 16v6"/><path d="M16 19h6"/></svg>
    <span class="sr-only">Adicionar fotos ou vídeos</span>
    <input id="post-midias" class="sr-only" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm" multiple>
  </label>
+ <button type="button" id="post-camera" class="midias-botao midias-camera" title="Tirar uma foto agora" aria-label="Tirar uma foto agora"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+ <span class="midias-dica">Fotos, vídeos ou uma foto agora</span>
+ </div>
  <div id="midias-preview" class="midias-preview"></div>
  <button type="submit">Publicar</button></form>
  <p id="blog-info" hidden>Artigos publicados pela equipe do Spectra. Os membros podem curtir e comentar.</p>
@@ -144,6 +163,7 @@
 <script src="/static/menu.js"></script>
 <script src="/static/fundo.js" defer></script>
 <script src="/static/foto-editor.js"></script>
+<script src="/static/camera.js"></script>
 <script src="/static/explorar.js"></script>
 <script src="/static/comunidade.js"></script>
 <script>document.addEventListener('DOMContentLoaded', () => { if (window.lucide) window.lucide.createIcons(); });</script>

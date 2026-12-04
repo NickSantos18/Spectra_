@@ -468,6 +468,9 @@ def _pagina(arquivo: str, *ativos: str, menu: str | None = None, perfil_proprio:
     html = html.replace('__PERFIL_PROPRIO__', 'true' if perfil_proprio else 'false')
     html = html.replace("__FUNDO_COMUNIDADE__", {"perfil": "energia-perfil", "chat": "conversas", "blog": "ondas", "forum": "forum", "explorar": "explorar"}.get(menu, ""))
     html = html.replace("</head>", '<link rel="stylesheet" href="/static/marca-fundo.css?v=' + _carimbo("marca-fundo.css") + '"></head>')
+    # Efeitos globais (hover, inclinação, parallax, rodapé vivo) em todas as páginas.
+    html = html.replace("</head>", '<link rel="stylesheet" href="/static/efeitos.css?v=' + _carimbo("efeitos.css") + '">'
+                        '<script src="/static/efeitos.js?v=' + _carimbo("efeitos.js") + '" defer></script></head>')
     html = html.replace('</head>', '<link rel="stylesheet" href="/static/conta.css"><script src="/static/conta.js"></script></head>')
     html = re.sub(r'(<body\b[^>]*>)', lambda m: m.group(1)+(PARCIAIS/'conta.html').read_text(encoding='utf-8'), html, count=1)
     html = _MARCADOR_PARCIAL.sub(
@@ -567,7 +570,7 @@ async def pagina_comunidade(request: Request) -> Response:
         return RedirectResponse('/painel/explorar#conversas', status_code=303)
     if request.url.path == '/painel/forum':
         return RedirectResponse('/painel/explorar', status_code=303)
-    return _pagina("comunidade.html", *_ATIVOS_PAINEL, "fundo.js", "foto-editor.js", "explorar.js", "comunidade.js", "comunidade.css", menu=request.url.path.rsplit("/", 1)[-1], perfil_proprio=request.url.path=='/painel/perfil' and not request.query_params.get('usuario'))
+    return _pagina("comunidade.html", *_ATIVOS_PAINEL, "fundo.js", "foto-editor.js", "camera.js", "explorar.js", "comunidade.js", "comunidade.css", menu=request.url.path.rsplit("/", 1)[-1], perfil_proprio=request.url.path=='/painel/perfil' and not request.query_params.get('usuario'))
 
 
 @app.get("/painel/aprender", include_in_schema=False)

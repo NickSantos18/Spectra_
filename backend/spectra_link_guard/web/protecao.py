@@ -34,8 +34,8 @@ class ProtecaoHTTP:
                 headers[b'x-content-type-options']=b'nosniff'
                 headers[b'x-frame-options']=b'DENY'
                 headers[b'referrer-policy']=b'no-referrer'
-                # Microfone só para o próprio site: falar com o Spec no chat.
-                headers[b'permissions-policy']=b'camera=(), microphone=(self), geolocation=()'
+                # Câmera e microfone só para o próprio site: tirar foto e falar com o Spec.
+                headers[b'permissions-policy']=b'camera=(self), microphone=(self), geolocation=()'
                 headers[b'content-security-policy']=(f"default-src 'self'; script-src 'self' 'nonce-{nonce}' https://unpkg.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'").encode()
                 if caminho.startswith(('/api/','/painel','/auth/','/redefinir-senha','/confirmar-email')):
                     headers[b'cache-control']=b'no-store'

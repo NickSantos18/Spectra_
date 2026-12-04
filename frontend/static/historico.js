@@ -126,6 +126,7 @@ function renderizarResumo() {
 
   const contagem = { seguro: 0, baixo: 0, atencao: 0, alto: 0, critico: 0 };
   for (const item of itensTodos) contagem[item.nivel] = (contagem[item.nivel] || 0) + 1;
+  atualizarContagemFiltro(contagem, itensTodos.length);
 
   if (!window.spectraGraficos) return;
   const itens = Object.keys(contagem).map((nivel) => ({
@@ -184,6 +185,92 @@ async function carregar() {
   itensTodos = dados?.itens || [];
   renderizarTudo();
 }
+
+/* Filtro de vereditos: seletor próprio (bolinha da cor do nível e a
+ * contagem), com o <select> original guardando o valor. Teclado: setas,
+ * Home/End, Enter ou espaço para escolher, Esc para fechar. */
+const OPCOES_FILTRO = [["", "Todos os vereditos"], ["seguro", "Sem sinais"], ["baixo", "Baixo"], ["atencao", "Atenção"], ["alto", "Alto"], ["critico", "Crítico"]];
+const contagensFiltro = {};
+function atualizarContagemFiltro(contagem, total) {
+  for (const [valor] of OPCOES_FILTRO) {
+    const n = valor ? contagem[valor] || 0 : total;
+    for (const alvo of document.querySelectorAll(`[data-contagem-filtro="${valor || "todos"}"]`)) alvo.textContent = String(n);
+    contagensFiltro[valor] = n;
+  }
+}
+function montarSeletorFiltro() {
+  const select = $("hist-filtro");
+  select.hidden = true;
+  const caixa = elemento("div", "seletor");
+  const botao = elemento("button", "seletor-botao");
+  botao.type = "button"; botao.id = "hist-filtro-botao";
+  botao.setAttribute("aria-haspopup", "listbox"); botao.setAttribute("aria-expanded", "false");
+  botao.setAttribute("aria-labelledby", "hist-filtro-rotulo hist-filtro-botao");
+  const lista = elemento("ul", "seletor-lista");
+  lista.id = "hist-filtro-lista"; lista.setAttribute("role", "listbox"); lista.tabIndex = -1; lista.hidden = true;
+  lista.setAttribute("aria-labelledby", "hist-filtro-rotulo");
+  botao.setAttribute("aria-controls", lista.id);
+  $("hist-filtro-rotulo").htmlFor = botao.id;
+  const opcoes = OPCOES_FILTRO.map(([valor, nome], i) => {
+    const li = elemento("li", "seletor-opcao");
+    li.id = "hist-filtro-op-" + i; li.setAttribute("role", "option"); li.dataset.valor = valor;
+    const ponto = elemento("span", "seletor-ponto"); ponto.dataset.nivel = valor || "todos";
+    const conta = elemento("span", "seletor-conta", contagensFiltro[valor] ?? ""); conta.dataset.contagemFiltro = valor || "todos";
+    li.append(ponto, elemento("span", "seletor-nome", nome), conta);
+    li.addEventListener("click", () => { escolher(i); fechar(true); });
+    li.addEventListener("mousemove", () => ativar(i));
+    lista.append(li);
+    return li;
+  });
+  let ativa = 0;
+  function rotular() {
+    const i = Math.max(0, OPCOES_FILTRO.findIndex(([v]) => v === select.value));
+    const [valor, nome] = OPCOES_FILTRO[i];
+    botao.replaceChildren();
+    const ponto = elemento("span", "seletor-ponto"); ponto.dataset.nivel = valor || "todos";
+    const conta = elemento("span", "seletor-conta", contagensFiltro[valor] ?? ""); conta.dataset.contagemFiltro = valor || "todos";
+    const seta = elemento("span", "seletor-seta"); seta.setAttribute("aria-hidden", "true");
+    botao.append(ponto, elemento("span", "seletor-nome", nome), conta, seta);
+    opcoes.forEach((li, j) => li.setAttribute("aria-selected", String(j === i)));
+    return i;
+  }
+  function ativar(i) {
+    ativa = (i + opcoes.length) % opcoes.length;
+    opcoes.forEach((li, j) => li.classList.toggle("ativa", j === ativa));
+    lista.setAttribute("aria-activedescendant", opcoes[ativa].id);
+    opcoes[ativa].scrollIntoView({ block: "nearest" });
+  }
+  function abrir() {
+    lista.hidden = false; botao.setAttribute("aria-expanded", "true"); caixa.classList.add("aberto");
+    ativar(rotular()); lista.focus();
+  }
+  function fechar(focar) {
+    if (lista.hidden) return;
+    lista.hidden = true; botao.setAttribute("aria-expanded", "false"); caixa.classList.remove("aberto");
+    if (focar) botao.focus();
+  }
+  function escolher(i) {
+    const valor = OPCOES_FILTRO[i][0];
+    if (select.value !== valor) { select.value = valor; select.dispatchEvent(new Event("change")); }
+    rotular();
+  }
+  botao.addEventListener("click", () => (lista.hidden ? abrir() : fechar(true)));
+  botao.addEventListener("keydown", (e) => { if (["ArrowDown", "ArrowUp", "Enter", " "].includes(e.key)) { e.preventDefault(); abrir(); } });
+  lista.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { e.preventDefault(); ativar(ativa + 1); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); ativar(ativa - 1); }
+    else if (e.key === "Home") { e.preventDefault(); ativar(0); }
+    else if (e.key === "End") { e.preventDefault(); ativar(opcoes.length - 1); }
+    else if (e.key === "Enter" || e.key === " ") { e.preventDefault(); escolher(ativa); fechar(true); }
+    else if (e.key === "Escape") { e.preventDefault(); fechar(true); }
+    else if (e.key === "Tab") fechar(false);
+  });
+  document.addEventListener("click", (e) => { if (!caixa.contains(e.target)) fechar(false); });
+  caixa.append(botao, lista);
+  select.after(caixa);
+  rotular();
+}
+montarSeletorFiltro();
 
 const dialogo = $("dialogo-apagar");
 $("hist-busca").addEventListener("input", renderizarTabela);

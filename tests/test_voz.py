@@ -249,4 +249,5 @@ def test_ouvir_falha_do_azure_vira_502(monkeypatch):
 
 def test_microfone_liberado_so_para_o_proprio_site():
     r = TestClient(app).get("/inicio")
-    assert "microphone=(self)" in r.headers["permissions-policy"]
+    politica = r.headers["permissions-policy"]
+    assert "microphone=(self)" in politica and "camera=(self)" in politica and "geolocation=()" in politica

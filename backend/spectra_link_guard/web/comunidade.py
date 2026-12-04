@@ -33,6 +33,17 @@ CREATE TABLE IF NOT EXISTS respostas (
  id INTEGER PRIMARY KEY AUTOINCREMENT, publicacao TEXT NOT NULL REFERENCES publicacoes(id) ON DELETE CASCADE,
  autor TEXT NOT NULL REFERENCES usuarios(id), texto TEXT NOT NULL, criado_em TEXT NOT NULL);
 """)
+# Tabelas à parte (e não colunas novas em mensagens): CREATE TABLE IF NOT
+# EXISTS funciona igual no SQLite e no Postgres de bancos que já existem.
+bd.registrar_esquema("""
+CREATE TABLE IF NOT EXISTS mensagens_editadas (
+ mensagem_id INTEGER PRIMARY KEY REFERENCES mensagens(id) ON DELETE CASCADE,
+ editada_em TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS conversas_limpas (
+ usuario_id TEXT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+ contato TEXT NOT NULL REFERENCES usuarios(id) ON DELETE CASCADE,
+ ate_id INTEGER NOT NULL, PRIMARY KEY(usuario_id, contato));
+""")
 
 
 def exigir(request):
@@ -116,8 +127,20 @@ def usuarios(request: Request, busca: str = ""):
     if len(busca) > 120:
         raise HTTPException(422, "Busca muito longa.")
     with bd.conexao() as con:
-        rows = con.execute("SELECT u.id,u.nome,COALESCE(p.foto,'') AS foto FROM usuarios u LEFT JOIN perfis p ON p.usuario_id=u.id WHERE u.id != ? AND instr(lower(u.nome),lower(?)) > 0 AND EXISTS (SELECT 1 FROM seguidores s WHERE (s.seguidor=? AND s.seguido=u.id) OR (s.seguidor=u.id AND s.seguido=?)) ORDER BY u.nome LIMIT 50", (u["id"], busca, u["id"], u["id"])).fetchall()
-    return [dict(r) for r in rows]
+        rows = con.execute("SELECT u.id,u.nome,COALESCE(p.foto,'') AS foto,COALESCE(p.bio,'') AS bio FROM usuarios u LEFT JOIN perfis p ON p.usuario_id=u.id WHERE u.id != ? AND instr(lower(u.nome),lower(?)) > 0 AND EXISTS (SELECT 1 FROM seguidores s WHERE (s.seguidor=? AND s.seguido=u.id) OR (s.seguidor=u.id AND s.seguido=?)) ORDER BY u.nome LIMIT 50", (u["id"], busca, u["id"], u["id"])).fetchall()
+        contatos = [dict(r) for r in rows]
+        # Prévia da última mensagem de cada conversa (respeitando o que a
+        # pessoa já limpou do lado dela), para a lista parecer viva.
+        for c in contatos:
+            ultima = con.execute(
+                "SELECT m.texto,m.criado_em,m.remetente FROM mensagens m WHERE ((m.remetente=? AND m.destinatario=?) OR (m.remetente=? AND m.destinatario=?)) "
+                "AND m.id > COALESCE((SELECT l.ate_id FROM conversas_limpas l WHERE l.usuario_id=? AND l.contato=?),0) ORDER BY m.id DESC LIMIT 1",
+                (u["id"], c["id"], c["id"], u["id"], u["id"], c["id"])).fetchone()
+            c["ultima"] = {"texto": ultima["texto"][:120], "criado_em": ultima["criado_em"], "minha": ultima["remetente"] == u["id"]} if ultima else None
+    # Conversas com mensagem recente primeiro; depois, ordem alfabética.
+    com = sorted((c for c in contatos if c["ultima"]), key=lambda c: c["ultima"]["criado_em"], reverse=True)
+    sem = sorted((c for c in contatos if not c["ultima"]), key=lambda c: c["nome"].lower())
+    return com + sem
 
 
 @router.post("/api/usuarios/{contato}/seguir")
@@ -153,8 +176,13 @@ def conversa(contato: str, request: Request, depois: int = Query(0, ge=0, le=2**
     u = exigir(request)
     with bd.conexao() as con:
         exigir_vinculo(con, u["id"], contato)
-        rows = con.execute("SELECT id,remetente,destinatario,texto,criado_em FROM mensagens WHERE id > ? AND ((remetente=? AND destinatario=?) OR (remetente=? AND destinatario=?)) ORDER BY id DESC LIMIT 100", (depois, u["id"], contato, contato, u["id"])).fetchall()
-    return [dict(r) for r in reversed(rows)]
+        limpa = con.execute("SELECT ate_id FROM conversas_limpas WHERE usuario_id=? AND contato=?", (u["id"], contato)).fetchone()
+        rows = con.execute(
+            "SELECT m.id,m.remetente,m.destinatario,m.texto,m.criado_em,e.editada_em FROM mensagens m "
+            "LEFT JOIN mensagens_editadas e ON e.mensagem_id=m.id "
+            "WHERE m.id > ? AND ((m.remetente=? AND m.destinatario=?) OR (m.remetente=? AND m.destinatario=?)) ORDER BY m.id DESC LIMIT 100",
+            (max(depois, limpa["ate_id"] if limpa else 0), u["id"], contato, contato, u["id"])).fetchall()
+    return [dict(r, editada=bool(r["editada_em"])) for r in reversed(rows)]
 
 
 @router.post("/api/chat/{contato}", status_code=201)
@@ -170,6 +198,50 @@ def enviar(contato: str, p: Mensagem, request: Request):
         if recentes >= 30:
             raise HTTPException(429, "Aguarde um momento para enviar mais mensagens.")
         con.execute("INSERT INTO mensagens(remetente,destinatario,texto,criado_em) VALUES (?,?,?,?)", (u["id"], contato, p.texto.strip(), data()))
+    return {"ok": True}
+
+
+def _minha_mensagem(con, usuario, mensagem_id):
+    """Só quem enviou edita ou apaga; para os outros a mensagem "não existe"."""
+    r = con.execute("SELECT id,remetente,destinatario FROM mensagens WHERE id=?", (mensagem_id,)).fetchone()
+    if not r or r["remetente"] != usuario:
+        raise HTTPException(404, "Mensagem não encontrada.")
+    return r
+
+
+@router.put("/api/chat/mensagens/{mensagem_id}")
+def editar_mensagem(mensagem_id: int, p: Mensagem, request: Request):
+    u = exigir(request)
+    if not p.texto.strip():
+        raise HTTPException(422, "Escreva uma mensagem.")
+    with bd.conexao() as con:
+        _minha_mensagem(con, u["id"], mensagem_id)
+        con.execute("UPDATE mensagens SET texto=? WHERE id=? AND remetente=?", (p.texto.strip(), mensagem_id, u["id"]))
+        con.execute("INSERT INTO mensagens_editadas(mensagem_id,editada_em) VALUES (?,?) "
+                    "ON CONFLICT(mensagem_id) DO UPDATE SET editada_em=excluded.editada_em", (mensagem_id, data()))
+    return {"ok": True}
+
+
+@router.delete("/api/chat/mensagens/{mensagem_id}")
+def apagar_mensagem(mensagem_id: int, request: Request):
+    """Apaga para os dois lados: a mensagem é de quem a enviou."""
+    u = exigir(request)
+    with bd.conexao() as con:
+        _minha_mensagem(con, u["id"], mensagem_id)
+        con.execute("DELETE FROM mensagens WHERE id=? AND remetente=?", (mensagem_id, u["id"]))
+    return {"ok": True}
+
+
+@router.delete("/api/chat/{contato}")
+def limpar_conversa(contato: str, request: Request):
+    """Limpa a conversa só do lado de quem pediu; a outra pessoa continua vendo."""
+    u = exigir(request)
+    with bd.conexao() as con:
+        exigir_vinculo(con, u["id"], contato)
+        ultima = con.execute("SELECT COALESCE(MAX(id),0) FROM mensagens WHERE (remetente=? AND destinatario=?) OR (remetente=? AND destinatario=?)",
+                             (u["id"], contato, contato, u["id"])).fetchone()[0]
+        con.execute("INSERT INTO conversas_limpas(usuario_id,contato,ate_id) VALUES (?,?,?) "
+                    "ON CONFLICT(usuario_id,contato) DO UPDATE SET ate_id=excluded.ate_id", (u["id"], contato, ultima))
     return {"ok": True}
 
 
@@ -193,7 +265,7 @@ def listar(tipo: str, request: Request, autor: str | None = None):
     # No perfil de alguém (autor informado) aparece tudo o que a pessoa publicou.
     filtro_feed = " AND p.tipo<>'blog'" if tipo == "explorar" and autor is None else ""
     with bd.conexao() as con:
-        rows = con.execute("SELECT p.*,u.nome AS autor_nome,COALESCE(f.foto,'') AS autor_foto,COALESCE(pa.papel,'membro') AS autor_papel,EXISTS(SELECT 1 FROM seguidores s WHERE s.seguidor=? AND s.seguido=p.autor) AS seguindo, (SELECT count(*) FROM respostas r WHERE r.publicacao=p.id) AS respostas, (SELECT count(*) FROM curtidas c WHERE c.publicacao=p.id) AS curtidas, EXISTS(SELECT 1 FROM curtidas c WHERE c.publicacao=p.id AND c.usuario=?) AS curtiu, EXISTS(SELECT 1 FROM fixadas fx WHERE fx.publicacao=p.id) AS fixado FROM publicacoes p JOIN usuarios u ON u.id=p.autor LEFT JOIN perfis f ON f.usuario_id=u.id LEFT JOIN papeis pa ON pa.usuario_id=u.id WHERE (?='explorar' OR tipo=?) AND (? IS NULL OR p.autor=?)" + filtro_feed + " ORDER BY fixado DESC,criado_em DESC,p.id DESC LIMIT 100", (u["id"],u["id"],tipo,tipo,autor,autor)).fetchall()
+        rows = con.execute("SELECT p.*,u.nome AS autor_nome,COALESCE(f.foto,'') AS autor_foto,COALESCE(f.bio,'') AS autor_bio,COALESCE(pa.papel,'membro') AS autor_papel,EXISTS(SELECT 1 FROM seguidores s WHERE s.seguidor=? AND s.seguido=p.autor) AS seguindo, (SELECT count(*) FROM respostas r WHERE r.publicacao=p.id) AS respostas, (SELECT count(*) FROM curtidas c WHERE c.publicacao=p.id) AS curtidas, EXISTS(SELECT 1 FROM curtidas c WHERE c.publicacao=p.id AND c.usuario=?) AS curtiu, EXISTS(SELECT 1 FROM fixadas fx WHERE fx.publicacao=p.id) AS fixado FROM publicacoes p JOIN usuarios u ON u.id=p.autor LEFT JOIN perfis f ON f.usuario_id=u.id LEFT JOIN papeis pa ON pa.usuario_id=u.id WHERE (?='explorar' OR tipo=?) AND (? IS NULL OR p.autor=?)" + filtro_feed + " ORDER BY fixado DESC,criado_em DESC,p.id DESC LIMIT 100", (u["id"],u["id"],tipo,tipo,autor,autor)).fetchall()
         from .explorar import com_midias
         return com_midias(con, rows)
 

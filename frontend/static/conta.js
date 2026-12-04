@@ -224,7 +224,10 @@
   async function iniciar(){
     const acesso=document.querySelector('[data-perfil-acesso]');
     if(!acesso)return;
-    acesso.addEventListener('click',abrirPerfil);
+    // O "voo" do avatar entre páginas segurava a navegação até 1,8 s e
+    // travava em máquinas mais lentas. O perfil agora abre direto, com uma
+    // entrada leve em CSS (comunidade.css). abrirPerfil fica para referência.
+    void abrirPerfil;
     document.querySelectorAll('[data-sair]').forEach(b=>b.addEventListener('click',async()=>{
       b.disabled=true;try{const r=await fetch('/api/auth/sair',{method:'POST'});if(!r.ok)throw Error('Falha ao sair');location.assign('/inicio');}
       catch{b.disabled=false;if(window.avisarToast)window.avisarToast('Não foi possível sair. Tente novamente.','erro');}

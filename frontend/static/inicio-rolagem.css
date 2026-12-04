@@ -24,8 +24,18 @@
 .inicio-botao{display:inline-flex;align-items:center;justify-content:space-between;gap:44px;min-height:52px;padding:14px 24px;border:1px solid var(--linha-forte);border-radius:0;background:var(--base-2);color:var(--texto);font-family:"Hanken Grotesk",system-ui,sans-serif;font-size:.88rem;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s}
 .inicio-botao{text-decoration:none}
 .inicio-botao:hover{background:var(--base-3);border-color:var(--primaria-clara)}
-.inicio-botao-principal{background:var(--primaria);border-color:var(--primaria);color:var(--sobre-primaria)}
-.inicio-botao-principal:hover{background:var(--primaria);border-color:var(--primaria-clara);filter:brightness(1.12)}
+/* Cadastrar-se: amarelo da marca para laranja, com brilho que passa. */
+.inicio-botao-principal,.botao-cadastro{position:relative;overflow:hidden;isolation:isolate;border-color:transparent;color:#1d1200;
+  background:linear-gradient(115deg,#FFF200 0%,#FFC400 38%,#FF8A00 72%,#FF5A36 100%);background-size:170% 100%;background-position:0 0;
+  box-shadow:0 12px 34px -12px rgb(255 150 0 / .8),inset 0 0 0 1px rgb(255 245 160 / .55);
+  transition:background-position .55s ease,transform .2s ease,box-shadow .2s ease}
+.inicio-botao-principal::after,.botao-cadastro::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(110deg,transparent 30%,rgb(255 255 255 / .6) 50%,transparent 70%);transform:translateX(-130%);
+  animation:brilho-cadastro 3.4s ease-in-out 1.4s infinite}
+@keyframes brilho-cadastro{0%,58%{transform:translateX(-130%)}88%,100%{transform:translateX(130%)}}
+.inicio-botao-principal:hover,.botao-cadastro:hover{background-position:100% 0;border-color:transparent;filter:none;transform:translateY(-2px);
+  box-shadow:0 18px 44px -12px rgb(255 100 30 / .85),inset 0 0 0 1px rgb(255 245 160 / .7)}
+:root[data-movimento="off"] .inicio-botao-principal::after,:root[data-movimento="off"] .botao-cadastro::after{animation:none;display:none}
 .inicio-botao:focus-visible,.inicio-rolar:focus-visible{outline:2px solid var(--primaria-clara);outline-offset:6px}
 .inicio-botao>span{font-size:1.2em}
 .inicio-nota{margin:24px 0 0;font-family:"JetBrains Mono",monospace;font-size:.58rem;line-height:1.8;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
@@ -67,3 +77,14 @@
   :root[data-inicio-rolagem="on"] .inicio-rolar{bottom:24px;left:50%;transform:translateX(-50%)}
 }
 @media(prefers-reduced-motion:reduce){:root:not([data-movimento="on"]) .inicio-rolar svg{animation:none}}
+
+/* Recursos: quatro cards (1 coluna no celular, 2 no tablet, 4 no computador). */
+.recursos-grade{display:grid;grid-template-columns:1fr}
+@media(min-width:640px){.recursos-grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.recursos-grade{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.texto-rosa{color:var(--nivel-critico)}
+.recurso-card{position:relative;overflow:hidden;transition:background .3s ease}
+.recurso-card::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:70%;pointer-events:none;opacity:0;
+  background:radial-gradient(closest-side,rgb(var(--primaria-rgb) / .22),transparent);transition:opacity .35s,transform .45s;transform:translateY(20%)}
+@media(hover:hover){.recurso-card:hover::before{opacity:1;transform:none}.recurso-card:hover svg{transform:translateY(-3px) scale(1.08)}}
+.recurso-card svg{transition:transform .3s var(--ease-saida,ease-out)}

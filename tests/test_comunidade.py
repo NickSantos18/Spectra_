@@ -27,7 +27,8 @@ def test_perfil_e_foto_privacidade():
     assert b.get('/api/comunidade/usuarios').json() == []
     assert b.post('/api/usuarios/'+p['id']+'/seguir').status_code == 200
     dados = b.get('/api/comunidade/usuarios').json()[0]
-    assert set(dados) == {'id', 'nome', 'foto'}
+    # Só dados públicos do perfil e a prévia da conversa; nunca e-mail ou IP.
+    assert set(dados) == {'id', 'nome', 'foto', 'bio', 'ultima'}
     assert a.put('/api/perfil', json={'nome': 'Nome Teste', 'foto': 'data:image/svg+xml,<svg/>'}).status_code == 422
     assert a.put('/api/perfil', json={'nome': 'Nome Teste'}, headers={'Origin':'https://outro.example'}).status_code == 403
 

@@ -71,23 +71,61 @@ def test_video_tipo_e_limites():
     assert a.post('/api/midias',content=PNG,headers={'content-type':'image/png','Origin':'https://outro.invalid'}).status_code==403
 
 
-def _ids_por_texto(cliente, jogo, fase):
-    """A API usa códigos opacos; o teste localiza cada item pelo texto."""
-    dados = cliente.get(f'/api/desafios/{jogo}/fases/{fase}').json()
-    return {i['texto']: i['id'] for i in dados['itens']}
+def _fase_publica(cliente, jogo, fase):
+    return cliente.get(f'/api/desafios/{jogo}/fases/{fase}').json()
 
 
-def resposta_certa(cliente, jogo, fase):
+def jogada(cliente, jogo, fase, certa=True):
+    """Monta a jogada no formato de cada modo. A API usa códigos opacos; o teste
+    localiza cada item pelo texto."""
     f = JOGOS[jogo]['fases'][fase - 1]
-    textos = {i['id']: i['texto'] for i in f['itens']}
-    ids = _ids_por_texto(cliente, jogo, fase)
-    return [ids[textos[c]] for c in f['correta']]
+    dados = _fase_publica(cliente, jogo, fase)
+    assert dados['modo'] == f['modo']
+    texto_interno = {i['id']: i['texto'] for i in f['itens']}
+    codigo = {i['texto']: i['id'] for i in dados['itens']}
+    de = lambda interno: codigo[texto_interno[interno]]
+    modo = f['modo']
+    if modo in ('marcar', 'apontar', 'escolha'):
+        if certa:
+            return {'itens': [de(c) for c in f['correta']]}
+        errado = next(i['id'] for i in f['itens'] if i['id'] not in f['correta'])
+        return {'itens': [de(errado)]}
+    if modo == 'ordem':
+        ordem = [de(c) for c in f['correta']]
+        return {'itens': ordem if certa else list(reversed(ordem))}
+    if modo == 'classificar':
+        outra = {'protege': 'arrisca', 'arrisca': 'protege'}
+        mapa = {de(i): pilha for i, pilha in f['correta'].items()}
+        if not certa:
+            primeiro = next(iter(mapa))
+            mapa[primeiro] = outra[mapa[primeiro]]
+        return {'mapa': mapa}
+    if modo == 'combinar':
+        alvo_texto = {a['id']: a['texto'] for a in f['alvos']}
+        codigo_alvo = {a['texto']: a['id'] for a in dados['alvos']}
+        mapa = {de(i): codigo_alvo[alvo_texto[a]] for i, a in f['correta'].items()}
+        if not certa:
+            chaves = list(mapa)
+            mapa[chaves[0]], mapa[chaves[1]] = mapa[chaves[1]], mapa[chaves[0]]
+        return {'mapa': mapa}
+    raise AssertionError(modo)
 
 
-def resposta_errada(cliente, jogo, fase):
-    f = JOGOS[jogo]['fases'][fase - 1]
-    errado = next(i['texto'] for i in f['itens'] if i['id'] not in f['correta'])
-    return [_ids_por_texto(cliente, jogo, fase)[errado]]
+def test_cinco_trilhas_sao_cinco_tipos_de_jogo():
+    modos = {id: {f['modo'] for f in j['fases']} for id, j in JOGOS.items()}
+    assert modos == {'phishing': {'marcar'}, 'conta': {'classificar'}, 'incidente': {'ordem'},
+                     'defesa': {'combinar'}, 'links': {'apontar'}}
+    a,_=conta('a@example.com')
+    catalogo = {j['id']: j for j in a.get('/api/desafios').json()}
+    assert len({j['tipo'] for j in catalogo.values()}) == 5
+    # Caça aos sinais e Raio-X mostram a mensagem/endereço na ordem de leitura.
+    for jogo in ('phishing', 'links'):
+        f = JOGOS[jogo]['fases'][0]
+        assert [i['texto'] for i in _fase_publica(a, jogo, 1)['itens']] == [i['texto'] for i in f['itens']]
+    assert _fase_publica(a, 'phishing', 1)['canal'] == 'sms'
+    assert {c['id'] for c in _fase_publica(a, 'conta', 1)['categorias']} == {'protege', 'arrisca'}
+    assert len(_fase_publica(a, 'defesa', 1)['alvos']) == 4
+    assert _fase_publica(a, 'links', 1)['tempo'] > 0
 
 
 def test_cinco_trilhas_sequenciais_correcao_e_progresso_isolado():
@@ -97,17 +135,20 @@ def test_cinco_trilhas_sequenciais_correcao_e_progresso_isolado():
     assert len(a.get('/api/desafios').json())==5
     for id,jogo in JOGOS.items():
         assert a.get(f'/api/desafios/{id}/fases/2').status_code==403
-        assert a.post(f'/api/desafios/{id}/fases/2/responder',json={'itens':jogo['fases'][1]['correta']}).status_code==403
+        assert a.post(f'/api/desafios/{id}/fases/2/responder',json={'itens':['x']}).status_code==403
         for fase,f in enumerate(jogo['fases'],1):
-            dados=a.get(f'/api/desafios/{id}/fases/{fase}').json()
+            dados=_fase_publica(a,id,fase)
             assert 'correta' not in dados and 'explicacao' not in dados
             assert len(dados['itens'])>=3
-            resp=a.post(f'/api/desafios/{id}/fases/{fase}/responder',json={'itens':resposta_certa(a,id,fase),'pontos':999999})
-            assert resp.status_code==200 and resp.json()['acertou']
+            errada=a.post(f'/api/desafios/{id}/fases/{fase}/responder',json=jogada(a,id,fase,certa=False))
+            assert errada.status_code==200 and not errada.json()['acertou'], (id, fase)
+            resp=a.post(f'/api/desafios/{id}/fases/{fase}/responder',json=jogada(a,id,fase)|{'pontos':999999})
+            assert resp.status_code==200 and resp.json()['acertou'], (id, fase)
+            assert resp.json()['pontos_fase']==85
             assert resp.json()['progresso']['concluidas']==fase
-        repetir=a.post(f'/api/desafios/{id}/fases/1/responder',json={'itens':resposta_certa(a,id,1)})
-        assert repetir.json()['progresso']['pontos']==300
-    assert sum(j['pontos'] for j in a.get('/api/desafios').json())==1500
+        repetir=a.post(f'/api/desafios/{id}/fases/1/responder',json=jogada(a,id,1))
+        assert repetir.json()['progresso']['pontos']==255
+    assert sum(j['pontos'] for j in a.get('/api/desafios').json())==1275
     assert sum(j['pontos'] for j in b.get('/api/desafios').json())==0
     assert a.get('/api/desafios/nao-existe/fases/1').status_code==404
 
@@ -116,11 +157,30 @@ def test_tentativa_errada_nao_desbloqueia_e_nao_fabrica_pontos():
     a,_=conta('a@example.com')
     endpoint='/api/desafios/phishing/fases/1/responder'
     assert a.post(endpoint,json={'itens':['invalido']}).status_code==422
-    errada=a.post(endpoint,json={'itens':resposta_errada(a,'phishing',1)}).json()
+    assert a.post(endpoint,json={'itens':[]}).status_code==422
+    errada=a.post(endpoint,json=jogada(a,'phishing',1,certa=False)).json()
     assert not errada['acertou'] and errada['progresso']['proxima']==1
-    certa=a.post(endpoint,json={'itens':resposta_certa(a,'phishing',1)}).json()
+    certa=a.post(endpoint,json=jogada(a,'phishing',1)).json()
     assert certa['pontos_fase']==85 and certa['progresso']['proxima']==2
-    assert a.post('/api/desafios/phishing/fases/2/responder',json={'itens':['0','0','1','2']}).status_code==422
+    # Marcar só parte dos sinais não vale.
+    f=JOGOS['phishing']['fases'][1]
+    meio=jogada(a,'phishing',2)['itens'][:1]
+    assert not a.post('/api/desafios/phishing/fases/2/responder',json={'itens':meio}).json()['acertou']
+
+
+def test_jogadas_malformadas_sao_recusadas_sem_contar_tentativa():
+    a,_=conta('a@example.com')
+    certa = jogada(a, 'conta', 1)
+    faltando = dict(list(certa['mapa'].items())[:-1])
+    assert a.post('/api/desafios/conta/fases/1/responder',json={'mapa':faltando}).status_code==422
+    invalida = {k: 'talvez' for k in certa['mapa']}
+    assert a.post('/api/desafios/conta/fases/1/responder',json={'mapa':invalida}).status_code==422
+    combinar = jogada(a, 'defesa', 1)
+    repetido = {k: next(iter(combinar['mapa'].values())) for k in combinar['mapa']}
+    assert a.post('/api/desafios/defesa/fases/1/responder',json={'mapa':repetido}).status_code==422
+    assert a.post('/api/desafios/links/fases/1/responder',json={'itens':jogada(a,'links',1)['itens']*2}).status_code==422
+    # Nada disso contou como tentativa: a primeira jogada certa ainda vale 100.
+    assert a.post('/api/desafios/conta/fases/1/responder',json=certa).json()['pontos_fase']==100
 
 
 def test_conversas_moraram_no_explorar():

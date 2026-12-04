@@ -164,9 +164,9 @@
 
   <!-- ════════════════════════════════════════════════════════ o que faz -->
   <section id="inicio-recursos" class="border-y border-linha bg-sup/40" tabindex="-1">
-    <div class="mx-auto grid max-w-6xl gap-px bg-linha px-0 sm:grid-cols-3">
+    <div class="recursos-grade mx-auto max-w-6xl gap-px bg-linha px-0">
 
-      <article class="bg-fundo p-7 sm:p-9">
+      <article class="recurso-card bg-fundo p-7 sm:p-9" data-revelar>
         <i data-lucide="radar" class="h-6 w-6 text-marca-claro" aria-hidden="true"></i>
         <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-marca-claro">Perícia</p>
             <h2 class="mt-1 font-display text-lg font-bold">Lê o link por dentro e por fora</h2>
@@ -177,7 +177,7 @@
             </p>
       </article>
 
-      <article class="bg-fundo p-7 sm:p-9">
+      <article class="recurso-card bg-fundo p-7 sm:p-9" data-revelar>
         <i data-lucide="scan-eye" class="h-6 w-6 text-amarelo" aria-hidden="true"></i>
             <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-amarelo">Visita controlada</p>
             <h2 class="mt-1 font-display text-lg font-bold">Abre a página no seu lugar</h2>
@@ -188,13 +188,24 @@
             </p>
       </article>
 
-      <article class="bg-fundo p-7 sm:p-9">
+      <article class="recurso-card bg-fundo p-7 sm:p-9" data-revelar>
         <i data-lucide="messages-square" class="h-6 w-6 text-sage" aria-hidden="true"></i>
             <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] text-sage">Laudo</p>
             <h2 class="mt-1 font-display text-lg font-bold">Explica em português simples</h2>
             <p class="mt-2.5 text-sm font-light leading-relaxed text-txt-2">
               Nota de 0 a 100 que é a soma dos sinais encontrados, um veredito em
               uma frase e um copiloto que responde dúvidas sobre o laudo.
+            </p>
+      </article>
+
+      <article class="recurso-card bg-fundo p-7 sm:p-9" data-revelar>
+        <i data-lucide="bot" class="h-6 w-6 texto-rosa" aria-hidden="true"></i>
+            <p class="mt-3 font-mono text-[10px] uppercase tracking-[0.16em] texto-rosa">Spec</p>
+            <h2 class="mt-1 font-display text-lg font-bold">Converse por texto ou voz</h2>
+            <p class="mt-2.5 text-sm font-light leading-relaxed text-txt-2">
+              O mascote do Spectra tira dúvidas, ouve a sua pergunta pelo
+              microfone, lê as respostas em voz alta e ensina a reconhecer
+              golpes com jogos e dicas da comunidade.
             </p>
       </article>
 
@@ -392,13 +403,13 @@
         <label class="flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-txt-2">
           <input id="cad-termos" type="checkbox" name="termos" required
                  class="mt-0.5 h-4 w-4 flex-none rounded border-linha-forte bg-sup-2 text-marca focus:ring-2 focus:ring-marca/40 focus:ring-offset-0">
-          <span>Aceito os <a href="#" class="text-marca-claro underline-offset-4 hover:underline">Termos de Uso</a> e a Política de Privacidade</span>
+          <span>Aceito os <a href="/termos" target="_blank" rel="noopener" class="text-marca-claro">Termos de Uso</a> e a <a href="/privacidade" target="_blank" rel="noopener" class="text-marca-claro">Política de Privacidade</a></span>
         </label>
         <p class="erro mt-1.5 hidden text-xs text-perigo" data-erro-de="cad-termos"></p>
       </div>
 
       <button type="submit"
-              class="mt-1 rounded bg-marca px-5 py-3 font-display text-sm font-bold text-sobre-marca transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-claro">
+              class="botao-cadastro mt-1 rounded px-5 py-3 font-display text-sm font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-marca-claro">
         Criar conta
       </button>
 

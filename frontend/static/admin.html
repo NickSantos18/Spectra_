@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="/static/rodape.css">
 <link rel="stylesheet" href="/static/animacoes.css">
 <link rel="stylesheet" href="/static/admin.css">
+<link rel="stylesheet" href="/static/camera.css">
 <link rel="icon" type="image/png" sizes="64x64" href="/static/favicon-spectra.png">
 <script src="/static/movimento.js"></script>
 <script src="/static/acessibilidade.js"></script>
@@ -40,10 +41,11 @@
 
 <main class="adm" id="adm">
   <div class="adm-abas" role="tablist" aria-label="Seções da administração">
-    <button type="button" role="tab" data-aba="visao" aria-selected="true">Visão geral</button>
-    <button type="button" role="tab" data-aba="blog" aria-selected="false">Blog e avisos</button>
-    <button type="button" role="tab" data-aba="admins" aria-selected="false" hidden>Admins</button>
-    <button type="button" role="tab" data-aba="registro" aria-selected="false">Registro de ações</button>
+    <button type="button" role="tab" data-aba="visao" aria-selected="true"><i data-lucide="layout-dashboard" aria-hidden="true"></i>Visão geral</button>
+    <button type="button" role="tab" data-aba="usuarios" aria-selected="false"><i data-lucide="users" aria-hidden="true"></i>Usuários</button>
+    <button type="button" role="tab" data-aba="blog" aria-selected="false"><i data-lucide="newspaper" aria-hidden="true"></i>Blog e avisos</button>
+    <button type="button" role="tab" data-aba="admins" aria-selected="false" hidden><i data-lucide="shield-check" aria-hidden="true"></i>Admins</button>
+    <button type="button" role="tab" data-aba="registro" aria-selected="false"><i data-lucide="scroll-text" aria-hidden="true"></i>Registro de ações</button>
   </div>
   <p class="adm-aviso" id="adm-aviso" role="status" aria-live="polite"></p>
 
@@ -75,35 +77,53 @@
     </section>
   </section>
 
+  <section data-painel="usuarios" role="tabpanel" aria-label="Usuários" hidden>
+    <div class="adm-kpis adm-kpis-3" id="usu-kpis" aria-live="polite"></div>
+    <div class="adm-usu-barra">
+      <h2 class="adm-subtitulo"><i data-lucide="log-in" aria-hidden="true"></i>Quem entrou no Spectra</h2>
+      <label class="adm-filtro"><i data-lucide="search" aria-hidden="true"></i><span class="sr-only">Filtrar contas pelo nome</span><input id="usu-filtro" type="search" placeholder="Filtrar pelo nome" maxlength="120" autocomplete="off"></label>
+    </div>
+    <p class="adm-nota" id="usu-nota"></p>
+    <ul class="adm-lista adm-usuarios" id="lista-usuarios"></ul>
+  </section>
+
   <section data-painel="blog" role="tabpanel" aria-label="Blog e avisos" hidden>
     <form class="quadro adm-form" id="form-publicar">
-      <h2 class="quadro-titulo">Nova publicação</h2>
+      <h2 class="quadro-titulo adm-titulo-icone"><i data-lucide="pencil-line" aria-hidden="true"></i>Nova publicação</h2>
       <fieldset class="adm-tipo">
         <legend>Tipo</legend>
-        <label><input type="radio" name="tipo" value="blog" checked> Post do blog</label>
-        <label><input type="radio" name="tipo" value="aviso"> Aviso importante <small>(fica fixado no topo do site)</small></label>
+        <label class="adm-tipo-opcao"><input type="radio" name="tipo" value="blog" checked><i data-lucide="newspaper" aria-hidden="true"></i><span>Post do blog<small>Aparece na página do Blog</small></span></label>
+        <label class="adm-tipo-opcao adm-tipo-aviso"><input type="radio" name="tipo" value="aviso"><i data-lucide="megaphone" aria-hidden="true"></i><span>Aviso importante<small>Fica fixado no topo do site</small></span></label>
       </fieldset>
       <label for="pub-titulo">Título</label>
       <input id="pub-titulo" required minlength="5" maxlength="180">
       <label for="pub-texto">Texto</label>
       <textarea id="pub-texto" required minlength="10" maxlength="20000" rows="6"></textarea>
-      <label for="pub-capa">Imagem ou vídeo de capa (opcional)</label>
-      <input id="pub-capa" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm">
-      <button type="submit" class="botao-primario">Publicar</button>
+      <span class="adm-rotulo" id="pub-capa-rotulo">Imagem ou vídeo de capa (opcional)</span>
+      <div class="adm-midias" role="group" aria-labelledby="pub-capa-rotulo">
+        <label class="adm-midia-botao" title="Escolher imagem ou vídeo">
+          <i data-lucide="image-plus" aria-hidden="true"></i><span class="sr-only">Escolher imagem ou vídeo de capa</span>
+          <input id="pub-capa" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/webm">
+        </label>
+        <button type="button" id="pub-camera" class="adm-midia-botao" title="Tirar uma foto agora" aria-label="Tirar uma foto agora"><i data-lucide="camera" aria-hidden="true"></i></button>
+        <span class="adm-midia-nome" id="pub-capa-nome">Nenhuma capa escolhida</span>
+        <button type="button" id="pub-capa-limpar" class="adm-midia-limpar" hidden><i data-lucide="x" aria-hidden="true"></i>Tirar capa</button>
+      </div>
+      <button type="submit" class="botao-primario"><i data-lucide="send" aria-hidden="true"></i><span>Publicar</span></button>
     </form>
-    <h2 class="adm-subtitulo">Publicadas</h2>
+    <h2 class="adm-subtitulo"><i data-lucide="layers" aria-hidden="true"></i>Publicadas</h2>
     <ul class="adm-lista" id="adm-publicacoes"></ul>
   </section>
 
   <section data-painel="admins" role="tabpanel" aria-label="Administradores" hidden>
     <form class="quadro adm-form" id="form-busca" role="search">
-      <h2 class="quadro-titulo">Promover uma conta a admin</h2>
+      <h2 class="quadro-titulo adm-titulo-icone"><i data-lucide="user-plus" aria-hidden="true"></i>Promover uma conta a admin</h2>
       <label for="busca-conta">Nome ou e-mail da pessoa</label>
       <div class="adm-busca"><input id="busca-conta" minlength="2" maxlength="120" required><button type="submit" class="botao-primario">Buscar</button></div>
       <ul class="adm-lista" id="resultado-contas"></ul>
       <p class="adm-nota">Confira se o e-mail está confirmado antes de promover. Admins publicam no blog e nos avisos e veem estes números; só você, master, muda quem é admin.</p>
     </form>
-    <h2 class="adm-subtitulo">Administradores atuais</h2>
+    <h2 class="adm-subtitulo"><i data-lucide="shield-check" aria-hidden="true"></i>Administradores atuais</h2>
     <ul class="adm-lista" id="lista-admins"></ul>
   </section>
 
@@ -117,6 +137,7 @@
 <!--PARCIAL:acessibilidade-->
 <script src="/static/fundo.js" defer></script>
 <script src="/static/menu.js" defer></script>
+<script src="/static/camera.js" defer></script>
 <script src="/static/admin.js" defer></script>
 </body>
 </html>

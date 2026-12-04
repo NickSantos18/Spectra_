@@ -100,7 +100,7 @@ window.SpectraExplorar = (() => {
   function confete(alvo){
     if(!movimento())return;
     const caixa=no('div',undefined,'confete');caixa.setAttribute('aria-hidden','true');
-    const cores=['#3FB6BB','#FFFC0E','#0FA05C','#ED4074','#3986E4'];
+    const cores=['#118E94','#3FB6BB','#5B9986','#FFFC0E','#E7EEF0']; // primária, primária-clara, secundária, terciária e texto
     for(let i=0;i<26;i++){const p=no('span');p.style.setProperty('--x',(Math.random()*2-1).toFixed(2));p.style.setProperty('--y',(Math.random()*-1-0.4).toFixed(2));
       p.style.setProperty('--r',Math.round(Math.random()*720-360)+'deg');p.style.background=cores[i%cores.length];p.style.animationDelay=(Math.random()*.12).toFixed(2)+'s';caixa.append(p);}
     alvo.append(caixa);setTimeout(()=>caixa.remove(),1400);
@@ -225,7 +225,7 @@ window.SpectraExplorar = (() => {
   // ── Ligue os pontos: ameaça → defesa ────────────────────────────────────
   function jogoCombinar(d,area,conferir){
     const pares={};let escolhido=null;
-    const CORES=['#3FB6BB','#FFFC0E','#ED4074','#3986E4'];
+    const CORES=['#3FB6BB','#FFFC0E','#5B9986','#F3E6A5']; // só tons da paleta principal
     const quadro=no('div',undefined,'jogo-ligar');
     const esquerda=no('div',undefined,'jogo-ligar-coluna'),direita=no('div',undefined,'jogo-ligar-coluna');
     esquerda.append(no('strong','Ameaça','jogo-ligar-titulo'));direita.append(no('strong','Defesa','jogo-ligar-titulo'));

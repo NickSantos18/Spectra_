@@ -77,12 +77,56 @@ def registro(request: Request):
 
 def _contas(con, onde: str, args: tuple) -> list[dict]:
     linhas = con.execute(
-        f"""SELECT u.id, u.nome, u.email, u.email_verificado, COALESCE(p.papel, 'membro') AS papel
-            FROM usuarios u LEFT JOIN papeis p ON p.usuario_id = u.id WHERE {onde}
-            ORDER BY p.papel DESC, u.nome LIMIT 20""",
+        f"""SELECT u.id, u.nome, u.email, u.email_verificado, COALESCE(p.papel, 'membro') AS papel,
+                   COALESCE(pf.foto, '') AS foto
+            FROM usuarios u LEFT JOIN papeis p ON p.usuario_id = u.id LEFT JOIN perfis pf ON pf.usuario_id = u.id
+            WHERE {onde} ORDER BY p.papel DESC, u.nome LIMIT 20""",
         args,
     ).fetchall()
-    return [dict(l, email_verificado=bool(l["email_verificado"])) for l in linhas]
+    return papeis.com_foto_master(con, [dict(l, email_verificado=bool(l["email_verificado"])) for l in linhas], "id", "foto")
+
+
+@router.get("/api/admin/usuarios")
+def usuarios(request: Request):
+    """Todas as contas, de quem entrou por último para trás.
+
+    Admins veem nome, papel, datas e números de uso; o e-mail é dado pessoal e
+    só vai para o master. Quem nunca entrou (conta sem acesso registrado) fica
+    no fim da lista.
+    """
+    u = _admin(request)
+    master = papeis.eh_master(u)
+    with bd.conexao() as con:
+        linhas = con.execute(
+            """SELECT u.id, u.nome, u.email, u.email_verificado, u.criado_em, u.ultimo_acesso,
+                      CASE WHEN u.google_sub IS NULL THEN 0 ELSE 1 END AS google,
+                      COALESCE(pa.papel, 'membro') AS papel, COALESCE(pf.foto, '') AS foto,
+                      (SELECT count(*) FROM analises a WHERE a.usuario_id = u.id) AS analises,
+                      (SELECT count(*) FROM publicacoes pub WHERE pub.autor = u.id) AS publicacoes
+               FROM usuarios u LEFT JOIN papeis pa ON pa.usuario_id = u.id LEFT JOIN perfis pf ON pf.usuario_id = u.id
+               ORDER BY CASE WHEN u.ultimo_acesso IS NULL THEN 1 ELSE 0 END, u.ultimo_acesso DESC, u.criado_em DESC
+               LIMIT 500"""
+        ).fetchall()
+        itens = papeis.com_foto_master(con, [dict(l) for l in linhas], "id", "foto")
+        total = con.execute("SELECT count(*) FROM usuarios").fetchone()[0]
+    agora = bd.agora()
+
+    def desde(item) -> timedelta | None:
+        return agora - datetime.fromisoformat(item["ultimo_acesso"]) if item["ultimo_acesso"] else None
+
+    for item in itens:
+        item["email_verificado"] = bool(item["email_verificado"])
+        item["google"] = bool(item["google"])
+        if not master:
+            item.pop("email")
+    return {
+        "total": total,
+        "logaram": sum(1 for i in itens if i["ultimo_acesso"]),
+        "ultimas_24h": sum(1 for i in itens if (d := desde(i)) is not None and d <= timedelta(hours=24)),
+        "ultimos_7_dias": sum(1 for i in itens if (d := desde(i)) is not None and d <= timedelta(days=7)),
+        "mostra_email": master,
+        "usuarios": itens,
+    }
 
 
 @router.get("/api/admin/contas")

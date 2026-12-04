@@ -166,7 +166,10 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
   background:var(--base-3);color:var(--texto);font-family:var(--fonte-titulo,sans-serif);font-weight:800;font-size:1rem;
   box-shadow:0 0 0 2px var(--base-2),0 0 0 3px rgb(var(--primaria-rgb) / .45);transition:box-shadow .2s,transform .2s}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
-.avatar[data-inicial]{background:linear-gradient(135deg,hsl(var(--matiz,190) 70% 42%),hsl(calc(var(--matiz,190) + 40) 75% 30%));color:#fff;text-shadow:0 1px 2px rgb(0 0 0 / .35)}
+.avatar[data-inicial]{background:var(--primaria);color:var(--sobre-primaria);font-family:var(--fonte-titulo);font-weight:800}
+/* Iniciais: três tons da paleta principal, sempre o mesmo para a mesma pessoa. */
+.avatar[data-inicial][data-tom="1"]{background:var(--secundaria)}
+.avatar[data-inicial][data-tom="2"]{background:var(--base-4);color:var(--primaria-clara);box-shadow:inset 0 0 0 1px var(--primaria-clara)}
 .avatar-medio{width:42px;height:42px;font-size:.95rem}
 .avatar-grande-chat{width:84px;height:84px;font-size:2rem}
 .autoria{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;padding:2px 0;min-width:0}
@@ -214,7 +217,7 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
 .social .conversa-limpar:hover{border-color:var(--perigo);color:var(--perigo)}
 .mensagens{flex:1;height:440px;margin:0;padding:18px;gap:3px;
   background:radial-gradient(circle at 20% 10%,rgb(var(--primaria-rgb) / .06),transparent 45%),
-             radial-gradient(circle at 80% 90%,rgb(var(--nivel-baixo-rgb) / .06),transparent 40%)}
+             radial-gradient(circle at 80% 90%,rgb(var(--secundaria-rgb) / .07),transparent 40%)}
 .conversa-dia{align-self:center;margin:14px 0 8px;padding:4px 12px;border-radius:999px;background:var(--base-3);
   font-family:var(--fonte-mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;color:var(--texto-2)}
 .balao-linha{display:flex;align-items:center;gap:6px;max-width:100%;animation:balao-entra .28s var(--ease-saida,ease-out) both}
@@ -222,7 +225,7 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
 @keyframes balao-entra{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
 .balao{position:relative;max-width:min(78%,520px);padding:9px 14px 7px;border:0;border-radius:18px 18px 18px 6px;
   background:var(--base-3);color:var(--texto);box-shadow:0 6px 18px -14px rgb(0 0 0 / .9)}
-.balao.minha{border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,var(--primaria),color-mix(in srgb,var(--primaria) 70%,var(--nivel-baixo)));color:#fff}
+.balao.minha{border-radius:18px 18px 6px 18px;background:linear-gradient(135deg,var(--primaria-clara),var(--primaria));color:var(--sobre-primaria)}
 .balao.junto-antes{border-top-left-radius:6px}.balao.minha.junto-antes{border-top-left-radius:18px;border-top-right-radius:6px}
 .balao-linha:has(.balao.junto-depois){margin-bottom:-1px}
 .balao-texto{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:.86rem}
@@ -234,10 +237,10 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
   border-color:var(--linha);color:var(--texto-2);font-size:.8rem;text-transform:none;letter-spacing:0}
 .social .balao-acao:hover{color:var(--texto);border-color:var(--primaria-clara)}
 @media(hover:none){.balao-acoes{opacity:1}}
-.social .balao-edicao{width:min(420px,60vw);background:rgb(0 0 0 / .18);border-color:rgb(255 255 255 / .4);color:inherit}
+.social .balao-edicao{width:min(420px,60vw);background:rgb(var(--sobre-primaria-rgb) / .12);border-color:rgb(var(--sobre-primaria-rgb) / .45);color:inherit}
 .balao-edicao-botoes{display:flex;justify-content:flex-end;gap:6px;margin-top:6px}
-.social .balao-edicao-botoes button{padding:6px 10px;font-size:.62rem;background:#fff;color:var(--primaria);border-color:#fff}
-.social .balao-edicao-botoes .secundario{background:transparent;color:#fff;border-color:rgb(255 255 255 / .5)}
+.social .balao-edicao-botoes button{padding:6px 10px;font-size:.62rem;background:var(--sobre-primaria);color:var(--primaria-clara);border-color:var(--sobre-primaria)}
+.social .balao-edicao-botoes .secundario{background:transparent;color:var(--sobre-primaria);border-color:rgb(var(--sobre-primaria-rgb) / .5)}
 .conversa-vazia{margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:420px;padding:24px}
 .conversa-vazia strong{font-family:var(--fonte-titulo);font-size:1.05rem}.conversa-vazia p{margin:0;color:var(--texto-2)}
 .conversa-vazia .avatar{animation:flutuar 4s ease-in-out infinite}
@@ -263,42 +266,27 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
    ════════════════════════════════════════════════════════════════════════ */
 .midias-linha{display:flex;align-items:center;gap:8px}
 .midias-camera{padding:0;text-transform:none}
+/* .social button põe 18 px de padding lateral, que empurrava o ícone para a direita
+   num botão de 44 px: aqui o botão da câmera fica igual ao de mídias, ícone no centro. */
+.social .midias-camera{padding:0;display:grid;place-items:center;width:44px;height:44px;flex:none}
+.midias-linha .midias-botao{flex:none;align-self:center}
+/* Sem mídia escolhida, a prévia não reserva espaço (deixava um vão antes do Publicar). */
+.midias-preview:empty{display:none}
 .social .midias-camera{background:var(--base-2);border-color:var(--linha);color:var(--texto-2)}
 .social .midias-camera:hover{border-color:var(--primaria-clara);color:var(--primaria-clara);filter:none}
 .midias-camera svg{width:20px;height:20px}
 .midias-dica{font-size:.74rem;color:var(--texto-3)}
 .foto-acoes button svg,#tirar-foto svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px;margin-right:6px}
 .social .foto-acoes .secundario{background:transparent;border-color:var(--primaria);color:var(--primaria-clara)}
-.camera-dialogo{width:min(520px,calc(100vw - 24px));padding:18px;border:1px solid var(--linha-forte);background:var(--base-2);color:var(--texto);
-  border-radius:18px;box-shadow:0 40px 90px -30px rgb(0 0 0 / .95)}
-.camera-dialogo::backdrop{background:rgb(var(--base-rgb) / .82);backdrop-filter:blur(4px)}
-.camera-titulo{margin:0 0 12px;font-family:var(--fonte-titulo);font-weight:800;font-size:1rem}
-.camera-palco{position:relative;aspect-ratio:1;overflow:hidden;border-radius:14px;background:#000}
-.camera-video{width:100%;height:100%;object-fit:cover;display:block}
-.camera-video.espelhado{transform:scaleX(-1)}
-.camera-contagem{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--fonte-titulo);font-weight:800;font-size:6rem;color:#fff;
-  text-shadow:0 6px 30px rgb(0 0 0 / .6);opacity:0;pointer-events:none}
-.camera-contagem.ativa{animation:camera-contar .9s ease-out}
-@keyframes camera-contar{0%{opacity:0;transform:scale(1.6)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}
-.camera-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
-.camera-flash.ativo{animation:camera-flash .45s ease-out}
-@keyframes camera-flash{from{opacity:.9}to{opacity:0}}
-.camera-erro{margin:12px 0 0;padding:12px;border-left:3px solid var(--perigo);background:var(--base-3);font-size:.84rem}
-.camera-acoes{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;flex-wrap:wrap}
-.camera-secundario{min-height:40px;padding:0 14px;border:1px solid var(--linha-forte);background:var(--base-3);color:var(--texto);
-  border-radius:999px;font-family:var(--fonte-titulo);font-weight:700;font-size:.74rem;cursor:pointer}
-.camera-secundario[aria-pressed=true]{border-color:var(--terciaria);color:var(--terciaria)}
-.camera-disparar{width:68px;height:68px;border-radius:50%;border:4px solid #fff;background:var(--perigo);cursor:pointer;
-  box-shadow:0 0 0 4px rgb(var(--perigo-rgb) / .35);transition:transform .15s}
-.camera-disparar:hover:not(:disabled){transform:scale(1.06)}.camera-disparar:disabled{opacity:.4;cursor:default}
 
 /* ════════════════════════════════════════════════════════════════════════
    Desafios: catálogo e os cinco tipos de jogo
    ════════════════════════════════════════════════════════════════════════ */
 .desafio-card{--cor-jogo:var(--primaria-clara);position:relative;overflow:hidden;border-top:3px solid var(--cor-jogo);
   transition:transform .22s,box-shadow .22s,border-color .22s}
-.desafio-card.cor-perigo{--cor-jogo:var(--nivel-critico)}.desafio-card.cor-seguro{--cor-jogo:var(--nivel-seguro)}
-.desafio-card.cor-atencao{--cor-jogo:var(--nivel-atencao)}.desafio-card.cor-baixo{--cor-jogo:var(--nivel-baixo)}
+/* Um acento da paleta principal por trilha. */
+.desafio-card.cor-terciaria{--cor-jogo:var(--terciaria)}.desafio-card.cor-secundaria{--cor-jogo:var(--secundaria)}
+.desafio-card.cor-astro{--cor-jogo:var(--astro)}.desafio-card.cor-primaria{--cor-jogo:var(--primaria)}.desafio-card.cor-primaria-clara{--cor-jogo:var(--primaria-clara)}
 .desafio-card::before{content:"";position:absolute;inset:-40% -40% auto auto;width:220px;height:220px;border-radius:50%;
   background:radial-gradient(circle,color-mix(in srgb,var(--cor-jogo) 26%,transparent),transparent 70%);pointer-events:none;transition:transform .5s}
 @media(hover:hover){.desafio-card:hover{transform:translateY(-4px);box-shadow:0 22px 40px -26px var(--cor-jogo)}.desafio-card:hover::before{transform:scale(1.25)}}
@@ -311,7 +299,8 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
 .desafio-passo.feito{background:var(--cor-jogo,var(--primaria-clara))}
 .desafio-passo.atual{background:linear-gradient(90deg,var(--terciaria),var(--primaria-clara));animation:passo-pulso 1.4s ease-in-out infinite}
 @keyframes passo-pulso{50%{opacity:.55}}
-.social .desafio-jogar{background:var(--cor-jogo);border-color:var(--cor-jogo);color:#06121a}
+.social .desafio-jogar{background:var(--cor-jogo);border-color:var(--cor-jogo);color:var(--sobre-primaria)}
+:root[data-tema="claro"] .social .desafio-jogar{color:#F3F6FA}
 .desafio-partida{position:relative;overflow:hidden}
 .desafio-partida-topo{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
 .desafio-partida-topo .desafio-passos{flex:1;min-width:120px;max-width:220px;margin-left:auto}
@@ -320,12 +309,13 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
 .jogo-area{display:flex;flex-direction:column;gap:14px;align-items:stretch}
 .jogo-instrucao{margin:0;font-size:.8rem;color:var(--texto-3)}
 .jogo-contador{margin:0;font-family:var(--fonte-mono);font-size:.72rem;color:var(--texto-2)}
-.social .jogo-conferir{align-self:flex-start;background:var(--terciaria);border-color:var(--terciaria);color:#141400}
+.social .jogo-conferir{align-self:flex-start;background:var(--terciaria);border-color:var(--terciaria);color:var(--sobre-primaria)}
+:root[data-tema="claro"] .social .jogo-conferir{color:#F3F6FA}
 .desafio-feedback:not(:empty){margin-top:16px;padding:16px;border-left:4px solid var(--terciaria);background:var(--base-3);animation:balao-entra .3s ease-out}
 .desafio-feedback[data-acertou=true]{border-color:var(--nivel-seguro)}
 .desafio-feedback strong{display:block;font-family:var(--fonte-titulo);font-size:1rem;margin-bottom:4px}
 .desafio-feedback p{margin:0 0 10px;color:var(--texto-2)}
-.social .desafio-proximo{background:var(--nivel-seguro);border-color:var(--nivel-seguro);color:#04140c}
+.social .desafio-proximo{background:var(--primaria);border-color:var(--primaria);color:var(--sobre-primaria)}
 .tremendo{animation:tremer .42s ease}
 @keyframes tremer{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
 .confete{position:absolute;left:50%;top:40%;width:0;height:0;pointer-events:none;z-index:5}
@@ -338,7 +328,7 @@ body[data-pagina=explorar] .corpo>.barra,body[data-pagina=explorar] .topo-movel{
 .jogo-canal{font-family:var(--fonte-mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--texto-3)}
 .jogo-remetente{font-family:var(--fonte-titulo);font-size:.95rem;overflow-wrap:anywhere}
 .canal-whatsapp .jogo-mensagem-topo{background:linear-gradient(90deg,rgb(var(--nivel-seguro-rgb) / .22),var(--base-3))}
-.canal-email .jogo-mensagem-topo{background:linear-gradient(90deg,rgb(var(--nivel-baixo-rgb) / .22),var(--base-3))}
+.canal-email .jogo-mensagem-topo{background:linear-gradient(90deg,rgb(var(--secundaria-rgb) / .24),var(--base-3))}
 .jogo-mensagem-corpo{padding:18px;line-height:2.1;font-size:.95rem}
 .social .trecho{display:inline;padding:3px 4px;margin:0 -1px;border:0;border-radius:6px;background:transparent;color:var(--texto);
   font-family:var(--fonte-corpo);font-weight:400;font-size:inherit;letter-spacing:0;text-transform:none;line-height:inherit;
@@ -425,6 +415,10 @@ body[data-pagina=perfil] #perfil>.social-card+.social-card{animation-delay:.08s}
 body[data-pagina=perfil] #publicacoes{animation-delay:.14s}
 body[data-pagina=perfil] .foto-orbita,body[data-pagina=perfil] #perfil-membro .avatar-grande{animation:perfil-foto-entra .6s var(--ease-saida,ease-out) .05s both}
 :root[data-movimento="off"] body[data-pagina=perfil] *{animation-duration:0s!important;animation-delay:0s!important}
+/* Com o voo da foto (conta.js), os cards esperam o voo começar para entrar
+   junto com ele, e a foto não faz o "pop": quem chega é a própria foto voando. */
+html.perfil-avatar-entrada body[data-pagina=perfil] #perfil>.social-card,html.perfil-avatar-entrada body[data-pagina=perfil] #publicacoes{animation-play-state:paused}
+html.perfil-com-voo body[data-pagina=perfil] .foto-orbita{animation:none}
 #desafio-titulo:focus{outline:none}
 /* O endereço precisa ser lido como um só: partes coladas, destaque no hover. */
 .jogo-url{gap:0}

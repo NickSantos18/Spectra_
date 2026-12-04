@@ -193,3 +193,59 @@ def test_publicacoes_do_admin_trazem_contagens():
     assert sorted(p["tipo"] for p in lista) == ["aviso", "blog"]
     [b] = [p for p in lista if p["tipo"] == "blog"]
     assert (b["curtidas"], b["respostas"], b["fixado"], b["autor_nome"]) == (1, 1, False, "Pessoa Admin")
+
+
+# --------------------------------------------------------------------------- #
+# Usuários que entraram e a foto do master
+# --------------------------------------------------------------------------- #
+
+
+def test_aba_usuarios_lista_quem_entrou_e_so_master_ve_email():
+    adm, aid = conta("adm@example.com", "Admin Comum")
+    tornar(aid, "admin")
+    dono, did = conta("dono@example.com", "Dono do Site")
+    tornar(did, "master")
+    membro, mid = conta("membro@example.com", "Membro Novo")
+    with bd.conexao() as con:  # uma conta antiga que nunca entrou fica no fim
+        con.execute("UPDATE usuarios SET ultimo_acesso = NULL WHERE id = ?", (mid,))
+
+    dados = adm.get("/api/admin/usuarios").json()
+    assert (dados["total"], dados["logaram"], dados["ultimas_24h"], dados["ultimos_7_dias"]) == (3, 2, 2, 2)
+    assert dados["mostra_email"] is False
+    assert all("email" not in u for u in dados["usuarios"])
+    assert dados["usuarios"][-1]["id"] == mid and dados["usuarios"][-1]["ultimo_acesso"] is None
+    por_id = {u["id"]: u for u in dados["usuarios"]}
+    assert por_id[did]["papel"] == "master" and por_id[aid]["papel"] == "admin"
+    assert por_id[mid]["analises"] == 0 and por_id[mid]["publicacoes"] == 0
+    assert por_id[did]["foto"] == papeis.FOTO_MASTER  # master sem foto ganha o robô
+
+    completo = dono.get("/api/admin/usuarios").json()
+    assert completo["mostra_email"] is True
+    assert {u["email"] for u in completo["usuarios"]} == {"adm@example.com", "dono@example.com", "membro@example.com"}
+    assert membro.get("/api/admin/usuarios").status_code == 404
+
+
+def test_master_sem_foto_aparece_com_o_robo_em_todo_lugar():
+    dono, did = conta("dono@example.com", "Dono do Site")
+    tornar(did, "master")
+    membro, mid = conta("membro@example.com", "Membro")
+    perfil = dono.get("/api/perfil").json()
+    assert perfil["foto"] == "" and perfil["foto_padrao"] == papeis.FOTO_MASTER
+    assert membro.get("/api/perfil").json()["foto_padrao"] == ""
+
+    assert dono.post("/api/comunidade/blog", json=POST).status_code == 201
+    [post] = membro.get("/api/comunidade/blog").json()
+    assert post["autor_foto"] == papeis.FOTO_MASTER
+    assert membro.post(f"/api/publicacoes/{post['id']}/respostas", json={"texto": "Ótima dica!"}).status_code == 201
+    assert dono.post(f"/api/publicacoes/{post['id']}/respostas", json={"texto": "Obrigado!"}).status_code == 201
+    fotos = {r["autor"]: r["autor_foto"] for r in membro.get(f"/api/publicacoes/{post['id']}/respostas").json()}
+    assert fotos == {mid: "", did: papeis.FOTO_MASTER}
+    assert membro.get(f"/api/usuarios/{did}/perfil").json()["foto"] == papeis.FOTO_MASTER
+    assert membro.post(f"/api/usuarios/{did}/seguir").status_code == 200
+    [contato] = membro.get("/api/comunidade/usuarios").json()
+    assert contato["foto"] == papeis.FOTO_MASTER
+    [seguido] = membro.get("/api/conexoes/seguindo").json()
+    assert seguido["foto"] == papeis.FOTO_MASTER
+
+    imagem = TestClient(app).get(papeis.FOTO_MASTER)
+    assert imagem.status_code == 200 and "svg" in imagem.headers["content-type"]

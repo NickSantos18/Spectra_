@@ -81,3 +81,76 @@ html[data-movimento=off] .admin-pagina .fundo-fixo::after,html[data-movimento=of
 html[data-movimento=off] .adm-kpi{transition:none}
 html[data-movimento=off] .adm-kpi:hover{transform:none}
 html[data-admin-pausado] .admin-pagina .fundo-fixo::after{animation-play-state:paused}
+
+/* ── Ícones (lucide) nas abas, títulos, tipos, listas e ações ─────────────── */
+.adm svg.lucide,.hist-barra svg.lucide{width:16px;height:16px;flex:none;stroke-width:2}
+.adm-selo{display:inline-flex;align-items:center;gap:6px}
+.adm-selo svg.lucide{width:13px;height:13px}
+.adm-abas button{display:inline-flex;align-items:center;gap:8px;transition:border-color .2s,color .2s,background .2s}
+.adm-abas button:hover:not([aria-selected=true]){border-color:var(--primaria-clara);color:var(--primaria-clara)}
+.adm-titulo-icone{display:flex;align-items:center;gap:10px}
+.adm-titulo-icone svg.lucide{width:18px;height:18px;color:var(--primaria-clara)}
+.adm-subtitulo{display:flex;align-items:center;gap:8px}
+.adm-subtitulo svg.lucide{color:var(--primaria-clara)}
+
+/* Tipo da publicação: dois cartões com ícone, o escolhido fica na primária. */
+.adm-tipo{gap:10px}
+.adm-form .adm-tipo-opcao{position:relative;display:flex;align-items:center;gap:12px;min-width:min(250px,100%);padding:12px 14px;border:1px solid var(--linha-forte);background:var(--base-3);color:var(--texto);cursor:pointer;transition:border-color .2s,background .2s}
+.adm-tipo-opcao input{position:absolute;opacity:0;pointer-events:none}
+.adm .adm-tipo-opcao svg.lucide{width:22px;height:22px;color:var(--texto-2)}
+.adm-tipo-opcao span{display:flex;flex-direction:column;gap:2px;font-weight:600;font-size:.86rem}
+.adm-tipo-opcao small{font-weight:400;font-size:.74rem;color:var(--texto-2)}
+.adm-tipo-opcao:hover{border-color:var(--primaria-clara)}
+.adm-tipo-opcao:has(input:checked){border-color:var(--primaria-clara);background:rgb(var(--primaria-rgb) / .14)}
+.adm .adm-tipo-opcao:has(input:checked) svg.lucide{color:var(--primaria-clara)}
+.adm-tipo-opcao:has(input:focus-visible){outline:2px solid var(--primaria-clara);outline-offset:2px}
+.adm-tipo-opcao:has(input:disabled){opacity:.55;cursor:default}
+
+/* Capa: mesmos botões do feed (arquivo e câmera), ícone sempre no centro. */
+.adm-rotulo{margin-top:4px;font-size:.8rem;color:var(--texto-2)}
+.adm-midias{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.adm-form .adm-midia-botao{position:relative;display:grid;place-items:center;width:44px;height:44px;padding:0;flex:none;border:1px solid var(--linha-forte);background:var(--base-3);color:var(--texto-2);cursor:pointer;border-radius:0;transition:border-color .2s,color .2s}
+.adm .adm-midia-botao svg.lucide{width:20px;height:20px}
+.adm-form .adm-midia-botao:hover{border-color:var(--primaria-clara);color:var(--primaria-clara)}
+.adm-form .adm-midia-botao:focus-within,.adm-form .adm-midia-botao:focus-visible{outline:2px solid var(--primaria-clara);outline-offset:2px}
+.adm-form .adm-midia-botao:disabled{opacity:.5;cursor:default}
+.adm-form .adm-midias input[type=file]{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0;opacity:0}
+.adm-midia-nome{font-size:.78rem;color:var(--texto-3);overflow-wrap:anywhere}
+.adm-midia-limpar{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.74rem;padding:6px 10px;border:1px solid var(--linha-forte);background:transparent;color:var(--texto-2);cursor:pointer}
+.adm-midia-limpar:hover{border-color:var(--perigo);color:var(--perigo)}
+.adm-form .botao-primario{display:inline-flex;align-items:center;gap:8px}
+.adm .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* Itens das listas: ícone do tipo à esquerda, metadados com ícones. */
+.adm-item-icone{display:grid;place-items:center;width:42px;height:42px;flex:none;border:1px solid var(--linha-forte);background:var(--base-3);color:var(--primaria-clara)}
+.adm .adm-item-icone svg.lucide{width:20px;height:20px}
+.adm-item-aviso .adm-item-icone{color:var(--terciaria);border-color:rgb(var(--terciaria-rgb) / .45)}
+.adm-item-icone-pequeno{width:32px;height:32px}
+.adm .adm-item-icone-pequeno svg.lucide{width:16px;height:16px}
+.adm-item-info{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 240px}
+.adm-meta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:.75rem;color:var(--texto-2)}
+.adm-meta>span,.adm-email,.adm-usu-numeros>span{display:inline-flex;align-items:center;gap:5px;min-width:0;overflow-wrap:anywhere}
+.adm .adm-meta svg.lucide,.adm .adm-email svg.lucide,.adm .adm-usu-numeros svg.lucide{width:13px;height:13px;color:var(--texto-3)}
+.adm-email{font-size:.78rem;color:var(--texto-2)}
+.adm-selos{flex-wrap:wrap;align-items:center}
+.adm-tag{display:inline-flex;align-items:center;gap:5px}
+.adm .adm-tag svg.lucide{width:11px;height:11px}
+.adm-acoes button,.adm-item>button{display:inline-flex;align-items:center;gap:6px;transition:border-color .2s,color .2s}
+.adm-acoes button:hover,.adm-item>button:hover{border-color:var(--primaria-clara);color:var(--primaria-clara)}
+.adm .adm-acoes .adm-perigo:hover,.adm .adm-item>.adm-perigo:hover{border-color:var(--perigo);color:var(--perigo)}
+.adm .adm-acoes svg.lucide,.adm .adm-item>button svg.lucide{width:14px;height:14px}
+.adm-registro{flex-wrap:nowrap}
+.adm-registro-frase{flex:1;min-width:0}
+
+/* Usuários: avatar, quem entrou e números de uso. */
+.adm-kpis-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.adm-usu-barra{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.adm-filtro{display:flex;align-items:center;gap:8px;min-width:min(280px,100%);min-height:42px;padding:0 12px;border:1px solid var(--linha-forte);background:var(--base-2);color:var(--texto-3)}
+.adm-filtro:focus-within{border-color:var(--primaria-clara)}
+.adm-filtro input{flex:1;min-width:0;border:0;background:transparent;color:var(--texto);font:inherit;font-size:.85rem;outline:none}
+.adm-avatar{display:grid;place-items:center;width:44px;height:44px;flex:none;overflow:hidden;border-radius:50%;border:1px solid var(--linha-forte);background:var(--primaria);color:var(--sobre-primaria);font-family:var(--fonte-titulo);font-weight:800;font-size:1.05rem}
+.adm-avatar img{display:block;width:100%;height:100%;object-fit:cover}
+.adm-usuario{flex-wrap:nowrap}
+.adm-usu-numeros{display:flex;flex-direction:column;gap:4px;font-size:.75rem;color:var(--texto-2);flex:none}
+.adm-meta .adm-recente,.adm .adm-meta .adm-recente svg.lucide{color:var(--nivel-seguro)}
+@media(max-width:600px){.adm-kpis-3{grid-template-columns:1fr}.adm-usuario,.adm-registro{flex-wrap:wrap}.adm-usu-numeros{flex-direction:row;gap:12px;width:100%;padding-left:56px}}

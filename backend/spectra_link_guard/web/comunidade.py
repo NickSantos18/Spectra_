@@ -76,9 +76,14 @@ def perfil(request: Request):
     u = exigir(request)
     with bd.conexao() as con:
         p = con.execute("SELECT bio, foto FROM perfis WHERE usuario_id = ?", (u["id"],)).fetchone()
-    return {**bd.publico(u), **(dict(p) if p else {"bio": "", "foto": ""}),
+    master = papeis.eh_master(u)
+    dados = dict(p) if p else {"bio": "", "foto": ""}
+    return {**bd.publico(u), **dados,
+            # O robô do master aparece enquanto não houver foto própria; "foto"
+            # continua sendo só a escolhida pela pessoa (é ela que o perfil salva).
+            "foto_padrao": papeis.FOTO_MASTER if master and not dados.get("foto") else "",
             "ip": request.client.host if request.client else "Indisponível",
-            "papel": papeis.papel(u["id"]), "admin": papeis.eh_admin(u), "master": papeis.eh_master(u),
+            "papel": papeis.papel(u["id"]), "admin": papeis.eh_admin(u), "master": master,
             "pode_publicar": pode_publicar(u),
             "google_disponivel":google.configurado(),"email_disponivel":correio.configurado()}
 
@@ -93,9 +98,9 @@ def perfil_membro(identificador: str, request: Request):
             (SELECT COUNT(*) FROM publicacoes pub WHERE pub.autor=u.id) AS total_publicacoes
             FROM usuarios u LEFT JOIN perfis p ON p.usuario_id=u.id WHERE u.id=?""",
             (visitante["id"], identificador)).fetchone()
-    if not linha:
-        raise HTTPException(404, "Perfil não encontrado.")
-    return dict(linha)
+        if not linha:
+            raise HTTPException(404, "Perfil não encontrado.")
+        return papeis.com_foto_master(con, [dict(linha)], "id", "foto")[0]
 
 
 @router.put("/api/perfil")
@@ -128,7 +133,7 @@ def usuarios(request: Request, busca: str = ""):
         raise HTTPException(422, "Busca muito longa.")
     with bd.conexao() as con:
         rows = con.execute("SELECT u.id,u.nome,COALESCE(p.foto,'') AS foto,COALESCE(p.bio,'') AS bio FROM usuarios u LEFT JOIN perfis p ON p.usuario_id=u.id WHERE u.id != ? AND instr(lower(u.nome),lower(?)) > 0 AND EXISTS (SELECT 1 FROM seguidores s WHERE (s.seguidor=? AND s.seguido=u.id) OR (s.seguidor=u.id AND s.seguido=?)) ORDER BY u.nome LIMIT 50", (u["id"], busca, u["id"], u["id"])).fetchall()
-        contatos = [dict(r) for r in rows]
+        contatos = papeis.com_foto_master(con, [dict(r) for r in rows], "id", "foto")
         # Prévia da última mensagem de cada conversa (respeitando o que a
         # pessoa já limpou do lado dela), para a lista parecer viva.
         for c in contatos:
@@ -267,7 +272,7 @@ def listar(tipo: str, request: Request, autor: str | None = None):
     with bd.conexao() as con:
         rows = con.execute("SELECT p.*,u.nome AS autor_nome,COALESCE(f.foto,'') AS autor_foto,COALESCE(f.bio,'') AS autor_bio,COALESCE(pa.papel,'membro') AS autor_papel,EXISTS(SELECT 1 FROM seguidores s WHERE s.seguidor=? AND s.seguido=p.autor) AS seguindo, (SELECT count(*) FROM respostas r WHERE r.publicacao=p.id) AS respostas, (SELECT count(*) FROM curtidas c WHERE c.publicacao=p.id) AS curtidas, EXISTS(SELECT 1 FROM curtidas c WHERE c.publicacao=p.id AND c.usuario=?) AS curtiu, EXISTS(SELECT 1 FROM fixadas fx WHERE fx.publicacao=p.id) AS fixado FROM publicacoes p JOIN usuarios u ON u.id=p.autor LEFT JOIN perfis f ON f.usuario_id=u.id LEFT JOIN papeis pa ON pa.usuario_id=u.id WHERE (?='explorar' OR tipo=?) AND (? IS NULL OR p.autor=?)" + filtro_feed + " ORDER BY fixado DESC,criado_em DESC,p.id DESC LIMIT 100", (u["id"],u["id"],tipo,tipo,autor,autor)).fetchall()
         from .explorar import com_midias
-        return com_midias(con, rows)
+        return papeis.com_foto_master(con, com_midias(con, rows), "autor", "autor_foto")
 
 
 @router.post("/api/comunidade/{tipo}", status_code=201)
@@ -298,7 +303,7 @@ def respostas(identificador: str, request: Request):
     exigir(request)
     with bd.conexao() as con:
         rows = con.execute("SELECT r.*,u.nome AS autor_nome,COALESCE(pf.foto,'') AS autor_foto,COALESCE(pf.bio,'') AS autor_bio FROM respostas r JOIN usuarios u ON u.id=r.autor LEFT JOIN perfis pf ON pf.usuario_id=r.autor WHERE publicacao=? ORDER BY r.id LIMIT 200", (identificador,)).fetchall()
-    return [dict(r) for r in rows]
+        return papeis.com_foto_master(con, [dict(r) for r in rows], "autor", "autor_foto")
 
 
 @router.post("/api/publicacoes/{identificador}/respostas", status_code=201)

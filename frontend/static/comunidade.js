@@ -4,7 +4,7 @@
   const pagina = location.pathname.split('/').pop();
   const perfilVisitado=pagina==='perfil'?new URLSearchParams(location.search).get('usuario'):null;
   let eu, contato = null, contatoAtual = null, assinatura = '', editando = false, foto = '', carregando = false, buscaVersao = 0;
-  let fotoOriginal=null;
+  let fotoOriginal=null,fotoPadrao='';
   let arquivosMidia=[],previewsMidia=[],uploadsMidia=new Map();
   const titulos = {perfil:'Perfil',chat:'Conversas',explorar:'Explorar',blog:'Blog',forum:'Fórum de cibersegurança'};
   function aviso(texto, erro=false){el('aviso').textContent=texto;el('aviso').dataset.erro=erro;}
@@ -25,7 +25,7 @@
   function avatar(nome,foto,classe='avatar'){
     const av=no('span',undefined,classe);av.setAttribute('aria-hidden','true');
     if(foto){const img=no('img');img.src=foto;img.alt='';img.loading='lazy';av.append(img);}
-    else{av.textContent=(nome||'?').trim().slice(0,1).toUpperCase();av.dataset.inicial='';av.style.setProperty('--matiz',matiz(nome));}
+    else{av.textContent=(nome||'?').trim().slice(0,1).toUpperCase();av.dataset.inicial='';av.dataset.tom=String(matiz(nome)%3);}
     return av;
   }
   function autoria(id,nome,foto,bio,quando){
@@ -40,7 +40,7 @@
     return a;
   }
   function estadoSeguir(id,seguindo){document.querySelectorAll('[data-seguir]').forEach(b=>{if(b.dataset.seguir===id){b.textContent=seguindo?'Seguindo':'Seguir';b.setAttribute('aria-pressed',String(seguindo));}});}
-  function preview(){el('foto-preview').hidden=!foto;el('foto-inicial').hidden=!!foto;el('foto-preview').src=foto;el('ajustar-foto').hidden=el('remover-foto').hidden=!foto;el('foto-inicial').textContent=el('nome').value.trim().slice(0,1).toUpperCase();window.dispatchEvent(new Event('spectra:perfil-pronto'));}
+  function preview(){const ver=foto||fotoPadrao;el('foto-preview').hidden=!ver;el('foto-inicial').hidden=!!ver;el('foto-preview').src=ver;el('ajustar-foto').hidden=el('remover-foto').hidden=!foto;el('foto-inicial').textContent=el('nome').value.trim().slice(0,1).toUpperCase();window.dispatchEvent(new Event('spectra:perfil-pronto'));}
   async function iniciar(){
     eu=await (window.spectraCarregarPerfil?window.spectraCarregarPerfil():api('/api/perfil'));
     document.title=`${titulos[pagina]} · Spectra`;el('titulo').textContent=titulos[pagina];
@@ -66,7 +66,7 @@
         aviso(r.mensagem);setTimeout(()=>location.assign('/inicio'),1500);
       });
       el('google-estado').textContent=eu.tem_google?'Sua conta Google está conectada.':eu.google_disponivel?'Para conectar, use a mesma conta de e-mail do perfil. É necessário ter entrado há menos de dez minutos.':'Login com Google aguardando configuração do serviço.';
-      el('perfil').hidden=false;foto=eu.foto;fotoOriginal=foto||null;el('nome').value=eu.nome;el('bio').value=eu.bio;el('email').textContent=eu.email;el('identificador').textContent=eu.id;el('ip').textContent=eu.ip;el('criado').textContent=horario(eu.criado_em);preview();
+      el('perfil').hidden=false;foto=eu.foto;fotoPadrao=eu.foto_padrao||'';fotoOriginal=foto||null;el('nome').value=eu.nome;el('bio').value=eu.bio;el('email').textContent=eu.email;el('identificador').textContent=eu.id;el('ip').textContent=eu.ip;el('criado').textContent=horario(eu.criado_em);preview();
       el('publicacoes').hidden=false;el('perfil-postagens').hidden=false;el('perfil-postagens').textContent='Minhas publicações';await publicacoes();
     }else if(pagina==='chat'){el('chat').hidden=false;await contatos();}
     else{
@@ -113,7 +113,7 @@
     document.querySelectorAll('[data-conta-nome]').forEach(n=>n.textContent=el('nome').value.trim());
     document.querySelector('[data-perfil-acesso]')?.setAttribute('aria-label','Abrir perfil de '+el('nome').value.trim());
     document.querySelectorAll('[data-conta-inicial]').forEach(n=>{
-      if(foto){const img=no('img');img.src=foto;img.alt='';img.className='conta-foto';n.replaceChildren(img);}
+      if(foto||fotoPadrao){const img=no('img');img.src=foto||fotoPadrao;img.alt='';img.className='conta-foto';n.replaceChildren(img);}
       else n.textContent=el('nome').value.trim().charAt(0).toUpperCase();
     });
     aviso('Perfil atualizado.');

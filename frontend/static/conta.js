@@ -1,7 +1,7 @@
 /* Conta global e transição entre documentos, com fallback e redução de movimento. */
 (() => {
   const root=document.documentElement, chave='spectra:perfil-transicao',avisoChave='spectra:perfil-movimento-parado';
-  const tempos={arredondar:360,deslocar:1250,formulario:450,encaixar:140};
+  const tempos={deslocar:720,deslocarCompacto:520,encaixar:140};
   // movimento.js já resolve a preferência do sistema e a escolha explícita do usuário.
   const movimento=()=>window.spectraMovimentoLigado?window.spectraMovimentoLigado():root.dataset.movimento!=='off';
   const perfilCompacto=()=>window.matchMedia('(max-width: 599px)').matches;
@@ -100,18 +100,12 @@
         await transicaoNativa.finished;
         return;
       }
-      const compacto=perfilCompacto();
-      const duracaoVoo=compacto?480:tempos.deslocar;
-      if(!compacto){
-        const formulario=document.getElementById('form-perfil');
-        formulario?.animate([{opacity:0},{opacity:1}],{
-          duration:tempos.formulario,delay:800,easing:'ease-in-out',fill:'backwards'
-        });
-      }
+      // Só transform anima (fica na GPU); os cards entram pelo CSS ao mesmo tempo.
+      const duracaoVoo=perfilCompacto()?tempos.deslocarCompacto:tempos.deslocar;
       await clone.animate([
         {transform:origemTransform},
         {transform:'translate3d(0,0,0) scale(1,1)'}
-      ],{duration:duracaoVoo,easing:compacto?'cubic-bezier(.25,.1,.25,1)':'cubic-bezier(.45,0,.2,1)',fill:'forwards'}).finished;
+      ],{duration:duracaoVoo,easing:'cubic-bezier(.2,.75,.15,1)',fill:'forwards'}).finished;
       // O avatar real aparece sob a cópia já encaixada, evitando uma troca seca.
       root.dataset.perfilTransicao='encaixando';root.classList.remove('perfil-avatar-voando');
       await clone.animate([{opacity:1},{opacity:0}],{duration:tempos.encaixar,easing:'ease-out',fill:'forwards'}).finished;
@@ -124,7 +118,7 @@
     if(repetir){iniciou=false;return revelar();}
   }
   if(pendente){
-    root.classList.add('perfil-avatar-entrada');
+    root.classList.add('perfil-avatar-entrada','perfil-com-voo');
     if(pendente.nativa)root.classList.add('perfil-transicao-nativa');
     window.addEventListener('pagereveal',e=>{
       if(e.viewTransition&&pendente.nativa){
@@ -144,41 +138,21 @@
     },{once:true});
   }
 
-  async function abrirPerfil(evento){
+  // Clique na foto da conta: a navegação sai na hora e só o ponto de partida
+  // fica guardado. Antes, a página atual esperava os dados do perfil (até
+  // 1,8 s) e congelava numa captura de tela: era isso que travava. Agora o
+  // voo inteiro acontece no perfil, em 0,7 s, animando só transform.
+  function abrirPerfil(evento){
     if(evento.button!==0||evento.ctrlKey||evento.metaKey||evento.shiftKey||evento.altKey)return;
-    const link=evento.currentTarget,avatar=link.querySelector('[data-conta-inicial]'),rect=avatar.getBoundingClientRect();
-    const origem=rect.width?{x:rect.left+rect.width/2,y:rect.top+rect.height/2,raio:rect.width/2,instante:Date.now()}:{...origemSalva(),instante:Date.now()};
+    const avatar=evento.currentTarget.querySelector('[data-conta-inicial]'),rect=avatar?avatar.getBoundingClientRect():null;
+    const origem=rect&&rect.width?{x:rect.left+rect.width/2,y:rect.top+rect.height/2,raio:rect.width/2,instante:Date.now()}:{...origemSalva(),instante:Date.now()};
     try{sessionStorage.setItem('spectra:perfil-ultima-origem',JSON.stringify(origem));}catch{}
     if(!movimento()){
       try{sessionStorage.setItem(avisoChave,'1');}catch{}
       return;
     }
     if(!Element.prototype.animate)return;
-    if(perfilCompacto()){
-      // O perfil já busca seus dados ao abrir. No celular o voo acontece
-      // inteiro no destino, sem animar antes e ficar parado durante a navegação.
-      try{sessionStorage.setItem(chave,JSON.stringify(origem));}catch{}
-      return;
-    }
-    evento.preventDefault();if(navegando)return;navegando=true;
-    const clone=document.createElement('div');clone.className='perfil-morph';clone.setAttribute('aria-hidden','true');
-    const estilo=getComputedStyle(avatar);
-    Object.assign(clone.style,{left:(origem.x-origem.raio)+'px',top:(origem.y-origem.raio)+'px',width:origem.raio*2+'px',height:origem.raio*2+'px'});
-    Object.assign(clone.style,{fontSize:estilo.fontSize,background:estilo.backgroundColor,color:estilo.color});
-    clone.append(face(avatar));document.body.append(clone);root.dataset.perfilTransicao='arredondando';
-    window.dispatchEvent(new Event('spectra:perfil-transicao'));
-    try{
-      const dados=Promise.race([window.spectraCarregarPerfil(true).catch(()=>null),new Promise(resolve=>setTimeout(()=>resolve(null),1800))]);
-      link.animate([{opacity:1},{opacity:0}],{duration:220,delay:120,easing:'ease-in-out',fill:'forwards'});
-      await clone.animate([{borderRadius:'0'},{borderRadius:'50%'}],{duration:tempos.arredondar,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'}).finished;
-      origem.perfil=await dados;origem.instante=Date.now();
-      const glifo=clone.querySelector('.perfil-glifo');
-      if(glifo){const r=glifo.getBoundingClientRect();origem.letra={left:r.left,top:r.top,width:r.width,height:r.height};}
-      origem.nativa=!!origem.perfil&&'onpagereveal' in window;
-      if(origem.nativa)root.classList.add('perfil-transicao-nativa');
-      try{sessionStorage.setItem(chave,JSON.stringify(origem));}catch{}
-      location.assign(link.href);
-    }catch{clone.remove();navegando=false;delete root.dataset.perfilTransicao;location.assign(link.href);}
+    try{sessionStorage.setItem(chave,JSON.stringify(origem));}catch{}
   }
 
   /* Sininho: avisos de curtidas e comentários. Tudo entra como texto. */
@@ -224,10 +198,7 @@
   async function iniciar(){
     const acesso=document.querySelector('[data-perfil-acesso]');
     if(!acesso)return;
-    // O "voo" do avatar entre páginas segurava a navegação até 1,8 s e
-    // travava em máquinas mais lentas. O perfil agora abre direto, com uma
-    // entrada leve em CSS (comunidade.css). abrirPerfil fica para referência.
-    void abrirPerfil;
+    acesso.addEventListener('click',abrirPerfil);
     document.querySelectorAll('[data-sair]').forEach(b=>b.addEventListener('click',async()=>{
       b.disabled=true;try{const r=await fetch('/api/auth/sair',{method:'POST'});if(!r.ok)throw Error('Falha ao sair');location.assign('/inicio');}
       catch{b.disabled=false;if(window.avisarToast)window.avisarToast('Não foi possível sair. Tente novamente.','erro');}
@@ -253,7 +224,8 @@
       const admin=document.querySelector('[data-admin-link]');
       if(admin){admin.hidden=!perfil.admin;if(location.pathname==='/admin')admin.setAttribute('aria-current','page');}
       sino().catch(()=>{});avisoFixado().catch(()=>{});
-      if(perfil.foto)document.querySelectorAll('[data-conta-inicial]').forEach(n=>{const img=document.createElement('img');img.src=perfil.foto;img.alt='';img.className='conta-foto';n.replaceChildren(img);});
+      const fotoConta=perfil.foto||perfil.foto_padrao;
+      if(fotoConta)document.querySelectorAll('[data-conta-inicial]').forEach(n=>{const img=document.createElement('img');img.src=fotoConta;img.alt='';img.className='conta-foto';n.replaceChildren(img);});
     }catch{ /* O link e a navegação da página permanecem disponíveis. */ }
   }
   window.addEventListener('pageshow',evento=>{

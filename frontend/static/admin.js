@@ -11,11 +11,40 @@
     if (classe) n.className = classe;
     return n;
   }
-  function botao(texto, atributo, valor) {
-    const b = no("button", texto);
+  function botao(texto, atributo, valor, nomeIcone) {
+    const b = no("button");
     b.type = "button";
     b.setAttribute(atributo, valor);
+    if (nomeIcone) b.append(icone(nomeIcone));
+    b.append(document.createTextNode(texto));
     return b;
+  }
+  /* Ícones: <i data-lucide> vira SVG quando icones() roda (depois de cada lista). */
+  function icone(nome) {
+    const i = document.createElement("i");
+    i.dataset.lucide = nome;
+    i.setAttribute("aria-hidden", "true");
+    return i;
+  }
+  const icones = () => { try { window.lucide?.createIcons(); } catch { /* sem ícones, o texto basta */ } };
+  function comIcone(nomeIcone, texto, classe) {
+    const s = no("span", undefined, classe);
+    s.append(icone(nomeIcone), document.createTextNode(texto));
+    return s;
+  }
+  function avatarConta(nome, foto) {
+    const av = no("span", undefined, "adm-avatar");
+    if (foto) { const img = no("img"); img.src = foto; img.alt = ""; img.loading = "lazy"; av.append(img); }
+    else av.textContent = (nome || "?").trim().charAt(0).toUpperCase();
+    return av;
+  }
+  function haQuanto(iso) {
+    const s = (Date.now() - new Date(iso).getTime()) / 1000;
+    if (s < 60) return "agora mesmo";
+    if (s < 3600) return `há ${Math.floor(s / 60)} min`;
+    if (s < 86400) return `há ${Math.floor(s / 3600)} h`;
+    if (s < 7 * 86400) { const d = Math.floor(s / 86400); return `há ${d} dia${d > 1 ? "s" : ""}`; }
+    return new Date(iso).toLocaleDateString("pt-BR");
   }
   async function api(url, method = "GET", dados) {
     const r = await fetch(url, {
@@ -40,7 +69,7 @@
   const diaCurto = (iso) => { const [, m, d] = iso.split("-"); return `${d}/${m}`; };
 
   /* ── abas */
-  const carregadores = { visao: visaoGeral, blog: publicacoes, admins: administradores, registro };
+  const carregadores = { visao: visaoGeral, usuarios, blog: publicacoes, admins: administradores, registro };
   function abrirAba(nome) {
     document.querySelectorAll("[data-aba]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.aba === nome)));
     document.querySelectorAll("[data-painel]").forEach((p) => { p.hidden = p.dataset.painel !== nome; });
@@ -169,15 +198,34 @@
   function modoEdicao(p) {
     editando = p ? p.id : null;
     const enviar = $("form-publicar").querySelector("[type=submit]");
-    enviar.textContent = p ? "Salvar edição" : "Publicar";
+    enviar.querySelector("span").textContent = p ? "Salvar edição" : "Publicar";
     document.querySelectorAll("#form-publicar [name=tipo]").forEach((r) => { r.disabled = !!p; if (p) r.checked = r.value === p.tipo; });
     $("pub-capa").disabled = !!p;
+    $("pub-camera").disabled = !!p;
+    if (p) limparCapa();
     $("pub-titulo").value = p ? p.titulo : "";
     $("pub-texto").value = p ? p.texto : "";
     if (p) $("pub-titulo").focus();
   }
+  let capaCapturada = null;
+  function mostrarCapa() {
+    const arquivo = capaCapturada || $("pub-capa").files[0];
+    $("pub-capa-nome").textContent = arquivo ? (capaCapturada ? "Foto tirada agora" : arquivo.name) : "Nenhuma capa escolhida";
+    $("pub-capa-limpar").hidden = !arquivo;
+  }
+  function limparCapa() { capaCapturada = null; $("pub-capa").value = ""; mostrarCapa(); }
+  $("pub-capa").addEventListener("change", () => { capaCapturada = null; mostrarCapa(); });
+  $("pub-capa-limpar").addEventListener("click", limparCapa);
+  $("pub-camera").addEventListener("click", executar(async () => {
+    if (!window.SpectraCamera) throw Error("A câmera não está disponível neste navegador.");
+    const arquivo = await window.SpectraCamera.capturar({ frente: false });
+    if (!arquivo) return;
+    capaCapturada = arquivo;
+    $("pub-capa").value = "";
+    mostrarCapa();
+  }));
   async function enviarCapa() {
-    const arquivo = $("pub-capa").files[0];
+    const arquivo = capaCapturada || $("pub-capa").files[0];
     if (!arquivo) return [];
     // Os mesmos tipos e limites que o servidor aplica em /api/midias: a checagem
     // aqui é só para avisar antes do envio, não substitui a validação de lá.
@@ -207,6 +255,7 @@
         avisar(tipo === "aviso" ? "Aviso publicado e fixado no topo do site." : "Post publicado no blog.");
       }
       $("form-publicar").reset();
+      limparCapa();
       modoEdicao(null);
       await publicacoes();
     } finally { enviar.disabled = false; }
@@ -217,23 +266,29 @@
     alvo.replaceChildren();
     if (!lista.length) alvo.append(no("li", "Nada publicado ainda.", "adm-vazio"));
     for (const p of lista) {
-      const item = no("li", undefined, "adm-item");
+      const aviso = p.tipo === "aviso";
+      const item = no("li", undefined, "adm-item adm-item-" + p.tipo);
       item.dataset.pub = p.id;
       item.dataset.fixado = String(p.fixado);
-      const info = no("div");
+      const marca = no("span", undefined, "adm-item-icone");
+      marca.append(icone(aviso ? "megaphone" : "newspaper"));
+      const info = no("div", undefined, "adm-item-info");
       const selos = no("div", undefined, "adm-selos");
-      selos.append(no("span", p.tipo === "aviso" ? "Aviso" : "Blog", "adm-tag adm-tag-" + p.tipo));
-      if (p.fixado) selos.append(no("span", "Fixado", "adm-tag adm-tag-fixado"));
-      info.append(selos, no("strong", p.titulo), no("small", `♥ ${p.curtidas} · ${p.respostas} comentário(s) · por ${p.autor_nome} · ${quando(p.criado_em)}`));
+      selos.append(comIcone(aviso ? "megaphone" : "newspaper", aviso ? "Aviso" : "Blog", "adm-tag adm-tag-" + p.tipo));
+      if (p.fixado) selos.append(comIcone("pin", "Fixado", "adm-tag adm-tag-fixado"));
+      const meta = no("div", undefined, "adm-meta");
+      meta.append(comIcone("heart", String(p.curtidas)), comIcone("message-circle", `${p.respostas} comentário(s)`),
+        comIcone("user-round", p.autor_nome), comIcone("clock", quando(p.criado_em)));
+      info.append(selos, no("strong", p.titulo), meta);
       const acoes = no("div", undefined, "adm-acoes");
-      const editar = botao("Editar", "data-editar", p.id);
+      const editar = botao("Editar", "data-editar", p.id, "pencil");
       editar.onclick = () => modoEdicao(p);
-      const fixar = botao(p.fixado ? "Desafixar" : "Fixar", "data-fixar", p.id);
+      const fixar = botao(p.fixado ? "Desafixar" : "Fixar", "data-fixar", p.id, p.fixado ? "pin-off" : "pin");
       fixar.onclick = executar(async () => {
         await api(`/api/publicacoes/${encodeURIComponent(p.id)}/fixar`, "POST", { fixado: !p.fixado });
         await publicacoes();
       });
-      const excluir = botao("Excluir", "data-excluir", p.id);
+      const excluir = botao("Excluir", "data-excluir", p.id, "trash-2");
       excluir.className = "adm-perigo";
       excluir.onclick = executar(async () => {
         if (!confirm(`Excluir "${p.titulo}" com curtidas e comentários?`)) return;
@@ -241,18 +296,67 @@
         await publicacoes();
       });
       acoes.append(editar, fixar, excluir);
-      item.append(info, acoes);
+      item.append(marca, info, acoes);
       alvo.append(item);
     }
+    icones();
   }
+
+  /* ── usuários: quem entrou no Spectra (e-mail só para o master) */
+  let contasCarregadas = [];
+  function linhaUsuario(c) {
+    const item = no("li", undefined, "adm-item adm-usuario");
+    item.dataset.nome = c.nome.toLowerCase();
+    const info = no("div", undefined, "adm-item-info");
+    const topo = no("div", undefined, "adm-selos");
+    topo.append(no("strong", c.nome));
+    if (c.papel !== "membro") topo.append(comIcone(c.papel === "master" ? "crown" : "shield-check", c.papel === "master" ? "Master" : "Admin", "adm-tag adm-tag-" + c.papel));
+    if (c.google) topo.append(comIcone("globe", "Google", "adm-tag"));
+    info.append(topo);
+    if (c.email) info.append(comIcone(c.email_verificado ? "mail-check" : "mail", c.email + (c.email_verificado ? "" : " (não confirmado)"), "adm-email"));
+    const meta = no("div", undefined, "adm-meta");
+    if (c.ultimo_acesso) {
+      const entrou = comIcone("log-in", "Entrou " + haQuanto(c.ultimo_acesso));
+      entrou.title = quando(c.ultimo_acesso);
+      if (Date.now() - new Date(c.ultimo_acesso).getTime() < 3600e3) entrou.classList.add("adm-recente");
+      meta.append(entrou);
+    } else meta.append(comIcone("log-in", "Ainda não entrou"));
+    meta.append(comIcone("calendar", "Conta de " + new Date(c.criado_em).toLocaleDateString("pt-BR")));
+    info.append(meta);
+    const numeros = no("div", undefined, "adm-usu-numeros");
+    numeros.append(comIcone("scan-search", `${c.analises} análise${c.analises === 1 ? "" : "s"}`),
+      comIcone("file-text", `${c.publicacoes} publicaç${c.publicacoes === 1 ? "ão" : "ões"}`));
+    item.append(avatarConta(c.nome, c.foto), info, numeros);
+    return item;
+  }
+  function filtrarUsuarios() {
+    const termo = $("usu-filtro").value.trim().toLowerCase();
+    const visiveis = contasCarregadas.filter((c) => !termo || c.nome.toLowerCase().includes(termo));
+    $("lista-usuarios").replaceChildren(...(visiveis.length ? visiveis.map(linhaUsuario) : [no("li", "Nenhuma conta com esse nome.", "adm-vazio")]));
+    icones();
+  }
+  async function usuarios() {
+    const d = await api("/api/admin/usuarios");
+    contasCarregadas = d.usuarios;
+    $("usu-kpis").replaceChildren(
+      cartao("Contas", d.total, `${d.logaram} já entraram no Spectra`),
+      cartao("Entraram hoje", d.ultimas_24h, "nas últimas 24 horas"),
+      cartao("Ativos na semana", d.ultimos_7_dias, "entraram nos últimos 7 dias"),
+    );
+    $("usu-nota").textContent = d.mostra_email
+      ? "Ordem: quem entrou por último aparece primeiro. Como master, você vê os e-mails."
+      : "Ordem: quem entrou por último aparece primeiro. Os e-mails ficam visíveis só para o admin master.";
+    filtrarUsuarios();
+  }
+  $("usu-filtro").addEventListener("input", filtrarUsuarios);
 
   /* ── administradores (só master) */
   function linhaConta(c, acao) {
     const item = no("li", undefined, "adm-item");
-    const info = no("div");
+    const info = no("div", undefined, "adm-item-info");
     info.append(no("strong", c.nome), no("small", `${c.email} · ${c.email_verificado ? "e-mail confirmado" : "e-mail não confirmado"}`));
-    const papel = no("span", c.papel, "adm-tag adm-tag-" + c.papel);
-    item.append(info, papel);
+    const papel = comIcone(c.papel === "master" ? "crown" : c.papel === "admin" ? "shield-check" : "user-round", c.papel, "adm-tag adm-tag-" + c.papel);
+    item.append(avatarConta(c.nome, c.foto), info, papel);
     if (acao) item.append(acao);
     return item;
   }
@@ -260,7 +364,7 @@
     const lista = await api("/api/admin/admins");
     $("lista-admins").replaceChildren(...lista.map((c) => {
       if (c.papel !== "admin") return linhaConta(c);
-      const tirar = botao("Tirar admin", "data-rebaixar", c.id);
+      const tirar = botao("Tirar admin", "data-rebaixar", c.id, "user-minus");
       tirar.className = "adm-perigo";
       tirar.onclick = executar(async () => {
         if (!confirm(`Tirar ${c.nome} da administração?`)) return;
@@ -270,6 +374,7 @@
       });
       return linhaConta(c, tirar);
     }));
+    icones();
   }
   $("form-busca").addEventListener("submit", executar(async () => {
     const lista = await api("/api/admin/contas?busca=" + encodeURIComponent($("busca-conta").value));
@@ -279,7 +384,7 @@
     for (const c of lista) {
       let acao;
       if (c.papel === "membro") {
-        acao = botao("Promover a admin", "data-promover", c.id);
+        acao = botao("Promover a admin", "data-promover", c.id, "user-plus");
         acao.onclick = executar(async () => {
           await api(`/api/admin/admins/${encodeURIComponent(c.id)}`, "POST");
           avisar(`${c.nome} agora é admin.`);
@@ -289,6 +394,7 @@
       }
       alvo.append(linhaConta(c, acao));
     }
+    icones();
   }));
 
   /* ── registro de ações */
@@ -304,6 +410,10 @@
     desafixar: (a, b) => `${a} desafixou: ${b}`,
     excluir: (a) => `${a} excluiu uma publicação`,
   };
+  const ICONES_ACAO = {
+    promover: "user-plus", rebaixar: "user-minus", tornar_master: "crown", remover_master: "shield-off",
+    publicar_blog: "newspaper", publicar_aviso: "megaphone", editar: "pencil", fixar: "pin", desafixar: "pin-off", excluir: "trash-2",
+  };
   async function registro() {
     const lista = await api("/api/admin/registro");
     const alvo = $("lista-registro");
@@ -311,18 +421,23 @@
     if (!lista.length) alvo.append(no("li", "Nenhuma ação registrada ainda.", "adm-vazio"));
     for (const r of lista) {
       const frase = (FRASES[r.acao] || ((a) => `${a}: ${r.acao}`))(r.autor_nome, r.alvo_nome);
-      const item = no("li", undefined, "adm-item");
+      const item = no("li", undefined, "adm-item adm-registro");
       const tempo = no("time", quando(r.criado_em));
       tempo.dateTime = r.criado_em;
-      item.append(no("span", frase), tempo);
+      const marca = no("span", undefined, "adm-item-icone adm-item-icone-pequeno");
+      marca.append(icone(ICONES_ACAO[r.acao] || "activity"));
+      item.append(marca, no("span", frase, "adm-registro-frase"), tempo);
       alvo.append(item);
     }
+    icones();
   }
 
   /* ── início */
+  icones();
   executar(async () => {
     const eu = await (window.spectraCarregarPerfil ? window.spectraCarregarPerfil() : api("/api/perfil"));
-    $("adm-papel").textContent = eu.master ? "Admin master" : "Admin";
+    $("adm-papel").replaceChildren(icone(eu.master ? "crown" : "shield-check"), document.createTextNode(eu.master ? "Admin master" : "Admin"));
+    icones();
     document.querySelector("[data-aba=admins]").hidden = !eu.master;
     await visaoGeral();
   })();

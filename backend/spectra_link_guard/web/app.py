@@ -530,7 +530,7 @@ async def pagina_admin(request: Request) -> Response:
         return RedirectResponse("/inicio?erro=entre_primeiro&proximo=%2Fadmin", status_code=303)
     if not papeis.eh_admin(usuario):
         return RedirectResponse("/painel", status_code=303)
-    return _pagina("admin.html", *_ATIVOS_PAINEL, "fundo.js", "admin.css", "admin.js")
+    return _pagina("admin.html", *_ATIVOS_PAINEL, "fundo.js", "admin.css", "camera.css", "camera.js", "admin.js")
 
 
 @app.get("/painel/visao-geral", include_in_schema=False)
@@ -570,7 +570,7 @@ async def pagina_comunidade(request: Request) -> Response:
         return RedirectResponse('/painel/explorar#conversas', status_code=303)
     if request.url.path == '/painel/forum':
         return RedirectResponse('/painel/explorar', status_code=303)
-    return _pagina("comunidade.html", *_ATIVOS_PAINEL, "fundo.js", "foto-editor.js", "camera.js", "explorar.js", "comunidade.js", "comunidade.css", menu=request.url.path.rsplit("/", 1)[-1], perfil_proprio=request.url.path=='/painel/perfil' and not request.query_params.get('usuario'))
+    return _pagina("comunidade.html", *_ATIVOS_PAINEL, "fundo.js", "foto-editor.js", "camera.js", "camera.css", "explorar.js", "comunidade.js", "comunidade.css", menu=request.url.path.rsplit("/", 1)[-1], perfil_proprio=request.url.path=='/painel/perfil' and not request.query_params.get('usuario'))
 
 
 @app.get("/painel/aprender", include_in_schema=False)

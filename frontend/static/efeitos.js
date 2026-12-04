@@ -16,7 +16,7 @@
   const mouseFino = window.matchMedia("(hover: hover) and (pointer: fine)");
   const INCLINAR = ".motivo-card, .recurso-card, .desafio-card, .amostra, .vg-card, .conexao-item, .alcance-numeros > div, .jogo-carta-fixa";
   const LUZ = ".social-card, .quadro";
-  const MAGNETICO = ".inicio-botao-principal, .botao-cadastro, .botao-primario, .desafio-jogar";
+  const MAGNETICO = ".botao-primario, .desafio-jogar";
 
   /* ── Inclinação 3D ─────────────────────────────────────────────────────── */
   function preparar(raiz = document) {
@@ -101,19 +101,38 @@
 
   /* ── Rodapé: SPECTRA gigante, letra por letra ──────────────────────────── */
   function rodapeGigante() {
+    const rodape = document.querySelector(".rodape-spectra");
     const alvo = document.querySelector(".rodape-gigante-letras");
-    if (!alvo || !("IntersectionObserver" in window)) return;
-    // Uma "onda de luz" passa pelas letras quando o rodapé aparece.
-    const observar = new IntersectionObserver((entradas) => {
+    if (!rodape || !alvo) return;
+    const letras = [...alvo.children];
+    // As letras ficam atrás das informações, então quem escuta o mouse é o
+    // rodapé inteiro: acende a letra que está na mesma coluna do cursor.
+    let atual = null, quadro = 0;
+    const acender = (letra) => {
+      if (atual === letra) return;
+      if (atual) atual.classList.remove("aceso");
+      atual = letra;
+      if (letra) letra.classList.add("aceso");
+    };
+    rodape.addEventListener("pointermove", (e) => {
+      if (e.pointerType !== "mouse" || !movimento()) return;
+      cancelAnimationFrame(quadro);
+      quadro = requestAnimationFrame(() => {
+        acender(letras.find((l) => { const r = l.getBoundingClientRect(); return e.clientX >= r.left && e.clientX <= r.right; }) || null);
+      });
+    });
+    rodape.addEventListener("pointerleave", () => { cancelAnimationFrame(quadro); acender(null); });
+    // Uma onda de luz passa pelas letras quando o rodapé aparece.
+    if (!("IntersectionObserver" in window)) return;
+    new IntersectionObserver((entradas) => {
       for (const e of entradas) {
         if (!e.isIntersecting || !movimento()) continue;
-        [...alvo.children].forEach((s, i) => {
-          setTimeout(() => s.classList.add("aceso"), i * 90);
-          setTimeout(() => s.classList.remove("aceso"), i * 90 + 650);
+        letras.forEach((s, i) => {
+          setTimeout(() => s.classList.add("onda"), i * 90);
+          setTimeout(() => s.classList.remove("onda"), i * 90 + 650);
         });
       }
-    }, { threshold: 0.5 });
-    observar.observe(alvo);
+    }, { threshold: 0.4 }).observe(rodape);
   }
 
   function iniciar() {

@@ -67,7 +67,7 @@ def apontar(titulo, contexto, partes, correta, explicacao, tempo=20):
 
 
 JOGOS={
- 'phishing':{'nome':'Caça aos sinais','icone':'scan-search','tipo':'Toque nos trechos suspeitos','cor':'perigo',
+ 'phishing':{'nome':'Caça aos sinais','icone':'scan-search','tipo':'Toque nos trechos suspeitos','cor':'terciaria',
   'descricao':'Uma mensagem de golpe por fase. Encontre todos os trechos que entregam a fraude.','fases':[
     marcar('SMS do "banco"','Chegou este SMS no seu celular. Toque em todos os trechos que são sinais de golpe e confira.','sms','BANCO-AVISO',
       [('Prezado cliente,',False),('sua conta será BLOQUEADA em 24h',True),('por atividade incomum.',False),('Regularize agora em',False),
@@ -81,7 +81,7 @@ JOGOS={
       [('Oi, mãe! Troquei de número,',True),('salva esse aqui.',False),('Preciso pagar um boleto urgente hoje',True),
        ('e meu app do banco travou.',True),('Me faz um Pix de R$ 1.800 que eu te devolvo amanhã?',True),('Te amo ❤',False)],
       'Número novo, urgência, uma desculpa para não usar a própria conta e o pedido de dinheiro. Antes de qualquer Pix, ligue para o número antigo da pessoa.') ]},
- 'conta':{'nome':'Protege ou arrisca','icone':'shield-check','tipo':'Classifique as cartas','cor':'seguro',
+ 'conta':{'nome':'Protege ou arrisca','icone':'shield-check','tipo':'Classifique as cartas','cor':'secundaria',
   'descricao':'Cartas de senhas e hábitos: mande cada uma para a pilha certa.','fases':[
     classificar('Que senha é essa?','Cada carta é uma senha ou um jeito de criar senhas. Ela protege a conta ou deixa em risco?',
       [('123456','arrisca'),('maria1990','arrisca'),('cafe-quente-na-varanda-azul','protege'),
@@ -95,7 +95,7 @@ JOGOS={
       [('Trocar a senha pelo aplicativo oficial','protege'),('Responder o e-mail que pede para "confirmar seus dados"','arrisca'),
        ('Encerrar as sessões abertas em outros aparelhos','protege'),('Entrar no banco pelo Wi-Fi aberto do shopping','arrisca'),('Atualizar o sistema do celular','protege')],
       'Aja pelo caminho oficial, derrube sessões desconhecidas e mantenha tudo atualizado. Responder ao e-mail suspeito ou usar rede aberta piora a situação.') ]},
- 'incidente':{'nome':'Linha do tempo','icone':'route','tipo':'Arraste para ordenar','cor':'atencao',
+ 'incidente':{'nome':'Linha do tempo','icone':'route','tipo':'Arraste para ordenar','cor':'astro',
   'descricao':'Reconstrua o caso: arraste cada pista para o lugar certo na linha do tempo.','fases':[
     ordem('Quatro pistas','Ordene as evidências do registro fictício da mais antiga para a mais recente.',
       ['08:10 — Uma mensagem com anexo chega à caixa de entrada','08:14 — O anexo é aberto no computador','08:16 — O sistema registra a execução de um programa desconhecido','08:20 — O monitoramento gera um alerta'],
@@ -106,7 +106,7 @@ JOGOS={
     ordem('Preparar o relato','Monte um relato para a equipe responsável sem apagar ou alterar os registros originais.',
       ['Registrar horários e a origem das evidências disponíveis','Organizar os eventos em uma linha do tempo','Separar fatos confirmados das hipóteses','Encaminhar o relato à equipe responsável pelo incidente'],
       'Preserve os registros originais e siga o procedimento da sua organização. Este jogo não substitui um plano de resposta.') ]},
- 'defesa':{'nome':'Ligue os pontos','icone':'castle','tipo':'Ligue ameaça e defesa','cor':'baixo',
+ 'defesa':{'nome':'Ligue os pontos','icone':'castle','tipo':'Ligue ameaça e defesa','cor':'primaria',
   'descricao':'Cada ameaça tem uma defesa certa. Ligue as duas colunas.','fases':[
     combinar('A empresa do bairro','Uma pequena empresa enfrenta estas ameaças. Ligue cada uma à defesa que resolve.',
       [('Senha de um funcionário vazou','Verificação em duas etapas'),('Ransomware trancou os arquivos','Backup testado e guardado fora da rede'),
@@ -120,7 +120,7 @@ JOGOS={
       [('QR Code colado por cima de outro','Conferir o nome de quem recebe antes de pagar'),('Loja com preço bom demais','Checar a idade do domínio e o CNPJ'),
        ('Link encurtado numa promoção','Ver o destino real antes de abrir'),('Pix que precisa ser "liberado"','Conferir o saldo direto no aplicativo do banco')],
       'Os golpes do Pix dependem de você não conferir. Nome do recebedor, idade do domínio, destino do link e saldo no app são conferências de segundos.') ]},
- 'links':{'nome':'Raio-X do link','icone':'link','tipo':'Contra o relógio','cor':'primaria',
+ 'links':{'nome':'Raio-X do link','icone':'link','tipo':'Contra o relógio','cor':'primaria-clara',
   'descricao':'Leia o endereço e toque, antes do tempo acabar, na parte que manda de verdade.','fases':[
     apontar('Marca no começo','Toque na parte deste endereço que define, de verdade, quem é o dono do site.',
       ['https://','itau.','seguranca-cliente.top','/login'],2,

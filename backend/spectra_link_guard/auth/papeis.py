@@ -25,6 +25,25 @@ CREATE TABLE IF NOT EXISTS admin_registro (
 """)
 
 
+#: Foto de quem é master e ainda não escolheu uma: o guardião do Spectra, um
+#: robô da família do Spec, mais imponente. A foto própria, se houver, vence.
+FOTO_MASTER = "/static/avatar-master.svg"
+
+
+def ids_master(con) -> set[str]:
+    return {linha["usuario_id"] for linha in con.execute("SELECT usuario_id FROM papeis WHERE papel = 'master'")}
+
+
+def com_foto_master(con, itens: list[dict[str, Any]], campo_id: str, campo_foto: str) -> list[dict[str, Any]]:
+    """Põe o robô do master em quem é master e está sem foto (altera e devolve ``itens``)."""
+    masters = ids_master(con)
+    if masters:
+        for item in itens:
+            if not item.get(campo_foto) and item.get(campo_id) in masters:
+                item[campo_foto] = FOTO_MASTER
+    return itens
+
+
 def papel(usuario_id: str) -> str:
     with bd.conexao() as con:
         linha = con.execute("SELECT papel FROM papeis WHERE usuario_id = ?", (usuario_id,)).fetchone()

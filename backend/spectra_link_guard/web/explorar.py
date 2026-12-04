@@ -4,7 +4,7 @@ import uuid
 from datetime import timedelta
 
 from fastapi import APIRouter, HTTPException, Request, Response
-from ..auth import bd
+from ..auth import bd, papeis
 from .comunidade import exigir, data
 from .midias import validar_imagem, ImagemOcupada
 import asyncio
@@ -33,7 +33,7 @@ def conexoes(tipo: str, request: Request):
           EXISTS(SELECT 1 FROM seguidores x WHERE x.seguidor=? AND x.seguido=u.id) AS seguindo
           FROM seguidores s JOIN usuarios u ON u.id=s.{outro}
           LEFT JOIN perfis p ON p.usuario_id=u.id WHERE s.{lado}=? ORDER BY s.criado_em DESC,u.nome""", (u['id'],u['id'])).fetchall()
-    return [dict(r) for r in rows]
+        return papeis.com_foto_master(con, [dict(r) for r in rows], 'id', 'foto')
 
 
 def identificar(raw, mime):

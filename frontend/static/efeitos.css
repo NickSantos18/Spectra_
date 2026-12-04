@@ -67,33 +67,40 @@ a { transition: color .2s ease, text-shadow .2s ease, opacity .2s ease; }
 }
 
 /* ── Rodapé: SPECTRA gigante atrás das informações, numa cor só ───────── */
-/* O nome ocupa a largura do rodapé, por trás das colunas (z-index 0 contra 1
-   do conteúdo). Contorno e preenchimento usam só a primária da paleta; a letra
-   sob o mouse acende na mesma cor (efeitos.js escuta o rodapé inteiro). */
+/* O nome fica inteiro e centralizado por trás das colunas (z-index 0 contra 1
+   do conteúdo), em qualquer página e tela: efeitos.js mede o rodapé e escolhe
+   o maior tamanho que cabe na largura e na altura (--gigante-fs). Contorno e
+   preenchimento usam só a primária da paleta; a letra na coluna do cursor
+   acende de leve, sem atrapalhar a leitura do texto da frente. */
 .rodape-spectra { container-type: inline-size; }
 .rodape-gigante {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 0;
-  display: flex; justify-content: center; align-items: flex-end;
-  pointer-events: none; user-select: none; transform: translateY(16%);
+  position: absolute; inset: 0; z-index: 0;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; pointer-events: none; user-select: none;
   font-family: "Hanken Grotesk", var(--fonte-titulo, sans-serif); font-weight: 800;
-  font-size: clamp(4.2rem, 15vw, 16rem); font-size: clamp(4.2rem, 19.5cqw, 19rem);
-  line-height: .8; letter-spacing: .02em;
+  font-size: var(--gigante-fs, clamp(3rem, 13cqw, 12rem));
+  line-height: .74; letter-spacing: .02em;
 }
-.rodape-gigante-letras { display: flex; will-change: transform; }
+.rodape-gigante-letras { display: flex; }
 .rodape-gigante span {
   display: inline-block; color: transparent;
-  -webkit-text-stroke: 1.5px rgb(var(--primaria-clara-rgb) / .2);
-  -webkit-text-fill-color: rgb(var(--primaria-rgb) / .045);
-  transition: -webkit-text-stroke-color .35s ease, -webkit-text-fill-color .35s ease, filter .35s ease, transform .45s cubic-bezier(.2, .9, .2, 1.2);
+  -webkit-text-stroke: 1.5px rgb(var(--primaria-clara-rgb) / .18);
+  -webkit-text-fill-color: rgb(var(--primaria-rgb) / .04);
+  transition: -webkit-text-stroke-color .35s ease, -webkit-text-fill-color .35s ease, filter .35s ease;
   animation: gigante-onda 6s ease-in-out infinite; animation-delay: calc(var(--i) * .2s);
 }
 .rodape-gigante span.aceso, .rodape-gigante span.onda {
-  -webkit-text-stroke-color: rgb(var(--primaria-clara-rgb) / .85);
-  -webkit-text-fill-color: rgb(var(--primaria-rgb) / .2);
-  filter: drop-shadow(0 0 18px rgb(var(--primaria-rgb) / .5));
-  transform: translateY(-.04em);
+  -webkit-text-stroke-color: rgb(var(--primaria-clara-rgb) / .6);
+  -webkit-text-fill-color: rgb(var(--primaria-rgb) / .09);
+  filter: drop-shadow(0 0 14px rgb(var(--primaria-rgb) / .35));
 }
-@keyframes gigante-onda { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.025em; } }
+/* Entrada: as letras sobem até o lugar quando o rodapé aparece, e ficam lá. */
+.rodape-gigante.com-entrada .rodape-gigante-letras {
+  transform: translateY(22%); opacity: 0;
+  transition: transform 1s cubic-bezier(.2, .8, .2, 1), opacity .8s ease;
+}
+.rodape-gigante.com-entrada.visivel .rodape-gigante-letras { transform: none; opacity: 1; }
+@keyframes gigante-onda { 0%, 100% { translate: 0 0; } 50% { translate: 0 -.02em; } }
 
 /* ── Movimento desligado: nada se mexe ──────────────────────────────────── */
 :root[data-movimento="off"] .progresso-rolagem,
@@ -102,8 +109,10 @@ a { transition: color .2s ease, text-shadow .2s ease, opacity .2s ease; }
 :root[data-movimento="off"] #lista-publicacoes > .social-card,
 :root[data-movimento="off"] .desafios-grade > .desafio-card { animation: none; }
 :root[data-movimento="off"] .inclinavel, :root[data-movimento="off"] .magnetico { transform: none !important; translate: none !important; }
+:root[data-movimento="off"] .rodape-gigante .rodape-gigante-letras { transform: none !important; opacity: 1 !important; transition: none !important; }
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-movimento="on"]) .rodape-gigante span,
   :root:not([data-movimento="on"]) #lista-publicacoes > .social-card,
   :root:not([data-movimento="on"]) .desafios-grade > .desafio-card { animation: none; }
+  :root:not([data-movimento="on"]) .rodape-gigante .rodape-gigante-letras { transform: none; opacity: 1; transition: none; }
 }

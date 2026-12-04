@@ -3,8 +3,7 @@
  * - Cards pequenos inclinam em 3D seguindo o mouse, com reflexo de luz.
  * - Quadros grandes ganham uma luz suave que segue o cursor.
  * - [data-parallax="N"] desliza até N px conforme a rolagem.
- * - [data-parallax-fim="N"] (o SPECTRA do rodapé) sobe até o lugar certo
- *   nos últimos pixels da página: no fim da rolagem fica inteiro, sem corte.
+ * - O SPECTRA do rodapé ganha o maior tamanho que cabe inteiro no rodapé.
  * - Botões principais são "magnéticos": puxam um pouco para o cursor.
  * - Barra de progresso da leitura no topo.
  * Só liga com mouse de verdade e com movimento permitido; tudo é só
@@ -90,21 +89,34 @@
       const progresso = (innerHeight - r.top) / (innerHeight + r.height); // 0 ao entrar, 1 ao sair
       el.style.transform = `translate3d(0, ${((0.5 - progresso) * alcance).toFixed(1)}px, 0)`;
     });
-    document.querySelectorAll("[data-parallax-fim]").forEach((el) => {
-      if (!ligado) { el.style.transform = ""; return; }
-      const alcance = Number(el.dataset.parallaxFim) || 60;
-      const restante = Math.max(0, document.documentElement.scrollHeight - innerHeight - scrollY);
-      el.style.transform = `translate3d(0, ${Math.min(alcance, restante * 0.4).toFixed(1)}px, 0)`;
-    });
   }
   const pedir = () => { if (!agendado) { agendado = true; requestAnimationFrame(rolar); } };
 
   /* ── Rodapé: SPECTRA gigante, letra por letra ──────────────────────────── */
   function rodapeGigante() {
     const rodape = document.querySelector(".rodape-spectra");
+    const gigante = document.querySelector(".rodape-gigante");
     const alvo = document.querySelector(".rodape-gigante-letras");
-    if (!rodape || !alvo) return;
+    if (!rodape || !gigante || !alvo) return;
     const letras = [...alvo.children];
+    // Tamanho: o maior que cabe inteiro (94% da largura e 80% da altura do
+    // rodapé). A altura do desenho vem do canvas: a caixa da linha não é a letra.
+    const pincel = document.createElement("canvas").getContext("2d");
+    const ajustar = () => {
+      const caixa = rodape.getBoundingClientRect();
+      if (!pincel || !caixa.width || !caixa.height) return;
+      const estilo = getComputedStyle(alvo);
+      pincel.font = `${estilo.fontWeight} 100px ${estilo.fontFamily}`;
+      const medida = pincel.measureText(alvo.textContent.trim());
+      const largura = medida.width + letras.length * 2; // letter-spacing .02em a 100px
+      const altura = (medida.actualBoundingBoxAscent + medida.actualBoundingBoxDescent) || 72;
+      const tamanho = Math.max(24, Math.min((caixa.width * 0.94) / largura, (caixa.height * 0.8) / altura) * 100);
+      rodape.style.setProperty("--gigante-fs", tamanho.toFixed(1) + "px");
+    };
+    ajustar();
+    if (document.fonts) document.fonts.ready.then(ajustar);
+    if ("ResizeObserver" in window) new ResizeObserver(ajustar).observe(rodape);
+    else addEventListener("resize", ajustar, { passive: true });
     // As letras ficam atrás das informações, então quem escuta o mouse é o
     // rodapé inteiro: acende a letra que está na mesma coluna do cursor.
     let atual = null, quadro = 0;
@@ -122,17 +134,20 @@
       });
     });
     rodape.addEventListener("pointerleave", () => { cancelAnimationFrame(quadro); acender(null); });
-    // Uma onda de luz passa pelas letras quando o rodapé aparece.
+    // Quando o rodapé aparece, as letras sobem até o lugar e uma onda de luz passa.
     if (!("IntersectionObserver" in window)) return;
+    if (movimento()) gigante.classList.add("com-entrada");
     new IntersectionObserver((entradas) => {
       for (const e of entradas) {
-        if (!e.isIntersecting || !movimento()) continue;
+        if (!e.isIntersecting) continue;
+        gigante.classList.add("visivel");
+        if (!movimento()) continue;
         letras.forEach((s, i) => {
           setTimeout(() => s.classList.add("onda"), i * 90);
           setTimeout(() => s.classList.remove("onda"), i * 90 + 650);
         });
       }
-    }, { threshold: 0.4 }).observe(rodape);
+    }, { threshold: 0.35 }).observe(rodape);
   }
 
   function iniciar() {

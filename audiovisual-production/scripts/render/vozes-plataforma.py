@@ -1,10 +1,11 @@
-"""Gera a narração do vídeo 2 (Além do laudo) e o tempo de cada palavra.
+"""Gera a narração de um vídeo narrado e o tempo de cada palavra.
 
-    python scripts/render/vozes-plataforma.py
+    python scripts/render/vozes-plataforma.py            # vídeo 2 (Além do laudo)
+    python scripts/render/vozes-plataforma.py laudo      # vídeo 1 ajustado (o laudo)
 
-Lê reels/roteiro-plataforma.json e escreve:
-  public/plataforma/voz/<cena>-NN.mp3   áudio de cada fala
-  public/plataforma/tempos.json         duração de cada fala e início/fim de cada palavra
+Lê reels/roteiro-<video>.json e escreve:
+  public/<video>/voz/<cena>-NN.mp3   áudio de cada fala
+  public/<video>/tempos.json         duração de cada fala e início/fim de cada palavra
 
 Usa as mesmas vozes neurais dos reels (scripts/render/vozes.py): o texto do
 roteiro é enviado ao serviço de voz, por isso ele não pode ter dados pessoais.
@@ -20,8 +21,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from vozes import alinhar, duracao, falar  # noqa: E402  (mesmas funções dos reels)
 
 RAIZ = Path(__file__).resolve().parents[2]
-ROTEIRO = RAIZ / "reels" / "roteiro-plataforma.json"
-SAIDA = RAIZ / "public" / "plataforma"
+VIDEO = sys.argv[1] if len(sys.argv) > 1 else "plataforma"
+ROTEIRO = RAIZ / "reels" / f"roteiro-{VIDEO}.json"
+SAIDA = RAIZ / "public" / VIDEO
 
 
 async def main() -> None:
@@ -36,7 +38,7 @@ async def main() -> None:
             falas.append({
                 "voz": fala["voz"],
                 "texto": fala["texto"],
-                "arquivo": f"plataforma/voz/{arquivo.name}",
+                "arquivo": f"{VIDEO}/voz/{arquivo.name}",
                 "duracao": round(duracao(arquivo), 3),
                 "palavras": alinhar(fala["texto"], fronteiras),
             })

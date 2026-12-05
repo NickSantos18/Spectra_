@@ -14,147 +14,14 @@
 // Saída: public/captures/plataforma/<parte>.webm e marcas.json (momentos-chave de cada gravação)
 
 import { chromium } from "playwright-core";
-import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { readFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
+import { EDGE, abrir, clicar, criarGravador, digitar, espera, mover, rolar, rolarAte, sobrevoar } from "./gravacao.mjs";
 
-const LOCAL = process.env.SPECTRA_LOCAL || "http://localhost:8012";
-const SITE = process.env.SPECTRA_SITE || "https://spectra-jo6j.onrender.com";
-const EDGE = process.env.EDGE_PATH || "C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe";
 const SAIDA = path.resolve("public/captures/plataforma");
-const TMP = path.resolve("public/captures/_video");
-const VIEWPORT = { width: 1920, height: 1080 };
 const PARTES = process.argv.slice(2);
 const quer = (parte) => PARTES.length === 0 || PARTES.includes(parte);
-const espera = (ms) => new Promise((r) => setTimeout(r, ms));
-
-// Cursor desenhado (seta clara com contorno escuro) e um anel a cada clique.
-const CURSOR = `(() => {
-  if (window.__cursorDemo) return; window.__cursorDemo = true;
-  const criar = () => {
-    const c = document.createElement('div');
-    c.style.cssText = 'position:fixed;left:0;top:0;width:30px;height:30px;z-index:2147483647;pointer-events:none;transform:translate(-200px,-200px)';
-    c.innerHTML = '<svg width="30" height="30" viewBox="0 0 24 24"><path d="M5 2.5l14 9.2-6.3 1.3-3.4 6.4z" fill="#E7EEF0" stroke="#070B14" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-    document.documentElement.appendChild(c);
-    const st = document.createElement('style');
-    st.textContent = '@keyframes __clique{from{transform:scale(.3);opacity:.95}to{transform:scale(1.5);opacity:0}}';
-    document.documentElement.appendChild(st);
-    addEventListener('mousemove', (e) => { c.style.transform = 'translate(' + (e.clientX - 5) + 'px,' + (e.clientY - 3) + 'px)'; }, true);
-    addEventListener('mousedown', (e) => {
-      const r = document.createElement('div');
-      r.style.cssText = 'position:fixed;left:' + (e.clientX - 20) + 'px;top:' + (e.clientY - 20) + 'px;width:40px;height:40px;border-radius:50%;border:2px solid #3FB6BB;z-index:2147483646;pointer-events:none;animation:__clique .55s ease-out forwards';
-      document.documentElement.appendChild(r); setTimeout(() => r.remove(), 600);
-    }, true);
-  };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', criar); else criar();
-})();`;
-
-// ── movimentos naturais ─────────────────────────────────────────────────────
-async function mover(p, x, y, passos) {
-  const { x: x0, y: y0 } = p.__pos;
-  const n = passos ?? Math.max(14, Math.min(42, Math.round(Math.hypot(x - x0, y - y0) / 24)));
-  for (let i = 1; i <= n; i++) {
-    const t = i / n;
-    const e = t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2;
-    await p.mouse.move(x0 + (x - x0) * e, y0 + (y - y0) * e);
-    await espera(11);
-  }
-  p.__pos = { x, y };
-}
-const alvo = (p, a) => (typeof a === "string" ? p.locator(a).first() : a);
-async function centro(p, a, tentativa = 0) {
-  const l = alvo(p, a);
-  await l.waitFor({ state: "visible", timeout: 30000 });
-  const b = await l.boundingBox();
-  // Fora da tela: rola uma vez só. Elementos fixos no topo (sino, tema) ficam como estão.
-  if (tentativa === 0 && (b.y < 0 || b.y + b.height > VIEWPORT.height)) {
-    await l.scrollIntoViewIfNeeded();
-    await espera(400);
-    return centro(p, a, 1);
-  }
-  return { x: b.x + b.width / 2, y: b.y + b.height / 2 };
-}
-async function clicar(p, a, pausa = 320) {
-  const { x, y } = await centro(p, a);
-  await mover(p, x, y);
-  await espera(pausa);
-  await p.mouse.down();
-  await espera(70);
-  await p.mouse.up();
-  await espera(280);
-}
-async function sobrevoar(p, a, pausa = 300) {
-  const { x, y } = await centro(p, a);
-  await mover(p, x, y);
-  await espera(pausa);
-}
-/** Rola com a roda do mouse, em passos pequenos (rolagem suave). */
-async function rolar(p, total, ms = 1600) {
-  const passos = Math.max(12, Math.round(ms / 18));
-  for (let i = 0; i < passos; i++) {
-    await p.mouse.wheel(0, total / passos);
-    await espera(18);
-  }
-}
-/** Rola até que o topo do elemento fique a `fracao` da altura da tela. */
-async function rolarAte(p, a, fracao = 0.25, ms = 1800) {
-  const l = alvo(p, a);
-  await l.waitFor({ state: "attached", timeout: 30000 });
-  const topo = await l.evaluate((el) => el.getBoundingClientRect().top);
-  await rolar(p, topo - VIEWPORT.height * fracao, ms);
-  await espera(250);
-}
-async function digitar(p, texto, atraso = 45) {
-  await p.keyboard.type(texto, { delay: atraso });
-}
-
-// ── gravação ─────────────────────────────────────────────────────────────────
-let marcas = {};
-async function gravar(navegador, conta, nome, acao, opcoes = {}) {
-  await rm(TMP, { recursive: true, force: true });
-  const ctx = await navegador.newContext({
-    viewport: VIEWPORT,
-    deviceScaleFactor: 1,
-    colorScheme: "dark",
-    storageState: path.resolve(".sessoes", `${conta}.json`),
-    recordVideo: { dir: TMP, size: VIEWPORT },
-  });
-  await ctx.addInitScript(CURSOR);
-  if (opcoes.assistentePublicado) {
-    await ctx.route("**/api/assistente", async (rota) => {
-      const resposta = await fetch(`${SITE}/api/assistente`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: rota.request().postData(),
-      });
-      await rota.fulfill({ status: resposta.status, contentType: resposta.headers.get("content-type") || "text/plain", body: await resposta.text() });
-    });
-  }
-  const p = await ctx.newPage();
-  const t0 = Date.now();
-  const m = {};
-  const marca = (rotulo) => { m[rotulo] = Number(((Date.now() - t0) / 1000).toFixed(2)); };
-  p.__pos = { x: 1500, y: 620 };
-  try {
-    await acao(p, marca);
-    marca("fim");
-  } finally {
-    await ctx.close(); // o arquivo de vídeo só é finalizado aqui
-  }
-  const [arquivo] = await readdir(TMP);
-  await rename(path.join(TMP, arquivo), path.join(SAIDA, `${nome}.webm`));
-  await rm(TMP, { recursive: true, force: true });
-  marcas[nome] = m;
-  await writeFile(path.join(SAIDA, "marcas.json"), JSON.stringify(marcas, null, 2));
-  console.log("captura", nome, JSON.stringify(m));
-}
-
-async function abrir(p, rota, espera_ = 1200) {
-  await p.goto(`${LOCAL}${rota}`, { waitUntil: "networkidle", timeout: 120000 });
-  await espera(espera_);
-  await p.mouse.move(p.__pos.x, p.__pos.y); // o cursor aparece onde o mouse está
-}
 
 // ── partes ───────────────────────────────────────────────────────────────────
 const PARTES_CAPTURA = {
@@ -476,12 +343,11 @@ async function abrirJogo(p, nome, marca) {
 const CONTA = { admin: "equipe" };
 
 async function main() {
-  await mkdir(SAIDA, { recursive: true });
-  marcas = JSON.parse(await readFile(path.join(SAIDA, "marcas.json"), "utf8").catch(() => "{}"));
+  const { gravar } = await criarGravador(SAIDA);
   const navegador = await chromium.launch({ executablePath: EDGE, headless: true });
   for (const [nome, acao] of Object.entries(PARTES_CAPTURA)) {
     if (!quer(nome)) continue;
-    await gravar(navegador, CONTA[nome] || "lucas", nome, acao, { assistentePublicado: nome === "spec" });
+    await gravar(navegador, nome, acao, { conta: CONTA[nome] || "lucas", repassar: nome === "spec" ? ["/api/assistente"] : [] });
   }
   await navegador.close();
 }

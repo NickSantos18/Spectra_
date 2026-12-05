@@ -8,6 +8,9 @@ import { Card, POSTS_FEED } from "./reels/Card";
 import { REELS, linhaDoTempo } from "./reels/dados";
 import { Plataforma } from "./plataforma/Plataforma";
 import { LINHA as LINHA_PLATAFORMA } from "./plataforma/dados";
+import { Laudo } from "./laudo/Laudo";
+import { LINHA as LINHA_LAUDO } from "./laudo/dados";
+import { Completo, DURACAO_COMPLETO } from "./compositions/Completo";
 
 export const Raiz: React.FC = () => (
   <>
@@ -28,6 +31,10 @@ export const Raiz: React.FC = () => (
       width={LARGURA}
       height={ALTURA}
     />
+    {/* Vídeo 1 ajustado: narração, legenda e capturas do site atual (ver PROJECT-laudo.md). */}
+    <Composition id="Laudo" component={Laudo} durationInFrames={LINHA_LAUDO.total} fps={FPS} width={LARGURA} height={ALTURA} />
+    {/* Os dois vídeos emendados: o laudo e, em seguida, a plataforma. */}
+    <Composition id="Completo" component={Completo} durationInFrames={DURACAO_COMPLETO} fps={FPS} width={LARGURA} height={ALTURA} />
     {/* Avatar do assistente no site (frontend/static/mascote-spec*.png). */}
     <Composition id="mascote-avatar" component={Avatar} defaultProps={{ falando: false }} durationInFrames={1} fps={FPS} width={512} height={512} />
     <Composition id="mascote-avatar-falando" component={Avatar} defaultProps={{ falando: true }} durationInFrames={1} fps={FPS} width={512} height={512} />

@@ -1,0 +1,36 @@
+{
+  "inicio": {
+    "pronto": 12.41,
+    "cards": 24.83,
+    "fim": 28.34
+  },
+  "demo": {
+    "pronto": 6.18,
+    "digitou": 14.25,
+    "periciou": 16.39,
+    "laudo": 18.28,
+    "veredito": 23.15,
+    "checklist": 34.09,
+    "sinais": 49.6,
+    "fim": 54.11
+  },
+  "github": {
+    "pronto": 5.11,
+    "digitou": 8.85,
+    "periciou": 10.56,
+    "laudo": 14.99,
+    "veredito": 20.07,
+    "cadeia": 32.04,
+    "visita": 47.43,
+    "fim": 52.27
+  },
+  "wicar": {
+    "pronto": 4.33,
+    "digitou": 8.36,
+    "periciou": 10.04,
+    "laudo": 11.44,
+    "veredito": 16.56,
+    "evidencias": 28.79,
+    "fim": 32.29
+  }
+}

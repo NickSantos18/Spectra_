@@ -1,29 +1,32 @@
-// Trilha do vídeo 2 (Além do laudo), gerada por síntese: sem direitos de terceiros.
-// Mais luminosa que a do vídeo 1: dó maior (C – G – Am – F), 92 bpm, pad, baixo,
-// arpejo discreto e uma pulsação leve (bumbo macio e chimbal bem baixo) que entra
-// depois da abertura. Duração = a do vídeo (linha do tempo da narração).
+// Trilhas dos vídeos narrados, geradas por síntese: sem direitos de terceiros.
+// Pad, baixo, arpejo discreto e uma pulsação leve (bumbo macio e chimbal bem baixo)
+// que entra depois da abertura. Duração = a do vídeo (linha do tempo da narração).
+//  * plataforma (vídeo 2): dó maior (C – G – Am – F), 92 bpm, mais luminosa;
+//  * laudo (vídeo 1 ajustado): lá menor (Am – F – C – G), 84 bpm, mais séria.
+//    Lá menor é a relativa de dó maior: na junção dos dois vídeos, uma trilha
+//    passa para a outra sem choque.
 //
-//   node scripts/render/musica-plataforma.mjs  →  public/plataforma/trilha.wav
+//   node scripts/render/musica-plataforma.mjs [plataforma|laudo]  →  public/<video>/trilha.wav
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { FPS, linhaDoTempo } from "../../src/plataforma/linha.mjs";
 
-const tempos = JSON.parse(await readFile("public/plataforma/tempos.json", "utf8"));
+const VIDEO = process.argv[2] || "plataforma";
+const tempos = JSON.parse(await readFile(`public/${VIDEO}/tempos.json`, "utf8"));
 const DURACAO = linhaDoTempo(tempos).total / FPS + 1;
 const TAXA = 44100;
 const N = Math.floor(TAXA * DURACAO);
-const BPM = 92;
+const BPM = VIDEO === "laudo" ? 84 : 92;
 const BATIDA = 60 / BPM;
 const COMPASSO = BATIDA * 8;
 
 const hz = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
-const ACORDES = [
-  [48, 55, 60, 64, 67], // C
-  [43, 50, 55, 59, 62], // G
-  [45, 52, 57, 60, 64], // Am
-  [41, 48, 53, 57, 60], // F
-];
+const C = [48, 55, 60, 64, 67];
+const G = [43, 50, 55, 59, 62];
+const Am = [45, 52, 57, 60, 64];
+const F = [41, 48, 53, 57, 60];
+const ACORDES = VIDEO === "laudo" ? [Am, F, C, G] : [C, G, Am, F];
 
 const esquerda = new Float32Array(N);
 const direita = new Float32Array(N);
@@ -123,7 +126,7 @@ for (let i = 0; i < N; i++) {
   dados.writeInt16LE(Math.round(Math.max(-1, Math.min(1, esquerda[i] * ganho)) * 32767), 44 + i * 4);
   dados.writeInt16LE(Math.round(Math.max(-1, Math.min(1, direita[i] * ganho)) * 32767), 46 + i * 4);
 }
-const destino = path.resolve("public/plataforma/trilha.wav");
+const destino = path.resolve(`public/${VIDEO}/trilha.wav`);
 await mkdir(path.dirname(destino), { recursive: true });
 await writeFile(destino, dados);
-console.log(`trilha.wav: ${DURACAO.toFixed(1)} s, ${TAXA} Hz, estéreo, ${BPM} bpm`);
+console.log(`${VIDEO}/trilha.wav: ${DURACAO.toFixed(1)} s, ${TAXA} Hz, estéreo, ${BPM} bpm`);

@@ -1,0 +1,1592 @@
+{
+ "cenas": [
+  {
+   "id": "intro",
+   "min": 6,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Spectra. Descubra o golpe antes do clique.",
+     "arquivo": "laudo/voz/intro-01.mp3",
+     "duracao": 4.056,
+     "palavras": [
+      {
+       "texto": "Spectra.",
+       "inicio": 0.096,
+       "fim": 0.629
+      },
+      {
+       "texto": "Descubra",
+       "inicio": 1.424,
+       "fim": 1.944
+      },
+      {
+       "texto": "o",
+       "inicio": 1.956,
+       "fim": 1.979
+      },
+      {
+       "texto": "golpe",
+       "inicio": 1.991,
+       "fim": 2.361
+      },
+      {
+       "texto": "antes",
+       "inicio": 2.373,
+       "fim": 2.697
+      },
+      {
+       "texto": "do",
+       "inicio": 2.708,
+       "fim": 2.824
+      },
+      {
+       "texto": "clique.",
+       "inicio": 2.836,
+       "fim": 3.252
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "problema",
+   "min": 10,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Todo dia chegam mensagens assim: uma encomenda retida, um cadastro que vai expirar, um prêmio para resgatar. Um clique basta. E o cadeado do navegador não prova que o site é honesto.",
+     "arquivo": "laudo/voz/problema-01.mp3",
+     "duracao": 12.576,
+     "palavras": [
+      {
+       "texto": "Todo",
+       "inicio": 0.096,
+       "fim": 0.374
+      },
+      {
+       "texto": "dia",
+       "inicio": 0.386,
+       "fim": 0.571
+      },
+      {
+       "texto": "chegam",
+       "inicio": 0.582,
+       "fim": 0.872
+      },
+      {
+       "texto": "mensagens",
+       "inicio": 0.883,
+       "fim": 1.404
+      },
+      {
+       "texto": "assim:",
+       "inicio": 1.416,
+       "fim": 1.832
+      },
+      {
+       "texto": "uma",
+       "inicio": 2.133,
+       "fim": 2.272
+      },
+      {
+       "texto": "encomenda",
+       "inicio": 2.284,
+       "fim": 2.724
+      },
+      {
+       "texto": "retida,",
+       "inicio": 2.735,
+       "fim": 3.21
+      },
+      {
+       "texto": "um",
+       "inicio": 3.487,
+       "fim": 3.603
+      },
+      {
+       "texto": "cadastro",
+       "inicio": 3.615,
+       "fim": 4.101
+      },
+      {
+       "texto": "que",
+       "inicio": 4.112,
+       "fim": 4.194
+      },
+      {
+       "texto": "vai",
+       "inicio": 4.205,
+       "fim": 4.309
+      },
+      {
+       "texto": "expirar,",
+       "inicio": 4.321,
+       "fim": 4.726
+      },
+      {
+       "texto": "um",
+       "inicio": 4.992,
+       "fim": 5.108
+      },
+      {
+       "texto": "prêmio",
+       "inicio": 5.119,
+       "fim": 5.467
+      },
+      {
+       "texto": "para",
+       "inicio": 5.478,
+       "fim": 5.652
+      },
+      {
+       "texto": "resgatar.",
+       "inicio": 5.663,
+       "fim": 6.126
+      },
+      {
+       "texto": "Um",
+       "inicio": 6.921,
+       "fim": 7.106
+      },
+      {
+       "texto": "clique",
+       "inicio": 7.118,
+       "fim": 7.465
+      },
+      {
+       "texto": "basta.",
+       "inicio": 7.477,
+       "fim": 7.893
+      },
+      {
+       "texto": "E",
+       "inicio": 8.692,
+       "fim": 8.808
+      },
+      {
+       "texto": "o",
+       "inicio": 8.819,
+       "fim": 8.866
+      },
+      {
+       "texto": "cadeado",
+       "inicio": 8.877,
+       "fim": 9.387
+      },
+      {
+       "texto": "do",
+       "inicio": 9.398,
+       "fim": 9.491
+      },
+      {
+       "texto": "navegador",
+       "inicio": 9.502,
+       "fim": 10.058
+      },
+      {
+       "texto": "não",
+       "inicio": 10.069,
+       "fim": 10.255
+      },
+      {
+       "texto": "prova",
+       "inicio": 10.266,
+       "fim": 10.648
+      },
+      {
+       "texto": "que",
+       "inicio": 10.66,
+       "fim": 10.764
+      },
+      {
+       "texto": "o",
+       "inicio": 10.775,
+       "fim": 10.833
+      },
+      {
+       "texto": "site",
+       "inicio": 10.845,
+       "fim": 11.238
+      },
+      {
+       "texto": "é",
+       "inicio": 11.25,
+       "fim": 11.285
+      },
+      {
+       "texto": "honesto.",
+       "inicio": 11.296,
+       "fim": 11.771
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solucao",
+   "min": 9,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "O Spectra resolve isso de um jeito simples: você cola o link suspeito e recebe um laudo, com nota de zero a cem, explicado em português.",
+     "arquivo": "laudo/voz/solucao-01.mp3",
+     "duracao": 8.448,
+     "palavras": [
+      {
+       "texto": "O",
+       "inicio": 0.096,
+       "fim": 0.189
+      },
+      {
+       "texto": "Spectra",
+       "inicio": 0.2,
+       "fim": 0.571
+      },
+      {
+       "texto": "resolve",
+       "inicio": 0.582,
+       "fim": 1.069
+      },
+      {
+       "texto": "isso",
+       "inicio": 1.08,
+       "fim": 1.3
+      },
+      {
+       "texto": "de",
+       "inicio": 1.312,
+       "fim": 1.381
+      },
+      {
+       "texto": "um",
+       "inicio": 1.393,
+       "fim": 1.474
+      },
+      {
+       "texto": "jeito",
+       "inicio": 1.485,
+       "fim": 1.763
+      },
+      {
+       "texto": "simples:",
+       "inicio": 1.775,
+       "fim": 2.295
+      },
+      {
+       "texto": "você",
+       "inicio": 2.538,
+       "fim": 2.816
+      },
+      {
+       "texto": "cola",
+       "inicio": 2.828,
+       "fim": 3.071
+      },
+      {
+       "texto": "o",
+       "inicio": 3.082,
+       "fim": 3.106
+      },
+      {
+       "texto": "link",
+       "inicio": 3.117,
+       "fim": 3.383
+      },
+      {
+       "texto": "suspeito",
+       "inicio": 3.395,
+       "fim": 3.881
+      },
+      {
+       "texto": "e",
+       "inicio": 3.893,
+       "fim": 3.916
+      },
+      {
+       "texto": "recebe",
+       "inicio": 3.927,
+       "fim": 4.263
+      },
+      {
+       "texto": "um",
+       "inicio": 4.275,
+       "fim": 4.367
+      },
+      {
+       "texto": "laudo,",
+       "inicio": 4.379,
+       "fim": 4.68
+      },
+      {
+       "texto": "com",
+       "inicio": 4.934,
+       "fim": 5.131
+      },
+      {
+       "texto": "nota",
+       "inicio": 5.143,
+       "fim": 5.432
+      },
+      {
+       "texto": "de",
+       "inicio": 5.444,
+       "fim": 5.548
+      },
+      {
+       "texto": "zero",
+       "inicio": 5.559,
+       "fim": 5.825
+      },
+      {
+       "texto": "a",
+       "inicio": 5.837,
+       "fim": 5.872
+      },
+      {
+       "texto": "cem,",
+       "inicio": 5.883,
+       "fim": 6.173
+      },
+      {
+       "texto": "explicado",
+       "inicio": 6.416,
+       "fim": 6.902
+      },
+      {
+       "texto": "em",
+       "inicio": 6.913,
+       "fim": 6.994
+      },
+      {
+       "texto": "português.",
+       "inicio": 7.006,
+       "fim": 7.643
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "demonstracao",
+   "min": 14,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Veja na prática. Este link parece do Itaú, mas o destino real está escondido depois do arroba.",
+     "arquivo": "laudo/voz/demonstracao-01.mp3",
+     "duracao": 7.128,
+     "palavras": [
+      {
+       "texto": "Veja",
+       "inicio": 0.096,
+       "fim": 0.432
+      },
+      {
+       "texto": "na",
+       "inicio": 0.444,
+       "fim": 0.571
+      },
+      {
+       "texto": "prática.",
+       "inicio": 0.582,
+       "fim": 1.057
+      },
+      {
+       "texto": "Este",
+       "inicio": 1.852,
+       "fim": 2.13
+      },
+      {
+       "texto": "link",
+       "inicio": 2.141,
+       "fim": 2.454
+      },
+      {
+       "texto": "parece",
+       "inicio": 2.465,
+       "fim": 2.847
+      },
+      {
+       "texto": "do",
+       "inicio": 2.859,
+       "fim": 2.963
+      },
+      {
+       "texto": "Itaú,",
+       "inicio": 2.975,
+       "fim": 3.38
+      },
+      {
+       "texto": "mas",
+       "inicio": 3.669,
+       "fim": 3.808
+      },
+      {
+       "texto": "o",
+       "inicio": 3.819,
+       "fim": 3.912
+      },
+      {
+       "texto": "destino",
+       "inicio": 3.924,
+       "fim": 4.306
+      },
+      {
+       "texto": "real",
+       "inicio": 4.317,
+       "fim": 4.699
+      },
+      {
+       "texto": "está",
+       "inicio": 4.711,
+       "fim": 4.896
+      },
+      {
+       "texto": "escondido",
+       "inicio": 4.907,
+       "fim": 5.405
+      },
+      {
+       "texto": "depois",
+       "inicio": 5.417,
+       "fim": 5.764
+      },
+      {
+       "texto": "do",
+       "inicio": 5.775,
+       "fim": 5.891
+      },
+      {
+       "texto": "arroba.",
+       "inicio": 5.903,
+       "fim": 6.319
+      }
+     ]
+    },
+    {
+     "voz": "narrador",
+     "texto": "Colamos no Spectra, clicamos em Periciar e, em segundos, vem o veredito: sinais críticos, nota cem de cem. E cada critério vem explicado.",
+     "arquivo": "laudo/voz/demonstracao-02.mp3",
+     "duracao": 10.056,
+     "palavras": [
+      {
+       "texto": "Colamos",
+       "inicio": 0.096,
+       "fim": 0.559
+      },
+      {
+       "texto": "no",
+       "inicio": 0.571,
+       "fim": 0.652
+      },
+      {
+       "texto": "Spectra,",
+       "inicio": 0.663,
+       "fim": 1.138
+      },
+      {
+       "texto": "clicamos",
+       "inicio": 1.346,
+       "fim": 1.775
+      },
+      {
+       "texto": "em",
+       "inicio": 1.786,
+       "fim": 1.937
+      },
+      {
+       "texto": "Periciar",
+       "inicio": 1.948,
+       "fim": 2.446
+      },
+      {
+       "texto": "e,",
+       "inicio": 2.457,
+       "fim": 2.538
+      },
+      {
+       "texto": "em",
+       "inicio": 2.7,
+       "fim": 2.793
+      },
+      {
+       "texto": "segundos,",
+       "inicio": 2.805,
+       "fim": 3.36
+      },
+      {
+       "texto": "vem",
+       "inicio": 3.545,
+       "fim": 3.777
+      },
+      {
+       "texto": "o",
+       "inicio": 3.788,
+       "fim": 3.835
+      },
+      {
+       "texto": "veredito:",
+       "inicio": 3.846,
+       "fim": 4.321
+      },
+      {
+       "texto": "sinais",
+       "inicio": 4.657,
+       "fim": 5.062
+      },
+      {
+       "texto": "críticos,",
+       "inicio": 5.073,
+       "fim": 5.617
+      },
+      {
+       "texto": "nota",
+       "inicio": 5.791,
+       "fim": 6.15
+      },
+      {
+       "texto": "cem",
+       "inicio": 6.161,
+       "fim": 6.404
+      },
+      {
+       "texto": "de",
+       "inicio": 6.416,
+       "fim": 6.532
+      },
+      {
+       "texto": "cem.",
+       "inicio": 6.543,
+       "fim": 6.821
+      },
+      {
+       "texto": "E",
+       "inicio": 7.616,
+       "fim": 7.732
+      },
+      {
+       "texto": "cada",
+       "inicio": 7.743,
+       "fim": 7.998
+      },
+      {
+       "texto": "critério",
+       "inicio": 8.009,
+       "fim": 8.461
+      },
+      {
+       "texto": "vem",
+       "inicio": 8.472,
+       "fim": 8.646
+      },
+      {
+       "texto": "explicado.",
+       "inicio": 8.657,
+       "fim": 9.236
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "camadas",
+   "min": 12,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Por trás do laudo, cada link passa por cinco camadas: a sintaxe do endereço, o certificado de segurança, a reputação em listas públicas, como VirusTotal, PhishTank e URLhaus, o registro do domínio e o DNS, e uma visita controlada à página.",
+     "arquivo": "laudo/voz/camadas-01.mp3",
+     "duracao": 15.984,
+     "palavras": [
+      {
+       "texto": "Por",
+       "inicio": 0.096,
+       "fim": 0.258
+      },
+      {
+       "texto": "trás",
+       "inicio": 0.27,
+       "fim": 0.536
+      },
+      {
+       "texto": "do",
+       "inicio": 0.548,
+       "fim": 0.663
+      },
+      {
+       "texto": "laudo,",
+       "inicio": 0.675,
+       "fim": 1.011
+      },
+      {
+       "texto": "cada",
+       "inicio": 1.254,
+       "fim": 1.497
+      },
+      {
+       "texto": "link",
+       "inicio": 1.508,
+       "fim": 1.821
+      },
+      {
+       "texto": "passa",
+       "inicio": 1.832,
+       "fim": 2.099
+      },
+      {
+       "texto": "por",
+       "inicio": 2.11,
+       "fim": 2.261
+      },
+      {
+       "texto": "cinco",
+       "inicio": 2.272,
+       "fim": 2.562
+      },
+      {
+       "texto": "camadas:",
+       "inicio": 2.573,
+       "fim": 3.106
+      },
+      {
+       "texto": "a",
+       "inicio": 3.36,
+       "fim": 3.418
+      },
+      {
+       "texto": "sintaxe",
+       "inicio": 3.43,
+       "fim": 4.02
+      },
+      {
+       "texto": "do",
+       "inicio": 4.032,
+       "fim": 4.113
+      },
+      {
+       "texto": "endereço,",
+       "inicio": 4.124,
+       "fim": 4.587
+      },
+      {
+       "texto": "o",
+       "inicio": 4.865,
+       "fim": 4.934
+      },
+      {
+       "texto": "certificado",
+       "inicio": 4.946,
+       "fim": 5.64
+      },
+      {
+       "texto": "de",
+       "inicio": 5.652,
+       "fim": 5.733
+      },
+      {
+       "texto": "segurança,",
+       "inicio": 5.744,
+       "fim": 6.3
+      },
+      {
+       "texto": "a",
+       "inicio": 6.532,
+       "fim": 6.578
+      },
+      {
+       "texto": "reputação",
+       "inicio": 6.589,
+       "fim": 7.191
+      },
+      {
+       "texto": "em",
+       "inicio": 7.203,
+       "fim": 7.249
+      },
+      {
+       "texto": "listas",
+       "inicio": 7.261,
+       "fim": 7.608
+      },
+      {
+       "texto": "públicas,",
+       "inicio": 7.619,
+       "fim": 8.163
+      },
+      {
+       "texto": "como",
+       "inicio": 8.395,
+       "fim": 8.65
+      },
+      {
+       "texto": "VirusTotal,",
+       "inicio": 8.661,
+       "fim": 9.332
+      },
+      {
+       "texto": "PhishTank",
+       "inicio": 9.599,
+       "fim": 10.05
+      },
+      {
+       "texto": "e",
+       "inicio": 10.062,
+       "fim": 10.119
+      },
+      {
+       "texto": "URLhaus,",
+       "inicio": 10.131,
+       "fim": 10.872
+      },
+      {
+       "texto": "o",
+       "inicio": 11.184,
+       "fim": 11.265
+      },
+      {
+       "texto": "registro",
+       "inicio": 11.277,
+       "fim": 11.786
+      },
+      {
+       "texto": "do",
+       "inicio": 11.798,
+       "fim": 11.867
+      },
+      {
+       "texto": "domínio",
+       "inicio": 11.879,
+       "fim": 12.272
+      },
+      {
+       "texto": "e",
+       "inicio": 12.284,
+       "fim": 12.342
+      },
+      {
+       "texto": "o",
+       "inicio": 12.353,
+       "fim": 12.411
+      },
+      {
+       "texto": "DNS,",
+       "inicio": 12.423,
+       "fim": 13.106
+      },
+      {
+       "texto": "e",
+       "inicio": 13.406,
+       "fim": 13.499
+      },
+      {
+       "texto": "uma",
+       "inicio": 13.511,
+       "fim": 13.673
+      },
+      {
+       "texto": "visita",
+       "inicio": 13.684,
+       "fim": 14.078
+      },
+      {
+       "texto": "controlada",
+       "inicio": 14.089,
+       "fim": 14.622
+      },
+      {
+       "texto": "à",
+       "inicio": 14.633,
+       "fim": 14.668
+      },
+      {
+       "texto": "página.",
+       "inicio": 14.68,
+       "fim": 15.166
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nota",
+   "min": 11,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "A nota é uma soma que você confere à mão: cada sinal tem um peso fixo. Neste link, cinco sinais somam cento e trinta e seis pontos. Como a nota vai até cem, o nível é crítico.",
+     "arquivo": "laudo/voz/nota-01.mp3",
+     "duracao": 12.192,
+     "palavras": [
+      {
+       "texto": "A",
+       "inicio": 0.096,
+       "fim": 0.189
+      },
+      {
+       "texto": "nota",
+       "inicio": 0.2,
+       "fim": 0.536
+      },
+      {
+       "texto": "é",
+       "inicio": 0.548,
+       "fim": 0.582
+      },
+      {
+       "texto": "uma",
+       "inicio": 0.594,
+       "fim": 0.733
+      },
+      {
+       "texto": "soma",
+       "inicio": 0.744,
+       "fim": 1.057
+      },
+      {
+       "texto": "que",
+       "inicio": 1.069,
+       "fim": 1.149
+      },
+      {
+       "texto": "você",
+       "inicio": 1.161,
+       "fim": 1.381
+      },
+      {
+       "texto": "confere",
+       "inicio": 1.393,
+       "fim": 1.832
+      },
+      {
+       "texto": "à",
+       "inicio": 1.844,
+       "fim": 1.89
+      },
+      {
+       "texto": "mão:",
+       "inicio": 1.902,
+       "fim": 2.18
+      },
+      {
+       "texto": "cada",
+       "inicio": 2.457,
+       "fim": 2.666
+      },
+      {
+       "texto": "sinal",
+       "inicio": 2.677,
+       "fim": 3.025
+      },
+      {
+       "texto": "tem",
+       "inicio": 3.036,
+       "fim": 3.21
+      },
+      {
+       "texto": "um",
+       "inicio": 3.221,
+       "fim": 3.337
+      },
+      {
+       "texto": "peso",
+       "inicio": 3.349,
+       "fim": 3.615
+      },
+      {
+       "texto": "fixo.",
+       "inicio": 3.626,
+       "fim": 4.066
+      },
+      {
+       "texto": "Neste",
+       "inicio": 4.861,
+       "fim": 5.255
+      },
+      {
+       "texto": "link,",
+       "inicio": 5.266,
+       "fim": 5.567
+      },
+      {
+       "texto": "cinco",
+       "inicio": 5.775,
+       "fim": 6.134
+      },
+      {
+       "texto": "sinais",
+       "inicio": 6.146,
+       "fim": 6.516
+      },
+      {
+       "texto": "somam",
+       "inicio": 6.528,
+       "fim": 6.771
+      },
+      {
+       "texto": "cento",
+       "inicio": 6.782,
+       "fim": 7.118
+      },
+      {
+       "texto": "e",
+       "inicio": 7.13,
+       "fim": 7.164
+      },
+      {
+       "texto": "trinta",
+       "inicio": 7.176,
+       "fim": 7.384
+      },
+      {
+       "texto": "e",
+       "inicio": 7.396,
+       "fim": 7.419
+      },
+      {
+       "texto": "seis",
+       "inicio": 7.431,
+       "fim": 7.674
+      },
+      {
+       "texto": "pontos.",
+       "inicio": 7.685,
+       "fim": 8.16
+      },
+      {
+       "texto": "Como",
+       "inicio": 8.958,
+       "fim": 9.201
+      },
+      {
+       "texto": "a",
+       "inicio": 9.213,
+       "fim": 9.236
+      },
+      {
+       "texto": "nota",
+       "inicio": 9.248,
+       "fim": 9.537
+      },
+      {
+       "texto": "vai",
+       "inicio": 9.549,
+       "fim": 9.688
+      },
+      {
+       "texto": "até",
+       "inicio": 9.699,
+       "fim": 9.896
+      },
+      {
+       "texto": "cem,",
+       "inicio": 9.907,
+       "fim": 10.197
+      },
+      {
+       "texto": "o",
+       "inicio": 10.428,
+       "fim": 10.463
+      },
+      {
+       "texto": "nível",
+       "inicio": 10.475,
+       "fim": 10.833
+      },
+      {
+       "texto": "é",
+       "inicio": 10.845,
+       "fim": 10.914
+      },
+      {
+       "texto": "crítico.",
+       "inicio": 10.926,
+       "fim": 11.389
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "visita",
+   "min": 10,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Na visita controlada, o Spectra abre a página no seu lugar, como um navegador anônimo: segue até seis redirecionamentos, lê cookies, cabeçalhos e formulários, e não executa nada.",
+     "arquivo": "laudo/voz/visita-01.mp3",
+     "duracao": 11.376,
+     "palavras": [
+      {
+       "texto": "Na",
+       "inicio": 0.096,
+       "fim": 0.258
+      },
+      {
+       "texto": "visita",
+       "inicio": 0.27,
+       "fim": 0.64
+      },
+      {
+       "texto": "controlada,",
+       "inicio": 0.652,
+       "fim": 1.196
+      },
+      {
+       "texto": "o",
+       "inicio": 1.462,
+       "fim": 1.52
+      },
+      {
+       "texto": "Spectra",
+       "inicio": 1.532,
+       "fim": 1.925
+      },
+      {
+       "texto": "abre",
+       "inicio": 1.937,
+       "fim": 2.191
+      },
+      {
+       "texto": "a",
+       "inicio": 2.203,
+       "fim": 2.272
+      },
+      {
+       "texto": "página",
+       "inicio": 2.284,
+       "fim": 2.654
+      },
+      {
+       "texto": "no",
+       "inicio": 2.666,
+       "fim": 2.758
+      },
+      {
+       "texto": "seu",
+       "inicio": 2.77,
+       "fim": 2.932
+      },
+      {
+       "texto": "lugar,",
+       "inicio": 2.943,
+       "fim": 3.302
+      },
+      {
+       "texto": "como",
+       "inicio": 3.568,
+       "fim": 3.731
+      },
+      {
+       "texto": "um",
+       "inicio": 3.742,
+       "fim": 3.788
+      },
+      {
+       "texto": "navegador",
+       "inicio": 3.8,
+       "fim": 4.286
+      },
+      {
+       "texto": "anônimo:",
+       "inicio": 4.298,
+       "fim": 4.703
+      },
+      {
+       "texto": "segue",
+       "inicio": 5.073,
+       "fim": 5.328
+      },
+      {
+       "texto": "até",
+       "inicio": 5.339,
+       "fim": 5.513
+      },
+      {
+       "texto": "seis",
+       "inicio": 5.525,
+       "fim": 5.837
+      },
+      {
+       "texto": "redirecionamentos,",
+       "inicio": 5.849,
+       "fim": 6.798
+      },
+      {
+       "texto": "lê",
+       "inicio": 6.948,
+       "fim": 7.18
+      },
+      {
+       "texto": "cookies,",
+       "inicio": 7.191,
+       "fim": 7.631
+      },
+      {
+       "texto": "cabeçalhos",
+       "inicio": 7.862,
+       "fim": 8.453
+      },
+      {
+       "texto": "e",
+       "inicio": 8.464,
+       "fim": 8.568
+      },
+      {
+       "texto": "formulários,",
+       "inicio": 8.58,
+       "fim": 9.251
+      },
+      {
+       "texto": "e",
+       "inicio": 9.471,
+       "fim": 9.541
+      },
+      {
+       "texto": "não",
+       "inicio": 9.552,
+       "fim": 9.784
+      },
+      {
+       "texto": "executa",
+       "inicio": 9.795,
+       "fim": 10.212
+      },
+      {
+       "texto": "nada.",
+       "inicio": 10.224,
+       "fim": 10.559
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "contraste",
+   "min": 9,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "E ele acusa o golpe, não o site honesto: a página de login do GitHub fica com zero, e uma página de teste de malware, já denunciada no VirusTotal, fica com cem.",
+     "arquivo": "laudo/voz/contraste-01.mp3",
+     "duracao": 10.44,
+     "palavras": [
+      {
+       "texto": "E",
+       "inicio": 0.096,
+       "fim": 0.212
+      },
+      {
+       "texto": "ele",
+       "inicio": 0.224,
+       "fim": 0.362
+      },
+      {
+       "texto": "acusa",
+       "inicio": 0.374,
+       "fim": 0.71
+      },
+      {
+       "texto": "o",
+       "inicio": 0.721,
+       "fim": 0.756
+      },
+      {
+       "texto": "golpe,",
+       "inicio": 0.768,
+       "fim": 1.138
+      },
+      {
+       "texto": "não",
+       "inicio": 1.369,
+       "fim": 1.589
+      },
+      {
+       "texto": "o",
+       "inicio": 1.601,
+       "fim": 1.636
+      },
+      {
+       "texto": "site",
+       "inicio": 1.647,
+       "fim": 1.983
+      },
+      {
+       "texto": "honesto:",
+       "inicio": 1.994,
+       "fim": 2.4
+      },
+      {
+       "texto": "a",
+       "inicio": 2.619,
+       "fim": 2.735
+      },
+      {
+       "texto": "página",
+       "inicio": 2.747,
+       "fim": 3.14
+      },
+      {
+       "texto": "de",
+       "inicio": 3.152,
+       "fim": 3.233
+      },
+      {
+       "texto": "login",
+       "inicio": 3.244,
+       "fim": 3.534
+      },
+      {
+       "texto": "do",
+       "inicio": 3.545,
+       "fim": 3.638
+      },
+      {
+       "texto": "GitHub",
+       "inicio": 3.65,
+       "fim": 4.147
+      },
+      {
+       "texto": "fica",
+       "inicio": 4.159,
+       "fim": 4.379
+      },
+      {
+       "texto": "com",
+       "inicio": 4.39,
+       "fim": 4.575
+      },
+      {
+       "texto": "zero,",
+       "inicio": 4.587,
+       "fim": 4.923
+      },
+      {
+       "texto": "e",
+       "inicio": 5.2,
+       "fim": 5.305
+      },
+      {
+       "texto": "uma",
+       "inicio": 5.316,
+       "fim": 5.525
+      },
+      {
+       "texto": "página",
+       "inicio": 5.536,
+       "fim": 5.907
+      },
+      {
+       "texto": "de",
+       "inicio": 5.918,
+       "fim": 6.057
+      },
+      {
+       "texto": "teste",
+       "inicio": 6.069,
+       "fim": 6.369
+      },
+      {
+       "texto": "de",
+       "inicio": 6.381,
+       "fim": 6.45
+      },
+      {
+       "texto": "malware,",
+       "inicio": 6.462,
+       "fim": 6.844
+      },
+      {
+       "texto": "já",
+       "inicio": 7.052,
+       "fim": 7.226
+      },
+      {
+       "texto": "denunciada",
+       "inicio": 7.237,
+       "fim": 7.874
+      },
+      {
+       "texto": "no",
+       "inicio": 7.886,
+       "fim": 7.978
+      },
+      {
+       "texto": "VirusTotal,",
+       "inicio": 7.99,
+       "fim": 8.65
+      },
+      {
+       "texto": "fica",
+       "inicio": 8.904,
+       "fim": 9.159
+      },
+      {
+       "texto": "com",
+       "inicio": 9.17,
+       "fim": 9.332
+      },
+      {
+       "texto": "cem.",
+       "inicio": 9.344,
+       "fim": 9.633
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "limites",
+   "min": 10,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Mas nenhum sinal não quer dizer seguro: um golpe criado hoje ainda não foi denunciado por ninguém. Por isso, o laudo mostra cada evidência e avisa quando a verificação foi limitada.",
+     "arquivo": "laudo/voz/limites-01.mp3",
+     "duracao": 11.088,
+     "palavras": [
+      {
+       "texto": "Mas",
+       "inicio": 0.096,
+       "fim": 0.339
+      },
+      {
+       "texto": "nenhum",
+       "inicio": 0.351,
+       "fim": 0.606
+      },
+      {
+       "texto": "sinal",
+       "inicio": 0.617,
+       "fim": 0.953
+      },
+      {
+       "texto": "não",
+       "inicio": 0.964,
+       "fim": 1.103
+      },
+      {
+       "texto": "quer",
+       "inicio": 1.115,
+       "fim": 1.3
+      },
+      {
+       "texto": "dizer",
+       "inicio": 1.312,
+       "fim": 1.578
+      },
+      {
+       "texto": "seguro:",
+       "inicio": 1.589,
+       "fim": 2.041
+      },
+      {
+       "texto": "um",
+       "inicio": 2.33,
+       "fim": 2.457
+      },
+      {
+       "texto": "golpe",
+       "inicio": 2.469,
+       "fim": 2.793
+      },
+      {
+       "texto": "criado",
+       "inicio": 2.805,
+       "fim": 3.244
+      },
+      {
+       "texto": "hoje",
+       "inicio": 3.256,
+       "fim": 3.522
+      },
+      {
+       "texto": "ainda",
+       "inicio": 3.534,
+       "fim": 3.742
+      },
+      {
+       "texto": "não",
+       "inicio": 3.754,
+       "fim": 3.962
+      },
+      {
+       "texto": "foi",
+       "inicio": 3.974,
+       "fim": 4.112
+      },
+      {
+       "texto": "denunciado",
+       "inicio": 4.124,
+       "fim": 4.772
+      },
+      {
+       "texto": "por",
+       "inicio": 4.784,
+       "fim": 4.923
+      },
+      {
+       "texto": "ninguém.",
+       "inicio": 4.934,
+       "fim": 5.316
+      },
+      {
+       "texto": "Por",
+       "inicio": 6.111,
+       "fim": 6.296
+      },
+      {
+       "texto": "isso,",
+       "inicio": 6.308,
+       "fim": 6.597
+      },
+      {
+       "texto": "o",
+       "inicio": 6.725,
+       "fim": 6.806
+      },
+      {
+       "texto": "laudo",
+       "inicio": 6.817,
+       "fim": 7.106
+      },
+      {
+       "texto": "mostra",
+       "inicio": 7.118,
+       "fim": 7.488
+      },
+      {
+       "texto": "cada",
+       "inicio": 7.5,
+       "fim": 7.674
+      },
+      {
+       "texto": "evidência",
+       "inicio": 7.685,
+       "fim": 8.183
+      },
+      {
+       "texto": "e",
+       "inicio": 8.194,
+       "fim": 8.229
+      },
+      {
+       "texto": "avisa",
+       "inicio": 8.241,
+       "fim": 8.646
+      },
+      {
+       "texto": "quando",
+       "inicio": 8.657,
+       "fim": 8.819
+      },
+      {
+       "texto": "a",
+       "inicio": 8.831,
+       "fim": 8.866
+      },
+      {
+       "texto": "verificação",
+       "inicio": 8.877,
+       "fim": 9.56
+      },
+      {
+       "texto": "foi",
+       "inicio": 9.572,
+       "fim": 9.711
+      },
+      {
+       "texto": "limitada.",
+       "inicio": 9.722,
+       "fim": 10.278
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fecho",
+   "min": 15,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Spectra. Cole o link, receba o laudo e descubra o golpe antes do clique.",
+     "arquivo": "laudo/voz/fecho-01.mp3",
+     "duracao": 5.568,
+     "palavras": [
+      {
+       "texto": "Spectra.",
+       "inicio": 0.096,
+       "fim": 0.629
+      },
+      {
+       "texto": "Cole",
+       "inicio": 1.424,
+       "fim": 1.69
+      },
+      {
+       "texto": "o",
+       "inicio": 1.701,
+       "fim": 1.725
+      },
+      {
+       "texto": "link,",
+       "inicio": 1.736,
+       "fim": 2.049
+      },
+      {
+       "texto": "receba",
+       "inicio": 2.234,
+       "fim": 2.616
+      },
+      {
+       "texto": "o",
+       "inicio": 2.627,
+       "fim": 2.65
+      },
+      {
+       "texto": "laudo",
+       "inicio": 2.662,
+       "fim": 2.975
+      },
+      {
+       "texto": "e",
+       "inicio": 2.986,
+       "fim": 3.009
+      },
+      {
+       "texto": "descubra",
+       "inicio": 3.021,
+       "fim": 3.449
+      },
+      {
+       "texto": "o",
+       "inicio": 3.461,
+       "fim": 3.484
+      },
+      {
+       "texto": "golpe",
+       "inicio": 3.495,
+       "fim": 3.877
+      },
+      {
+       "texto": "antes",
+       "inicio": 3.889,
+       "fim": 4.201
+      },
+      {
+       "texto": "do",
+       "inicio": 4.213,
+       "fim": 4.329
+      },
+      {
+       "texto": "clique.",
+       "inicio": 4.34,
+       "fim": 4.745
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

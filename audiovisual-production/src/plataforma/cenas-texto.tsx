@@ -9,7 +9,7 @@ const AMARELO = "#FFFC0E";
 const SALVIA = "#5B9986";
 
 /** Mola que começa num segundo (da cena), útil para sincronizar com a narração. */
-function useMolaNoSegundo(segundo: number, rigidez = 110): number {
+export function useMolaNoSegundo(segundo: number, rigidez = 110): number {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   return spring({ frame: frame - Math.round(segundo * fps), fps, config: { damping: 200, stiffness: rigidez } });
@@ -139,7 +139,6 @@ export const Encerramento: React.FC<{ duracao: number }> = ({ duracao }) => {
   // Revisão: a marca sai antes (0,4 s) e só depois os créditos entram, sem textos sobrepostos.
   const creditosEm = 8.4;
   const parte1 = interpolate(frame, [Math.round(creditosEm * fps), Math.round((creditosEm + 0.4) * fps)], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const creditos = useMolaNoSegundo(creditosEm + 0.45, 70);
   const saida = interpolate(frame, [duracao - 18, duracao], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ opacity: saida }}>
@@ -165,25 +164,34 @@ export const Encerramento: React.FC<{ duracao: number }> = ({ duracao }) => {
           {SITE}
         </div>
       </AbsoluteFill>
-      {/* créditos */}
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: creditos, transform: `translateY(${(1 - creditos) * 40}px)` }}>
-        <div style={{ fontFamily: MONO, fontSize: 22, letterSpacing: "0.28em", color: COR.primariaClara }}>TRABALHO DE CONCLUSÃO DE CURSO</div>
-        <div style={{ marginTop: 18, fontFamily: TITULO, fontWeight: 800, fontSize: 76, letterSpacing: "-0.03em", color: COR.texto }}>Equipe Spectra</div>
-        <div style={{ marginTop: 50, display: "grid", gridTemplateColumns: "repeat(2, 560px)", columnGap: 70, rowGap: 30 }}>
-          {EQUIPE.map(([nome, papel], i) => {
-            const e = spring({ frame: frame - Math.round((creditosEm + 0.7 + i * 0.12) * fps), fps, config: { damping: 200, stiffness: 120 } });
-            return (
-              <div key={nome} style={{ borderLeft: `3px solid ${i < 2 ? AMARELO : COR.primaria}`, paddingLeft: 22, opacity: e, transform: `translateX(${(1 - e) * -16}px)` }}>
-                <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 36, color: COR.texto }}>{nome}</div>
-                <div style={{ marginTop: 4, fontFamily: MONO, fontSize: 20, letterSpacing: "0.16em", color: COR.texto3 }}>{papel.toUpperCase()}</div>
-              </div>
-            );
-          })}
-        </div>
-        <div style={{ marginTop: 56, fontFamily: CORPO, fontWeight: 400, fontSize: 30, color: COR.texto2 }}>
-          Agradecimento especial ao <span style={{ color: COR.texto, fontWeight: 500 }}>Prof. Raul</span>
-        </div>
-      </AbsoluteFill>
+      <Creditos em={creditosEm} />
+    </AbsoluteFill>
+  );
+};
+
+/** Créditos da equipe (os mesmos nos dois vídeos), entrando a partir de `em` segundos da cena. */
+export const Creditos: React.FC<{ em: number }> = ({ em }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const creditos = useMolaNoSegundo(em + 0.45, 70);
+  return (
+    <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", opacity: creditos, transform: `translateY(${(1 - creditos) * 40}px)` }}>
+      <div style={{ fontFamily: MONO, fontSize: 22, letterSpacing: "0.28em", color: COR.primariaClara }}>TRABALHO DE CONCLUSÃO DE CURSO</div>
+      <div style={{ marginTop: 18, fontFamily: TITULO, fontWeight: 800, fontSize: 76, letterSpacing: "-0.03em", color: COR.texto }}>Equipe Spectra</div>
+      <div style={{ marginTop: 50, display: "grid", gridTemplateColumns: "repeat(2, 560px)", columnGap: 70, rowGap: 30 }}>
+        {EQUIPE.map(([nome, papel], i) => {
+          const e = spring({ frame: frame - Math.round((em + 0.7 + i * 0.12) * fps), fps, config: { damping: 200, stiffness: 120 } });
+          return (
+            <div key={nome} style={{ borderLeft: `3px solid ${i < 2 ? AMARELO : COR.primaria}`, paddingLeft: 22, opacity: e, transform: `translateX(${(1 - e) * -16}px)` }}>
+              <div style={{ fontFamily: TITULO, fontWeight: 700, fontSize: 36, color: COR.texto }}>{nome}</div>
+              <div style={{ marginTop: 4, fontFamily: MONO, fontSize: 20, letterSpacing: "0.16em", color: COR.texto3 }}>{papel.toUpperCase()}</div>
+            </div>
+          );
+        })}
+      </div>
+      <div style={{ marginTop: 56, fontFamily: CORPO, fontWeight: 400, fontSize: 30, color: COR.texto2 }}>
+        Agradecimento especial ao <span style={{ color: COR.texto, fontWeight: 500 }}>Prof. Raul</span>
+      </div>
     </AbsoluteFill>
   );
 };

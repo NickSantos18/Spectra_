@@ -4,3 +4,5 @@ public/captures/_video/
 .sessoes/
 public/captures/plataforma/*.webm
 public/plataforma/trilha.wav
+public/captures/laudo/*.webm
+public/laudo/trilha.wav

@@ -14,7 +14,14 @@
     "vozes-plataforma": "python scripts/render/vozes-plataforma.py",
     "musica-plataforma": "node scripts/render/musica-plataforma.mjs",
     "renderizar-plataforma": "remotion render src/index.ts Plataforma output/spectra-alem-do-laudo.mp4 --codec=h264 --audio-codec=aac --crf=18 --concurrency=4 --browser-executable=\"C:/Users/ferna/ferramentas/headless/chrome-headless-shell-win64/chrome-headless-shell.exe\"",
-    "quadros-plataforma": "node scripts/validation/quadros-plataforma.mjs"
+    "quadros-plataforma": "node scripts/validation/quadros-plataforma.mjs",
+    "capturar-laudo": "node scripts/capture/capturar-laudo.mjs",
+    "vozes-laudo": "python scripts/render/vozes-plataforma.py laudo",
+    "musica-laudo": "node scripts/render/musica-plataforma.mjs laudo",
+    "renderizar-laudo": "remotion render src/index.ts Laudo output/spectra-apresentacao-narrada.mp4 --codec=h264 --audio-codec=aac --crf=18 --concurrency=4 --browser-executable=\"C:/Users/ferna/ferramentas/headless/chrome-headless-shell-win64/chrome-headless-shell.exe\"",
+    "renderizar-completo": "remotion render src/index.ts Completo output/spectra-completo.mp4 --codec=h264 --audio-codec=aac --crf=18 --concurrency=4 --browser-executable=\"C:/Users/ferna/ferramentas/headless/chrome-headless-shell-win64/chrome-headless-shell.exe\"",
+    "quadros-laudo": "node scripts/validation/quadros-plataforma.mjs output/spectra-apresentacao-narrada.mp4 laudo",
+    "quadros-completo": "node scripts/validation/quadros-plataforma.mjs output/spectra-completo.mp4 completo"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",

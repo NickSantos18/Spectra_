@@ -1,9 +1,9 @@
-// Revisão técnica do vídeo 2 (Além do laudo):
+// Revisão técnica dos vídeos narrados (2: plataforma · 1 ajustado: laudo · os dois emendados: completo):
 //  1. confere resolução, FPS, codecs e duração com o ffprobe do Remotion;
 //  2. mede o volume (pico e média) da trilha final;
 //  3. extrai quadros de cada cena (começo, meio e fim) para inspeção visual.
 //
-//   node scripts/validation/quadros-plataforma.mjs [arquivo.mp4]
+//   node scripts/validation/quadros-plataforma.mjs [arquivo.mp4] [plataforma|laudo|completo]
 
 import { execFileSync, spawnSync } from "node:child_process";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
@@ -11,7 +11,8 @@ import path from "node:path";
 import { ALTURA, FPS, LARGURA, intervalosDeVoz, linhaDoTempo } from "../../src/plataforma/linha.mjs";
 
 const arquivo = process.argv[2] || "output/spectra-alem-do-laudo.mp4";
-const destino = "output/revisao-plataforma";
+const video_ = process.argv[3] || "plataforma";
+const destino = `output/revisao-${video_}`;
 mkdirSync(destino, { recursive: true });
 
 const pasta = path.resolve("node_modules/@remotion");
@@ -19,7 +20,18 @@ const compositor = readdirSync(pasta).find((n) => n.startsWith("compositor-"));
 const ffprobe = path.join(pasta, compositor, "ffprobe.exe");
 const ffmpeg = path.join(pasta, compositor, "ffmpeg.exe");
 
-const linha = linhaDoTempo(JSON.parse(readFileSync("public/plataforma/tempos.json", "utf8")));
+const linhaDe = (nome) => linhaDoTempo(JSON.parse(readFileSync(`public/${nome}/tempos.json`, "utf8")));
+/** No completo: o laudo sem o fecho e, a partir de onde o fecho começaria, a plataforma inteira. */
+function linhaCompleta() {
+  const laudo = linhaDe("laudo");
+  const plataforma = linhaDe("plataforma");
+  const emenda = laudo.cenas.find((c) => c.id === "fecho").inicioQuadro;
+  return {
+    cenas: [...laudo.cenas.filter((c) => c.id !== "fecho"), ...plataforma.cenas.map((c) => ({ ...c, inicioQuadro: c.inicioQuadro + emenda }))],
+    total: emenda + plataforma.total,
+  };
+}
+const linha = video_ === "completo" ? linhaCompleta() : linhaDe(video_);
 const esperado = linha.total / FPS;
 const info = JSON.parse(execFileSync(ffprobe, ["-v", "error", "-show_entries", "format=duration:stream=codec_name,width,height,r_frame_rate,sample_rate", "-of", "json", arquivo], { encoding: "utf8" }));
 const video = info.streams.find((s) => s.width);

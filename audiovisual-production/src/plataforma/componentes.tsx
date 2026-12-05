@@ -3,16 +3,16 @@ import React from "react";
 import { AbsoluteFill, Easing, OffthreadVideo, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { COR } from "../config.mjs";
 import { CORPO, MONO, Moldura, TITULO, useEntrada } from "../components/base";
-import { LEGENDA } from "./dados";
+import { LEGENDA, type FraseLegenda } from "./dados";
 
 const AMARELO = "#FFFC0E";
 
-/** Legenda queimada: a frase atual na base, com a palavra falada em amarelo. */
-export const Legenda: React.FC = () => {
+/** Legenda queimada: a frase atual na base, com a palavra falada em amarelo (padrão: frases do vídeo 2). */
+export const Legenda: React.FC<{ frases?: FraseLegenda[] }> = ({ frases = LEGENDA }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const t = frame / fps;
-  const frase = LEGENDA.find((f) => t >= f.inicio - 0.05 && t < f.fim);
+  const frase = frases.find((f) => t >= f.inicio - 0.05 && t < f.fim);
   if (!frase) return null;
   const opacidade = interpolate(t, [frase.inicio - 0.05, frase.inicio + 0.08, frase.fim - 0.1, frase.fim], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
@@ -97,7 +97,7 @@ export const Cabecalho: React.FC<{ numero: string; area: string; titulo: string;
   return (
     <div style={{ position: "absolute", left: 210, top: 44, display: "flex", alignItems: "baseline", gap: 26 }}>
       <span style={{ fontFamily: MONO, fontSize: 22, letterSpacing: "0.22em", color: cor, opacity: e1, transform: `translateY(${(1 - e1) * 10}px)` }}>
-        {numero} · {area.toUpperCase()}
+        {numero ? `${numero} · ` : ""}{area.toUpperCase()}
       </span>
       <span style={{ fontFamily: TITULO, fontWeight: 800, fontSize: 52, letterSpacing: "-0.02em", color: COR.texto, opacity: e2, transform: `translateY(${(1 - e2) * 16}px)` }}>
         {titulo}

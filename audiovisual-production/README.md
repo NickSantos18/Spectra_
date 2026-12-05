@@ -150,3 +150,46 @@ porque depende de um serviço online.
 - **A câmera do site não é filmada** (o navegador da captura não tem câmera): o botão
   aparece em destaque enquanto a narração cita o recurso.
 - **Créditos:** nomes e papéis da equipe em `src/plataforma/cenas-texto.tsx` (`EQUIPE`).
+
+## Vídeo 1 ajustado (narrado) e o vídeo completo
+
+O vídeo 1 foi refeito no padrão do vídeo 2: narração com a mesma voz, legenda palavra a
+palavra, telas do site atual com zoom no que a narração cita e transições sem quadros
+vazios. Diagnóstico, roteiro e revisão: [PROJECT-laudo.md](PROJECT-laudo.md).
+
+| Saída | Composição | Duração |
+|---|---|---|
+| `output/spectra-apresentacao-narrada.mp4` | `Laudo` | 2min13s (termina com o fecho e os créditos) |
+| `output/spectra-completo.mp4` | `Completo` | 4min35s (o laudo e, emendada, a plataforma) |
+
+Cada um tem uma cópia leve em 720p para mandar por mensagem (`…-leve.mp4`, com o mesmo
+comando de ffmpeg do vídeo 2). O vídeo 1 original (`output/spectra-apresentacao.mp4`,
+composição `Spectra`) continua no projeto, sem alteração.
+
+### Como refazer
+
+```powershell
+# servidor de demonstração (porta 8012, dados/video.db), como no vídeo 2; em audiovisual-production/:
+npm run capturar-laudo        # página inicial publicada + 3 laudos reais da produção (≈ 3 min)
+npm run vozes-laudo           # narração (public/laudo/voz) + tempos.json
+npm run musica-laudo          # public/laudo/trilha.wav (lá menor, 84 bpm)
+npm run renderizar-laudo      # output/spectra-apresentacao-narrada.mp4
+npm run renderizar-completo   # output/spectra-completo.mp4
+npm run quadros-laudo         # revisão técnica (também: quadros-completo)
+```
+
+- As peças comuns das gravações (cursor, movimentos, gravador) ficam em
+  `scripts/capture/gravacao.mjs`, usado pelos dois scripts de captura.
+- Linha do tempo, legenda e volume da trilha de qualquer vídeo narrado: `src/plataforma/criar-dados.ts`.
+- `vozes-plataforma.py` e `musica-plataforma.mjs` recebem o nome do vídeo (`laudo`); sem
+  argumento, continuam gerando o vídeo 2.
+
+### Decisões e limitações
+
+- **Laudos reais da produção:** o Verificar roda no servidor local (conta fictícia) e cada
+  análise é repassada ao site publicado, sem cookie e sem conta; a produção não guarda
+  essas análises. As notas podem mudar se a captura for refeita outro dia (o VirusTotal
+  muda), por isso a data da captura está em `PROJECT-laudo.md`.
+- **Página inicial:** gravada direto do site publicado, deslogada.
+- **Junção:** o fecho do vídeo 1 sai e a abertura do vídeo 2 faz a ponte; cada parte mantém
+  a sua trilha (a do laudo sai em fade na emenda). Os créditos aparecem só no final.

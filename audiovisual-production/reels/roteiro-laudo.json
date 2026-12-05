@@ -1,0 +1,77 @@
+{
+  "titulo": "Spectra · O laudo (vídeo 1, versão narrada)",
+  "observacao": "O texto vai ao serviço de voz da Microsoft: não coloque dados pessoais aqui. 'fecho' só entra no vídeo 1 sozinho; na junção, o vídeo 2 continua a partir de 'limites'.",
+  "cenas": [
+    {
+      "id": "intro",
+      "min": 6,
+      "falas": [
+        { "voz": "narrador", "texto": "Spectra. Descubra o golpe antes do clique." }
+      ]
+    },
+    {
+      "id": "problema",
+      "min": 10,
+      "falas": [
+        { "voz": "narrador", "texto": "Todo dia chegam mensagens assim: uma encomenda retida, um cadastro que vai expirar, um prêmio para resgatar. Um clique basta. E o cadeado do navegador não prova que o site é honesto." }
+      ]
+    },
+    {
+      "id": "solucao",
+      "min": 9,
+      "falas": [
+        { "voz": "narrador", "texto": "O Spectra resolve isso de um jeito simples: você cola o link suspeito e recebe um laudo, com nota de zero a cem, explicado em português." }
+      ]
+    },
+    {
+      "id": "demonstracao",
+      "min": 14,
+      "falas": [
+        { "voz": "narrador", "texto": "Veja na prática. Este link parece do Itaú, mas o destino real está escondido depois do arroba." },
+        { "voz": "narrador", "texto": "Colamos no Spectra, clicamos em Periciar e, em segundos, vem o veredito: sinais críticos, nota cem de cem. E cada critério vem explicado." }
+      ]
+    },
+    {
+      "id": "camadas",
+      "min": 12,
+      "falas": [
+        { "voz": "narrador", "texto": "Por trás do laudo, cada link passa por cinco camadas: a sintaxe do endereço, o certificado de segurança, a reputação em listas públicas, como VirusTotal, PhishTank e URLhaus, o registro do domínio e o DNS, e uma visita controlada à página." }
+      ]
+    },
+    {
+      "id": "nota",
+      "min": 11,
+      "falas": [
+        { "voz": "narrador", "texto": "A nota é uma soma que você confere à mão: cada sinal tem um peso fixo. Neste link, cinco sinais somam cento e trinta e seis pontos. Como a nota vai até cem, o nível é crítico." }
+      ]
+    },
+    {
+      "id": "visita",
+      "min": 10,
+      "falas": [
+        { "voz": "narrador", "texto": "Na visita controlada, o Spectra abre a página no seu lugar, como um navegador anônimo: segue até seis redirecionamentos, lê cookies, cabeçalhos e formulários, e não executa nada." }
+      ]
+    },
+    {
+      "id": "contraste",
+      "min": 9,
+      "falas": [
+        { "voz": "narrador", "texto": "E ele acusa o golpe, não o site honesto: a página de login do GitHub fica com zero, e uma página de teste de malware, já denunciada no VirusTotal, fica com cem." }
+      ]
+    },
+    {
+      "id": "limites",
+      "min": 10,
+      "falas": [
+        { "voz": "narrador", "texto": "Mas nenhum sinal não quer dizer seguro: um golpe criado hoje ainda não foi denunciado por ninguém. Por isso, o laudo mostra cada evidência e avisa quando a verificação foi limitada." }
+      ]
+    },
+    {
+      "id": "fecho",
+      "min": 15,
+      "falas": [
+        { "voz": "narrador", "texto": "Spectra. Cole o link, receba o laudo e descubra o golpe antes do clique." }
+      ]
+    }
+  ]
+}

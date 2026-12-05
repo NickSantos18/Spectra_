@@ -10,7 +10,7 @@ import { Cabecalho, Camera, MOLDURA } from "./componentes";
 export type Plano = {
   /** Segundo da cena em que o plano entra. */
   de: number;
-  /** Arquivo em public/captures/plataforma (sem extensão). */
+  /** Gravação em public/captures, sem extensão: "blog" (= plataforma/blog) ou "laudo/demo". */
   video: string;
   /** Segundo da gravação mostrado quando o plano entra. */
   inicio: number;
@@ -21,6 +21,35 @@ export type Plano = {
   camera: Camera[];
   /** Anel de destaque sobre um elemento (coordenadas da captura), a partir de `de` segundos do plano. */
   destaque?: { x: number; y: number; raio: number; de: number };
+  /** Molduras de destaque (retângulos) sobre trechos da captura, de `de` até `ate` segundos do plano. */
+  caixas?: Caixa[];
+};
+
+export type Caixa = { x: number; y: number; largura: number; altura: number; de: number; ate?: number };
+
+/** Retângulo amarelo que marca um trecho da captura enquanto a narração fala dele. */
+const Moldurinha: React.FC<Caixa> = ({ x, y, largura, altura, de, ate }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const t = frame / fps;
+  if (t < de || (ate !== undefined && t > ate + 0.3)) return null;
+  const entrada = Math.min(1, (t - de) / 0.3);
+  const saida = ate === undefined ? 1 : Math.min(1, Math.max(0, (ate + 0.3 - t) / 0.3));
+  const folga = 8 * (1 - entrada);
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x - 6 - folga,
+        top: y - 6 - folga,
+        width: largura + 12 + folga * 2,
+        height: altura + 12 + folga * 2,
+        border: "3px solid #FFFC0E",
+        boxShadow: "0 0 16px rgba(255,252,14,0.45)",
+        opacity: entrada * saida,
+      }}
+    />
+  );
 };
 
 /** Anel que pulsa em volta de um elemento da captura (desenhado no mesmo sistema de coordenadas). */
@@ -62,7 +91,7 @@ const Tomada: React.FC<{ plano: Plano; largura: number; altura: number; fadeEntr
   const opacidade = fadeEntrada ? interpolate(frame, [0, fadeEntrada], [0, 1], { extrapolateRight: "clamp" }) : 1;
   const video = (
     <OffthreadVideo
-      src={staticFile(`captures/plataforma/${plano.video}.webm`)}
+      src={staticFile(`captures/${plano.video.includes("/") ? plano.video : `plataforma/${plano.video}`}.webm`)}
       startFrom={Math.round(plano.inicio * fps)}
       playbackRate={plano.velocidade ?? 1}
       muted
@@ -74,6 +103,7 @@ const Tomada: React.FC<{ plano: Plano; largura: number; altura: number; fadeEntr
       <div style={{ position: "absolute", left: 0, top: 0, width: 1920, height: 1080, transformOrigin: "0 0", transform: `translate(${tx}px, ${ty}px) scale(${escala})` }}>
         {plano.congelar ? <Freeze frame={0}>{video}</Freeze> : video}
         {plano.destaque ? <Anel {...plano.destaque} /> : null}
+        {plano.caixas?.map((c, i) => <Moldurinha key={i} {...c} />)}
       </div>
     </AbsoluteFill>
   );

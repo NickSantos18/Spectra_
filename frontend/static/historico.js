@@ -265,7 +265,10 @@ function montarSeletorFiltro() {
     else if (e.key === "Escape") { e.preventDefault(); fechar(true); }
     else if (e.key === "Tab") fechar(false);
   });
-  document.addEventListener("click", (e) => { if (!caixa.contains(e.target)) fechar(false); });
+  // O caminho do evento é fixado no clique: abrir() redesenha o rótulo do botão,
+  // e o texto clicado sai do documento; caixa.contains(e.target) daria falso e
+  // fecharia a lista no mesmo clique que a abriu.
+  document.addEventListener("click", (e) => { if (!e.composedPath().includes(caixa)) fechar(false); });
   caixa.append(botao, lista);
   select.after(caixa);
   rotular();

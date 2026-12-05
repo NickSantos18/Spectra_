@@ -8,7 +8,13 @@
     "musica": "node scripts/render/musica.mjs",
     "estudio": "remotion studio src/index.ts",
     "renderizar": "remotion render src/index.ts Spectra output/spectra-apresentacao.mp4 --codec=h264 --audio-codec=aac --crf=18 --concurrency=4 --browser-executable=\"C:/Users/ferna/ferramentas/headless/chrome-headless-shell-win64/chrome-headless-shell.exe\"",
-    "quadros": "node scripts/validation/quadros.mjs"
+    "quadros": "node scripts/validation/quadros.mjs",
+    "semear-plataforma": "node scripts/capture/semear-plataforma.mjs",
+    "capturar-plataforma": "node scripts/capture/capturar-plataforma.mjs",
+    "vozes-plataforma": "python scripts/render/vozes-plataforma.py",
+    "musica-plataforma": "node scripts/render/musica-plataforma.mjs",
+    "renderizar-plataforma": "remotion render src/index.ts Plataforma output/spectra-alem-do-laudo.mp4 --codec=h264 --audio-codec=aac --crf=18 --concurrency=4 --browser-executable=\"C:/Users/ferna/ferramentas/headless/chrome-headless-shell-win64/chrome-headless-shell.exe\"",
+    "quadros-plataforma": "node scripts/validation/quadros-plataforma.mjs"
   },
   "dependencies": {
     "@remotion/cli": "^4.0.548",

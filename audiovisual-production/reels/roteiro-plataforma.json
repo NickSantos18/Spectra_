@@ -1,0 +1,32 @@
+{
+  "_sobre": "Narração do vídeo 2 (Além do laudo). Cada cena tem as suas falas; 'min' é a duração mínima da cena em segundos. As falas vão ao serviço de voz: nada de dados pessoais aqui.",
+  "cenas": [
+    { "id": "abertura", "min": 6, "falas": [
+      { "voz": "narrador", "texto": "Você já conhece o laudo do Spectra. Agora, conheça tudo o que vem depois dele." } ] },
+    { "id": "pilares", "min": 8, "falas": [
+      { "voz": "narrador", "texto": "Porque golpe não se vence só com tecnologia. Se vence com informação, com prática e com gente trocando experiência." } ] },
+    { "id": "blog", "min": 15, "falas": [
+      { "voz": "narrador", "texto": "No Blog, a equipe publica artigos e reels curtos, em que o Spec explica um golpe por vez, em menos de um minuto. E os avisos importantes ficam fixados no topo do site." } ] },
+    { "id": "aprender", "min": 9, "falas": [
+      { "voz": "narrador", "texto": "A área Aprender reúne o essencial: o que é phishing, como ler uma URL, os sinais de alerta e o que fazer se você já clicou." } ] },
+    { "id": "explorar", "min": 13, "falas": [
+      { "voz": "narrador", "texto": "No Explorar, a comunidade compartilha alertas com fotos e vídeos. Dá para curtir, comentar e seguir quem publica. E o sininho avisa quando alguém interage com você." } ] },
+    { "id": "publicar", "min": 10, "falas": [
+      { "voz": "narrador", "texto": "Publicar leva segundos: título, texto e até quatro fotos ou vídeos, ou uma foto tirada na hora, pela câmera do próprio site." } ] },
+    { "id": "conversas", "min": 9, "falas": [
+      { "voz": "narrador", "texto": "Nas Conversas, quem se segue troca mensagens com emojis, e pode editar ou apagar o que enviou." } ] },
+    { "id": "desafios", "min": 22, "falas": [
+      { "voz": "narrador", "texto": "Para treinar o olhar, os Desafios trazem cinco jogos: caçar os sinais de uma mensagem falsa, separar hábitos seguros dos arriscados, montar a linha do tempo de um incidente, ligar cada ameaça à sua defesa e achar, contra o relógio, o verdadeiro dono de um link. A correção é feita no servidor, e os pontos ficam salvos na conta." } ] },
+    { "id": "spec", "min": 12, "falas": [
+      { "voz": "mascote", "texto": "Oi! Eu sou o Spec." },
+      { "voz": "narrador", "texto": "O mascote do Spectra explica o laudo em linguagem simples e tira dúvidas por texto ou por voz." } ] },
+    { "id": "historico", "min": 11, "falas": [
+      { "voz": "narrador", "texto": "Cada análise vai para o histórico da conta, com filtro por veredito. E a Visão geral resume tudo: total de análises, risco médio e os sinais que mais aparecem." } ] },
+    { "id": "acessibilidade", "min": 10, "falas": [
+      { "voz": "narrador", "texto": "Cada pessoa tem o seu perfil. E o site se adapta a quem usa: tema claro ou escuro, tamanho da fonte, alto contraste e menos movimento." } ] },
+    { "id": "admin", "min": 11, "falas": [
+      { "voz": "narrador", "texto": "Nos bastidores, a administração acompanha os acessos, vê quem entrou no Spectra, publica no blog e fixa avisos, com cada ação registrada." } ] },
+    { "id": "encerramento", "min": 15, "falas": [
+      { "voz": "narrador", "texto": "Spectra. Analisar, aprender, praticar e conversar sobre segurança, num só lugar." } ] }
+  ]
+}

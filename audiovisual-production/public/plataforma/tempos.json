@@ -1,0 +1,1839 @@
+{
+ "cenas": [
+  {
+   "id": "abertura",
+   "min": 6,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Você já conhece o laudo do Spectra. Agora, conheça tudo o que vem depois dele.",
+     "arquivo": "plataforma/voz/abertura-01.mp3",
+     "duracao": 6.096,
+     "palavras": [
+      {
+       "texto": "Você",
+       "inicio": 0.096,
+       "fim": 0.409
+      },
+      {
+       "texto": "já",
+       "inicio": 0.42,
+       "fim": 0.548
+      },
+      {
+       "texto": "conhece",
+       "inicio": 0.559,
+       "fim": 1.022
+      },
+      {
+       "texto": "o",
+       "inicio": 1.034,
+       "fim": 1.057
+      },
+      {
+       "texto": "laudo",
+       "inicio": 1.069,
+       "fim": 1.393
+      },
+      {
+       "texto": "do",
+       "inicio": 1.404,
+       "fim": 1.508
+      },
+      {
+       "texto": "Spectra.",
+       "inicio": 1.52,
+       "fim": 1.983
+      },
+      {
+       "texto": "Agora,",
+       "inicio": 2.778,
+       "fim": 3.229
+      },
+      {
+       "texto": "conheça",
+       "inicio": 3.518,
+       "fim": 3.993
+      },
+      {
+       "texto": "tudo",
+       "inicio": 4.005,
+       "fim": 4.294
+      },
+      {
+       "texto": "o",
+       "inicio": 4.306,
+       "fim": 4.329
+      },
+      {
+       "texto": "que",
+       "inicio": 4.34,
+       "fim": 4.444
+      },
+      {
+       "texto": "vem",
+       "inicio": 4.456,
+       "fim": 4.618
+      },
+      {
+       "texto": "depois",
+       "inicio": 4.63,
+       "fim": 4.954
+      },
+      {
+       "texto": "dele.",
+       "inicio": 4.965,
+       "fim": 5.289
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pilares",
+   "min": 8,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Porque golpe não se vence só com tecnologia. Se vence com informação, com prática e com gente trocando experiência.",
+     "arquivo": "plataforma/voz/pilares-01.mp3",
+     "duracao": 7.968,
+     "palavras": [
+      {
+       "texto": "Porque",
+       "inicio": 0.096,
+       "fim": 0.443
+      },
+      {
+       "texto": "golpe",
+       "inicio": 0.455,
+       "fim": 0.791
+      },
+      {
+       "texto": "não",
+       "inicio": 0.802,
+       "fim": 0.93
+      },
+      {
+       "texto": "se",
+       "inicio": 0.941,
+       "fim": 1.08
+      },
+      {
+       "texto": "vence",
+       "inicio": 1.092,
+       "fim": 1.45
+      },
+      {
+       "texto": "só",
+       "inicio": 1.462,
+       "fim": 1.67
+      },
+      {
+       "texto": "com",
+       "inicio": 1.682,
+       "fim": 1.832
+      },
+      {
+       "texto": "tecnologia.",
+       "inicio": 1.844,
+       "fim": 2.585
+      },
+      {
+       "texto": "Se",
+       "inicio": 3.38,
+       "fim": 3.611
+      },
+      {
+       "texto": "vence",
+       "inicio": 3.623,
+       "fim": 3.993
+      },
+      {
+       "texto": "com",
+       "inicio": 4.005,
+       "fim": 4.12
+      },
+      {
+       "texto": "informação,",
+       "inicio": 4.132,
+       "fim": 4.757
+      },
+      {
+       "texto": "com",
+       "inicio": 5.012,
+       "fim": 5.174
+      },
+      {
+       "texto": "prática",
+       "inicio": 5.185,
+       "fim": 5.613
+      },
+      {
+       "texto": "e",
+       "inicio": 5.625,
+       "fim": 5.683
+      },
+      {
+       "texto": "com",
+       "inicio": 5.694,
+       "fim": 5.856
+      },
+      {
+       "texto": "gente",
+       "inicio": 5.868,
+       "fim": 6.134
+      },
+      {
+       "texto": "trocando",
+       "inicio": 6.146,
+       "fim": 6.516
+      },
+      {
+       "texto": "experiência.",
+       "inicio": 6.528,
+       "fim": 7.164
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "blog",
+   "min": 15,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "No Blog, a equipe publica artigos e reels curtos, em que o Spec explica um golpe por vez, em menos de um minuto. E os avisos importantes ficam fixados no topo do site.",
+     "arquivo": "plataforma/voz/blog-01.mp3",
+     "duracao": 11.328,
+     "palavras": [
+      {
+       "texto": "No",
+       "inicio": 0.096,
+       "fim": 0.281
+      },
+      {
+       "texto": "Blog,",
+       "inicio": 0.293,
+       "fim": 0.71
+      },
+      {
+       "texto": "a",
+       "inicio": 0.964,
+       "fim": 1.045
+      },
+      {
+       "texto": "equipe",
+       "inicio": 1.057,
+       "fim": 1.393
+      },
+      {
+       "texto": "publica",
+       "inicio": 1.404,
+       "fim": 1.786
+      },
+      {
+       "texto": "artigos",
+       "inicio": 1.798,
+       "fim": 2.168
+      },
+      {
+       "texto": "e",
+       "inicio": 2.18,
+       "fim": 2.249
+      },
+      {
+       "texto": "reels",
+       "inicio": 2.261,
+       "fim": 2.573
+      },
+      {
+       "texto": "curtos,",
+       "inicio": 2.585,
+       "fim": 3.036
+      },
+      {
+       "texto": "em",
+       "inicio": 3.268,
+       "fim": 3.337
+      },
+      {
+       "texto": "que",
+       "inicio": 3.349,
+       "fim": 3.407
+      },
+      {
+       "texto": "o",
+       "inicio": 3.418,
+       "fim": 3.464
+      },
+      {
+       "texto": "Spec",
+       "inicio": 3.476,
+       "fim": 3.823
+      },
+      {
+       "texto": "explica",
+       "inicio": 3.835,
+       "fim": 4.217
+      },
+      {
+       "texto": "um",
+       "inicio": 4.228,
+       "fim": 4.321
+      },
+      {
+       "texto": "golpe",
+       "inicio": 4.332,
+       "fim": 4.668
+      },
+      {
+       "texto": "por",
+       "inicio": 4.68,
+       "fim": 4.842
+      },
+      {
+       "texto": "vez,",
+       "inicio": 4.853,
+       "fim": 5.2
+      },
+      {
+       "texto": "em",
+       "inicio": 5.432,
+       "fim": 5.525
+      },
+      {
+       "texto": "menos",
+       "inicio": 5.536,
+       "fim": 5.872
+      },
+      {
+       "texto": "de",
+       "inicio": 5.883,
+       "fim": 5.999
+      },
+      {
+       "texto": "um",
+       "inicio": 6.011,
+       "fim": 6.092
+      },
+      {
+       "texto": "minuto.",
+       "inicio": 6.103,
+       "fim": 6.497
+      },
+      {
+       "texto": "E",
+       "inicio": 7.292,
+       "fim": 7.384
+      },
+      {
+       "texto": "os",
+       "inicio": 7.396,
+       "fim": 7.431
+      },
+      {
+       "texto": "avisos",
+       "inicio": 7.442,
+       "fim": 7.859
+      },
+      {
+       "texto": "importantes",
+       "inicio": 7.87,
+       "fim": 8.6
+      },
+      {
+       "texto": "ficam",
+       "inicio": 8.611,
+       "fim": 8.866
+      },
+      {
+       "texto": "fixados",
+       "inicio": 8.877,
+       "fim": 9.502
+      },
+      {
+       "texto": "no",
+       "inicio": 9.514,
+       "fim": 9.641
+      },
+      {
+       "texto": "topo",
+       "inicio": 9.653,
+       "fim": 9.942
+      },
+      {
+       "texto": "do",
+       "inicio": 9.954,
+       "fim": 10.035
+      },
+      {
+       "texto": "site.",
+       "inicio": 10.046,
+       "fim": 10.509
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "aprender",
+   "min": 9,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "A área Aprender reúne o essencial: o que é phishing, como ler uma URL, os sinais de alerta e o que fazer se você já clicou.",
+     "arquivo": "plataforma/voz/aprender-01.mp3",
+     "duracao": 8.232,
+     "palavras": [
+      {
+       "texto": "A",
+       "inicio": 0.096,
+       "fim": 0.224
+      },
+      {
+       "texto": "área",
+       "inicio": 0.235,
+       "fim": 0.49
+      },
+      {
+       "texto": "Aprender",
+       "inicio": 0.501,
+       "fim": 0.883
+      },
+      {
+       "texto": "reúne",
+       "inicio": 0.895,
+       "fim": 1.219
+      },
+      {
+       "texto": "o",
+       "inicio": 1.231,
+       "fim": 1.277
+      },
+      {
+       "texto": "essencial:",
+       "inicio": 1.288,
+       "fim": 1.879
+      },
+      {
+       "texto": "o",
+       "inicio": 2.237,
+       "fim": 2.307
+      },
+      {
+       "texto": "que",
+       "inicio": 2.318,
+       "fim": 2.446
+      },
+      {
+       "texto": "é",
+       "inicio": 2.457,
+       "fim": 2.527
+      },
+      {
+       "texto": "phishing,",
+       "inicio": 2.538,
+       "fim": 3.001
+      },
+      {
+       "texto": "como",
+       "inicio": 3.233,
+       "fim": 3.453
+      },
+      {
+       "texto": "ler",
+       "inicio": 3.464,
+       "fim": 3.673
+      },
+      {
+       "texto": "uma",
+       "inicio": 3.684,
+       "fim": 3.904
+      },
+      {
+       "texto": "URL,",
+       "inicio": 3.916,
+       "fim": 4.622
+      },
+      {
+       "texto": "os",
+       "inicio": 4.888,
+       "fim": 4.992
+      },
+      {
+       "texto": "sinais",
+       "inicio": 5.004,
+       "fim": 5.339
+      },
+      {
+       "texto": "de",
+       "inicio": 5.351,
+       "fim": 5.409
+      },
+      {
+       "texto": "alerta",
+       "inicio": 5.42,
+       "fim": 5.825
+      },
+      {
+       "texto": "e",
+       "inicio": 5.837,
+       "fim": 5.883
+      },
+      {
+       "texto": "o",
+       "inicio": 5.895,
+       "fim": 5.953
+      },
+      {
+       "texto": "que",
+       "inicio": 5.964,
+       "fim": 6.08
+      },
+      {
+       "texto": "fazer",
+       "inicio": 6.092,
+       "fim": 6.45
+      },
+      {
+       "texto": "se",
+       "inicio": 6.462,
+       "fim": 6.578
+      },
+      {
+       "texto": "você",
+       "inicio": 6.589,
+       "fim": 6.832
+      },
+      {
+       "texto": "já",
+       "inicio": 6.844,
+       "fim": 6.994
+      },
+      {
+       "texto": "clicou.",
+       "inicio": 7.006,
+       "fim": 7.423
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "explorar",
+   "min": 13,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "No Explorar, a comunidade compartilha alertas com fotos e vídeos. Dá para curtir, comentar e seguir quem publica. E o sininho avisa quando alguém interage com você.",
+     "arquivo": "plataforma/voz/explorar-01.mp3",
+     "duracao": 11.16,
+     "palavras": [
+      {
+       "texto": "No",
+       "inicio": 0.096,
+       "fim": 0.235
+      },
+      {
+       "texto": "Explorar,",
+       "inicio": 0.247,
+       "fim": 0.744
+      },
+      {
+       "texto": "a",
+       "inicio": 0.988,
+       "fim": 1.045
+      },
+      {
+       "texto": "comunidade",
+       "inicio": 1.057,
+       "fim": 1.636
+      },
+      {
+       "texto": "compartilha",
+       "inicio": 1.647,
+       "fim": 2.18
+      },
+      {
+       "texto": "alertas",
+       "inicio": 2.191,
+       "fim": 2.596
+      },
+      {
+       "texto": "com",
+       "inicio": 2.608,
+       "fim": 2.77
+      },
+      {
+       "texto": "fotos",
+       "inicio": 2.781,
+       "fim": 3.129
+      },
+      {
+       "texto": "e",
+       "inicio": 3.14,
+       "fim": 3.256
+      },
+      {
+       "texto": "vídeos.",
+       "inicio": 3.268,
+       "fim": 3.707
+      },
+      {
+       "texto": "Dá",
+       "inicio": 4.502,
+       "fim": 4.687
+      },
+      {
+       "texto": "para",
+       "inicio": 4.699,
+       "fim": 4.896
+      },
+      {
+       "texto": "curtir,",
+       "inicio": 4.907,
+       "fim": 5.347
+      },
+      {
+       "texto": "comentar",
+       "inicio": 5.567,
+       "fim": 6.1
+      },
+      {
+       "texto": "e",
+       "inicio": 6.111,
+       "fim": 6.157
+      },
+      {
+       "texto": "seguir",
+       "inicio": 6.169,
+       "fim": 6.493
+      },
+      {
+       "texto": "quem",
+       "inicio": 6.505,
+       "fim": 6.713
+      },
+      {
+       "texto": "publica.",
+       "inicio": 6.725,
+       "fim": 7.199
+      },
+      {
+       "texto": "E",
+       "inicio": 7.998,
+       "fim": 8.09
+      },
+      {
+       "texto": "o",
+       "inicio": 8.102,
+       "fim": 8.148
+      },
+      {
+       "texto": "sininho",
+       "inicio": 8.16,
+       "fim": 8.518
+      },
+      {
+       "texto": "avisa",
+       "inicio": 8.53,
+       "fim": 8.9
+      },
+      {
+       "texto": "quando",
+       "inicio": 8.912,
+       "fim": 9.097
+      },
+      {
+       "texto": "alguém",
+       "inicio": 9.109,
+       "fim": 9.352
+      },
+      {
+       "texto": "interage",
+       "inicio": 9.363,
+       "fim": 9.803
+      },
+      {
+       "texto": "com",
+       "inicio": 9.815,
+       "fim": 9.954
+      },
+      {
+       "texto": "você.",
+       "inicio": 9.965,
+       "fim": 10.359
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "publicar",
+   "min": 10,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Publicar leva segundos: título, texto e até quatro fotos ou vídeos, ou uma foto tirada na hora, pela câmera do próprio site.",
+     "arquivo": "plataforma/voz/publicar-01.mp3",
+     "duracao": 8.232,
+     "palavras": [
+      {
+       "texto": "Publicar",
+       "inicio": 0.096,
+       "fim": 0.582
+      },
+      {
+       "texto": "leva",
+       "inicio": 0.594,
+       "fim": 0.837
+      },
+      {
+       "texto": "segundos:",
+       "inicio": 0.849,
+       "fim": 1.381
+      },
+      {
+       "texto": "título,",
+       "inicio": 1.636,
+       "fim": 2.029
+      },
+      {
+       "texto": "texto",
+       "inicio": 2.249,
+       "fim": 2.596
+      },
+      {
+       "texto": "e",
+       "inicio": 2.608,
+       "fim": 2.666
+      },
+      {
+       "texto": "até",
+       "inicio": 2.677,
+       "fim": 2.909
+      },
+      {
+       "texto": "quatro",
+       "inicio": 2.92,
+       "fim": 3.279
+      },
+      {
+       "texto": "fotos",
+       "inicio": 3.291,
+       "fim": 3.626
+      },
+      {
+       "texto": "ou",
+       "inicio": 3.638,
+       "fim": 3.8
+      },
+      {
+       "texto": "vídeos,",
+       "inicio": 3.812,
+       "fim": 4.17
+      },
+      {
+       "texto": "ou",
+       "inicio": 4.437,
+       "fim": 4.529
+      },
+      {
+       "texto": "uma",
+       "inicio": 4.541,
+       "fim": 4.691
+      },
+      {
+       "texto": "foto",
+       "inicio": 4.703,
+       "fim": 5.027
+      },
+      {
+       "texto": "tirada",
+       "inicio": 5.038,
+       "fim": 5.362
+      },
+      {
+       "texto": "na",
+       "inicio": 5.374,
+       "fim": 5.478
+      },
+      {
+       "texto": "hora,",
+       "inicio": 5.49,
+       "fim": 5.71
+      },
+      {
+       "texto": "pela",
+       "inicio": 5.941,
+       "fim": 6.15
+      },
+      {
+       "texto": "câmera",
+       "inicio": 6.161,
+       "fim": 6.52
+      },
+      {
+       "texto": "do",
+       "inicio": 6.532,
+       "fim": 6.636
+      },
+      {
+       "texto": "próprio",
+       "inicio": 6.647,
+       "fim": 6.971
+      },
+      {
+       "texto": "site.",
+       "inicio": 6.983,
+       "fim": 7.434
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "conversas",
+   "min": 9,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Nas Conversas, quem se segue troca mensagens com emojis, e pode editar ou apagar o que enviou.",
+     "arquivo": "plataforma/voz/conversas-01.mp3",
+     "duracao": 6.504,
+     "palavras": [
+      {
+       "texto": "Nas",
+       "inicio": 0.096,
+       "fim": 0.328
+      },
+      {
+       "texto": "Conversas,",
+       "inicio": 0.339,
+       "fim": 1.057
+      },
+      {
+       "texto": "quem",
+       "inicio": 1.288,
+       "fim": 1.462
+      },
+      {
+       "texto": "se",
+       "inicio": 1.474,
+       "fim": 1.601
+      },
+      {
+       "texto": "segue",
+       "inicio": 1.613,
+       "fim": 1.902
+      },
+      {
+       "texto": "troca",
+       "inicio": 1.913,
+       "fim": 2.191
+      },
+      {
+       "texto": "mensagens",
+       "inicio": 2.203,
+       "fim": 2.758
+      },
+      {
+       "texto": "com",
+       "inicio": 2.77,
+       "fim": 2.955
+      },
+      {
+       "texto": "emojis,",
+       "inicio": 2.967,
+       "fim": 3.453
+      },
+      {
+       "texto": "e",
+       "inicio": 3.765,
+       "fim": 3.846
+      },
+      {
+       "texto": "pode",
+       "inicio": 3.858,
+       "fim": 4.112
+      },
+      {
+       "texto": "editar",
+       "inicio": 4.124,
+       "fim": 4.564
+      },
+      {
+       "texto": "ou",
+       "inicio": 4.575,
+       "fim": 4.691
+      },
+      {
+       "texto": "apagar",
+       "inicio": 4.703,
+       "fim": 5.073
+      },
+      {
+       "texto": "o",
+       "inicio": 5.085,
+       "fim": 5.143
+      },
+      {
+       "texto": "que",
+       "inicio": 5.154,
+       "fim": 5.258
+      },
+      {
+       "texto": "enviou.",
+       "inicio": 5.27,
+       "fim": 5.687
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "desafios",
+   "min": 22,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Para treinar o olhar, os Desafios trazem cinco jogos: caçar os sinais de uma mensagem falsa, separar hábitos seguros dos arriscados, montar a linha do tempo de um incidente, ligar cada ameaça à sua defesa e achar, contra o relógio, o verdadeiro dono de um link. A correção é feita no servidor, e os pontos ficam salvos na conta.",
+     "arquivo": "plataforma/voz/desafios-01.mp3",
+     "duracao": 20.328,
+     "palavras": [
+      {
+       "texto": "Para",
+       "inicio": 0.096,
+       "fim": 0.305
+      },
+      {
+       "texto": "treinar",
+       "inicio": 0.316,
+       "fim": 0.629
+      },
+      {
+       "texto": "o",
+       "inicio": 0.64,
+       "fim": 0.675
+      },
+      {
+       "texto": "olhar,",
+       "inicio": 0.687,
+       "fim": 1.022
+      },
+      {
+       "texto": "os",
+       "inicio": 1.288,
+       "fim": 1.369
+      },
+      {
+       "texto": "Desafios",
+       "inicio": 1.381,
+       "fim": 1.89
+      },
+      {
+       "texto": "trazem",
+       "inicio": 1.902,
+       "fim": 2.261
+      },
+      {
+       "texto": "cinco",
+       "inicio": 2.272,
+       "fim": 2.666
+      },
+      {
+       "texto": "jogos:",
+       "inicio": 2.677,
+       "fim": 3.14
+      },
+      {
+       "texto": "caçar",
+       "inicio": 3.372,
+       "fim": 3.788
+      },
+      {
+       "texto": "os",
+       "inicio": 3.8,
+       "fim": 3.881
+      },
+      {
+       "texto": "sinais",
+       "inicio": 3.893,
+       "fim": 4.228
+      },
+      {
+       "texto": "de",
+       "inicio": 4.24,
+       "fim": 4.309
+      },
+      {
+       "texto": "uma",
+       "inicio": 4.321,
+       "fim": 4.437
+      },
+      {
+       "texto": "mensagem",
+       "inicio": 4.448,
+       "fim": 5.015
+      },
+      {
+       "texto": "falsa,",
+       "inicio": 5.027,
+       "fim": 5.409
+      },
+      {
+       "texto": "separar",
+       "inicio": 5.663,
+       "fim": 6.103
+      },
+      {
+       "texto": "hábitos",
+       "inicio": 6.115,
+       "fim": 6.427
+      },
+      {
+       "texto": "seguros",
+       "inicio": 6.439,
+       "fim": 6.844
+      },
+      {
+       "texto": "dos",
+       "inicio": 6.856,
+       "fim": 6.937
+      },
+      {
+       "texto": "arriscados,",
+       "inicio": 6.948,
+       "fim": 7.643
+      },
+      {
+       "texto": "montar",
+       "inicio": 7.92,
+       "fim": 8.291
+      },
+      {
+       "texto": "a",
+       "inicio": 8.302,
+       "fim": 8.349
+      },
+      {
+       "texto": "linha",
+       "inicio": 8.36,
+       "fim": 8.592
+      },
+      {
+       "texto": "do",
+       "inicio": 8.603,
+       "fim": 8.719
+      },
+      {
+       "texto": "tempo",
+       "inicio": 8.731,
+       "fim": 9.066
+      },
+      {
+       "texto": "de",
+       "inicio": 9.078,
+       "fim": 9.147
+      },
+      {
+       "texto": "um",
+       "inicio": 9.159,
+       "fim": 9.228
+      },
+      {
+       "texto": "incidente,",
+       "inicio": 9.24,
+       "fim": 9.772
+      },
+      {
+       "texto": "ligar",
+       "inicio": 9.992,
+       "fim": 10.305
+      },
+      {
+       "texto": "cada",
+       "inicio": 10.316,
+       "fim": 10.536
+      },
+      {
+       "texto": "ameaça",
+       "inicio": 10.548,
+       "fim": 10.953
+      },
+      {
+       "texto": "à",
+       "inicio": 10.964,
+       "fim": 10.987
+      },
+      {
+       "texto": "sua",
+       "inicio": 10.999,
+       "fim": 11.184
+      },
+      {
+       "texto": "defesa",
+       "inicio": 11.196,
+       "fim": 11.624
+      },
+      {
+       "texto": "e",
+       "inicio": 11.636,
+       "fim": 11.682
+      },
+      {
+       "texto": "achar,",
+       "inicio": 11.694,
+       "fim": 12.087
+      },
+      {
+       "texto": "contra",
+       "inicio": 12.295,
+       "fim": 12.585
+      },
+      {
+       "texto": "o",
+       "inicio": 12.596,
+       "fim": 12.608
+      },
+      {
+       "texto": "relógio,",
+       "inicio": 12.619,
+       "fim": 13.117
+      },
+      {
+       "texto": "o",
+       "inicio": 13.418,
+       "fim": 13.499
+      },
+      {
+       "texto": "verdadeiro",
+       "inicio": 13.511,
+       "fim": 14.02
+      },
+      {
+       "texto": "dono",
+       "inicio": 14.031,
+       "fim": 14.298
+      },
+      {
+       "texto": "de",
+       "inicio": 14.309,
+       "fim": 14.402
+      },
+      {
+       "texto": "um",
+       "inicio": 14.413,
+       "fim": 14.518
+      },
+      {
+       "texto": "link.",
+       "inicio": 14.529,
+       "fim": 14.888
+      },
+      {
+       "texto": "A",
+       "inicio": 15.683,
+       "fim": 15.799
+      },
+      {
+       "texto": "correção",
+       "inicio": 15.81,
+       "fim": 16.389
+      },
+      {
+       "texto": "é",
+       "inicio": 16.4,
+       "fim": 16.435
+      },
+      {
+       "texto": "feita",
+       "inicio": 16.447,
+       "fim": 16.782
+      },
+      {
+       "texto": "no",
+       "inicio": 16.794,
+       "fim": 16.875
+      },
+      {
+       "texto": "servidor,",
+       "inicio": 16.887,
+       "fim": 17.361
+      },
+      {
+       "texto": "e",
+       "inicio": 17.685,
+       "fim": 17.731
+      },
+      {
+       "texto": "os",
+       "inicio": 17.743,
+       "fim": 17.87
+      },
+      {
+       "texto": "pontos",
+       "inicio": 17.882,
+       "fim": 18.275
+      },
+      {
+       "texto": "ficam",
+       "inicio": 18.287,
+       "fim": 18.588
+      },
+      {
+       "texto": "salvos",
+       "inicio": 18.6,
+       "fim": 19.005
+      },
+      {
+       "texto": "na",
+       "inicio": 19.016,
+       "fim": 19.132
+      },
+      {
+       "texto": "conta.",
+       "inicio": 19.143,
+       "fim": 19.525
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spec",
+   "min": 12,
+   "falas": [
+    {
+     "voz": "mascote",
+     "texto": "Oi! Eu sou o Spec.",
+     "arquivo": "plataforma/voz/spec-01.mp3",
+     "duracao": 2.52,
+     "palavras": [
+      {
+       "texto": "Oi!",
+       "inicio": 0.097,
+       "fim": 0.486
+      },
+      {
+       "texto": "Eu",
+       "inicio": 0.755,
+       "fim": 0.873
+      },
+      {
+       "texto": "sou",
+       "inicio": 0.884,
+       "fim": 1.073
+      },
+      {
+       "texto": "o",
+       "inicio": 1.085,
+       "fim": 1.132
+      },
+      {
+       "texto": "Spec.",
+       "inicio": 1.144,
+       "fim": 1.698
+      }
+     ]
+    },
+    {
+     "voz": "narrador",
+     "texto": "O mascote do Spectra explica o laudo em linguagem simples e tira dúvidas por texto ou por voz.",
+     "arquivo": "plataforma/voz/spec-02.mp3",
+     "duracao": 5.784,
+     "palavras": [
+      {
+       "texto": "O",
+       "inicio": 0.096,
+       "fim": 0.189
+      },
+      {
+       "texto": "mascote",
+       "inicio": 0.2,
+       "fim": 0.756
+      },
+      {
+       "texto": "do",
+       "inicio": 0.768,
+       "fim": 0.849
+      },
+      {
+       "texto": "Spectra",
+       "inicio": 0.86,
+       "fim": 1.242
+      },
+      {
+       "texto": "explica",
+       "inicio": 1.254,
+       "fim": 1.636
+      },
+      {
+       "texto": "o",
+       "inicio": 1.647,
+       "fim": 1.67
+      },
+      {
+       "texto": "laudo",
+       "inicio": 1.682,
+       "fim": 1.971
+      },
+      {
+       "texto": "em",
+       "inicio": 1.983,
+       "fim": 2.029
+      },
+      {
+       "texto": "linguagem",
+       "inicio": 2.041,
+       "fim": 2.538
+      },
+      {
+       "texto": "simples",
+       "inicio": 2.55,
+       "fim": 2.967
+      },
+      {
+       "texto": "e",
+       "inicio": 2.978,
+       "fim": 3.094
+      },
+      {
+       "texto": "tira",
+       "inicio": 3.106,
+       "fim": 3.314
+      },
+      {
+       "texto": "dúvidas",
+       "inicio": 3.325,
+       "fim": 3.719
+      },
+      {
+       "texto": "por",
+       "inicio": 3.731,
+       "fim": 3.904
+      },
+      {
+       "texto": "texto",
+       "inicio": 3.916,
+       "fim": 4.263
+      },
+      {
+       "texto": "ou",
+       "inicio": 4.275,
+       "fim": 4.379
+      },
+      {
+       "texto": "por",
+       "inicio": 4.39,
+       "fim": 4.564
+      },
+      {
+       "texto": "voz.",
+       "inicio": 4.575,
+       "fim": 4.981
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "historico",
+   "min": 11,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Cada análise vai para o histórico da conta, com filtro por veredito. E a Visão geral resume tudo: total de análises, risco médio e os sinais que mais aparecem.",
+     "arquivo": "plataforma/voz/historico-01.mp3",
+     "duracao": 10.632,
+     "palavras": [
+      {
+       "texto": "Cada",
+       "inicio": 0.096,
+       "fim": 0.339
+      },
+      {
+       "texto": "análise",
+       "inicio": 0.351,
+       "fim": 0.768
+      },
+      {
+       "texto": "vai",
+       "inicio": 0.779,
+       "fim": 0.941
+      },
+      {
+       "texto": "para",
+       "inicio": 0.953,
+       "fim": 1.115
+      },
+      {
+       "texto": "o",
+       "inicio": 1.126,
+       "fim": 1.15
+      },
+      {
+       "texto": "histórico",
+       "inicio": 1.161,
+       "fim": 1.589
+      },
+      {
+       "texto": "da",
+       "inicio": 1.601,
+       "fim": 1.705
+      },
+      {
+       "texto": "conta,",
+       "inicio": 1.717,
+       "fim": 2.041
+      },
+      {
+       "texto": "com",
+       "inicio": 2.33,
+       "fim": 2.515
+      },
+      {
+       "texto": "filtro",
+       "inicio": 2.527,
+       "fim": 2.886
+      },
+      {
+       "texto": "por",
+       "inicio": 2.897,
+       "fim": 3.025
+      },
+      {
+       "texto": "veredito.",
+       "inicio": 3.036,
+       "fim": 3.557
+      },
+      {
+       "texto": "E",
+       "inicio": 4.352,
+       "fim": 4.456
+      },
+      {
+       "texto": "a",
+       "inicio": 4.468,
+       "fim": 4.549
+      },
+      {
+       "texto": "Visão",
+       "inicio": 4.56,
+       "fim": 4.884
+      },
+      {
+       "texto": "geral",
+       "inicio": 4.896,
+       "fim": 5.197
+      },
+      {
+       "texto": "resume",
+       "inicio": 5.208,
+       "fim": 5.613
+      },
+      {
+       "texto": "tudo:",
+       "inicio": 5.625,
+       "fim": 5.914
+      },
+      {
+       "texto": "total",
+       "inicio": 6.134,
+       "fim": 6.528
+      },
+      {
+       "texto": "de",
+       "inicio": 6.539,
+       "fim": 6.609
+      },
+      {
+       "texto": "análises,",
+       "inicio": 6.62,
+       "fim": 7.199
+      },
+      {
+       "texto": "risco",
+       "inicio": 7.454,
+       "fim": 7.824
+      },
+      {
+       "texto": "médio",
+       "inicio": 7.836,
+       "fim": 8.229
+      },
+      {
+       "texto": "e",
+       "inicio": 8.241,
+       "fim": 8.275
+      },
+      {
+       "texto": "os",
+       "inicio": 8.287,
+       "fim": 8.368
+      },
+      {
+       "texto": "sinais",
+       "inicio": 8.38,
+       "fim": 8.785
+      },
+      {
+       "texto": "que",
+       "inicio": 8.796,
+       "fim": 8.924
+      },
+      {
+       "texto": "mais",
+       "inicio": 8.935,
+       "fim": 9.178
+      },
+      {
+       "texto": "aparecem.",
+       "inicio": 9.19,
+       "fim": 9.826
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "acessibilidade",
+   "min": 10,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Cada pessoa tem o seu perfil. E o site se adapta a quem usa: tema claro ou escuro, tamanho da fonte, alto contraste e menos movimento.",
+     "arquivo": "plataforma/voz/acessibilidade-01.mp3",
+     "duracao": 9.36,
+     "palavras": [
+      {
+       "texto": "Cada",
+       "inicio": 0.096,
+       "fim": 0.386
+      },
+      {
+       "texto": "pessoa",
+       "inicio": 0.397,
+       "fim": 0.825
+      },
+      {
+       "texto": "tem",
+       "inicio": 0.837,
+       "fim": 0.987
+      },
+      {
+       "texto": "o",
+       "inicio": 0.999,
+       "fim": 1.034
+      },
+      {
+       "texto": "seu",
+       "inicio": 1.045,
+       "fim": 1.207
+      },
+      {
+       "texto": "perfil.",
+       "inicio": 1.219,
+       "fim": 1.682
+      },
+      {
+       "texto": "E",
+       "inicio": 2.477,
+       "fim": 2.581
+      },
+      {
+       "texto": "o",
+       "inicio": 2.593,
+       "fim": 2.65
+      },
+      {
+       "texto": "site",
+       "inicio": 2.662,
+       "fim": 3.021
+      },
+      {
+       "texto": "se",
+       "inicio": 3.032,
+       "fim": 3.125
+      },
+      {
+       "texto": "adapta",
+       "inicio": 3.137,
+       "fim": 3.519
+      },
+      {
+       "texto": "a",
+       "inicio": 3.53,
+       "fim": 3.565
+      },
+      {
+       "texto": "quem",
+       "inicio": 3.576,
+       "fim": 3.843
+      },
+      {
+       "texto": "usa:",
+       "inicio": 3.854,
+       "fim": 4.086
+      },
+      {
+       "texto": "tema",
+       "inicio": 4.317,
+       "fim": 4.549
+      },
+      {
+       "texto": "claro",
+       "inicio": 4.56,
+       "fim": 4.884
+      },
+      {
+       "texto": "ou",
+       "inicio": 4.896,
+       "fim": 5.023
+      },
+      {
+       "texto": "escuro,",
+       "inicio": 5.035,
+       "fim": 5.451
+      },
+      {
+       "texto": "tamanho",
+       "inicio": 5.683,
+       "fim": 6.1
+      },
+      {
+       "texto": "da",
+       "inicio": 6.111,
+       "fim": 6.215
+      },
+      {
+       "texto": "fonte,",
+       "inicio": 6.227,
+       "fim": 6.632
+      },
+      {
+       "texto": "alto",
+       "inicio": 6.817,
+       "fim": 7.072
+      },
+      {
+       "texto": "contraste",
+       "inicio": 7.083,
+       "fim": 7.581
+      },
+      {
+       "texto": "e",
+       "inicio": 7.593,
+       "fim": 7.616
+      },
+      {
+       "texto": "menos",
+       "inicio": 7.627,
+       "fim": 7.94
+      },
+      {
+       "texto": "movimento.",
+       "inicio": 7.951,
+       "fim": 8.553
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "admin",
+   "min": 11,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Nos bastidores, a administração acompanha os acessos, vê quem entrou no Spectra, publica no blog e fixa avisos, com cada ação registrada.",
+     "arquivo": "plataforma/voz/admin-01.mp3",
+     "duracao": 9.0,
+     "palavras": [
+      {
+       "texto": "Nos",
+       "inicio": 0.096,
+       "fim": 0.281
+      },
+      {
+       "texto": "bastidores,",
+       "inicio": 0.293,
+       "fim": 0.964
+      },
+      {
+       "texto": "a",
+       "inicio": 1.126,
+       "fim": 1.184
+      },
+      {
+       "texto": "administração",
+       "inicio": 1.196,
+       "fim": 1.925
+      },
+      {
+       "texto": "acompanha",
+       "inicio": 1.937,
+       "fim": 2.4
+      },
+      {
+       "texto": "os",
+       "inicio": 2.411,
+       "fim": 2.434
+      },
+      {
+       "texto": "acessos,",
+       "inicio": 2.446,
+       "fim": 3.106
+      },
+      {
+       "texto": "vê",
+       "inicio": 3.302,
+       "fim": 3.522
+      },
+      {
+       "texto": "quem",
+       "inicio": 3.534,
+       "fim": 3.731
+      },
+      {
+       "texto": "entrou",
+       "inicio": 3.742,
+       "fim": 3.997
+      },
+      {
+       "texto": "no",
+       "inicio": 4.008,
+       "fim": 4.101
+      },
+      {
+       "texto": "Spectra,",
+       "inicio": 4.112,
+       "fim": 4.564
+      },
+      {
+       "texto": "publica",
+       "inicio": 4.807,
+       "fim": 5.235
+      },
+      {
+       "texto": "no",
+       "inicio": 5.247,
+       "fim": 5.351
+      },
+      {
+       "texto": "blog",
+       "inicio": 5.362,
+       "fim": 5.71
+      },
+      {
+       "texto": "e",
+       "inicio": 5.721,
+       "fim": 5.756
+      },
+      {
+       "texto": "fixa",
+       "inicio": 5.768,
+       "fim": 6.115
+      },
+      {
+       "texto": "avisos,",
+       "inicio": 6.126,
+       "fim": 6.578
+      },
+      {
+       "texto": "com",
+       "inicio": 6.844,
+       "fim": 7.052
+      },
+      {
+       "texto": "cada",
+       "inicio": 7.064,
+       "fim": 7.295
+      },
+      {
+       "texto": "ação",
+       "inicio": 7.307,
+       "fim": 7.538
+      },
+      {
+       "texto": "registrada.",
+       "inicio": 7.55,
+       "fim": 8.187
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "encerramento",
+   "min": 15,
+   "falas": [
+    {
+     "voz": "narrador",
+     "texto": "Spectra. Analisar, aprender, praticar e conversar sobre segurança, num só lugar.",
+     "arquivo": "plataforma/voz/encerramento-01.mp3",
+     "duracao": 6.72,
+     "palavras": [
+      {
+       "texto": "Spectra.",
+       "inicio": 0.096,
+       "fim": 0.629
+      },
+      {
+       "texto": "Analisar,",
+       "inicio": 1.424,
+       "fim": 1.991
+      },
+      {
+       "texto": "aprender,",
+       "inicio": 2.245,
+       "fim": 2.732
+      },
+      {
+       "texto": "praticar",
+       "inicio": 2.951,
+       "fim": 3.461
+      },
+      {
+       "texto": "e",
+       "inicio": 3.472,
+       "fim": 3.518
+      },
+      {
+       "texto": "conversar",
+       "inicio": 3.53,
+       "fim": 4.062
+      },
+      {
+       "texto": "sobre",
+       "inicio": 4.074,
+       "fim": 4.294
+      },
+      {
+       "texto": "segurança,",
+       "inicio": 4.306,
+       "fim": 4.896
+      },
+      {
+       "texto": "num",
+       "inicio": 5.127,
+       "fim": 5.336
+      },
+      {
+       "texto": "só",
+       "inicio": 5.347,
+       "fim": 5.567
+      },
+      {
+       "texto": "lugar.",
+       "inicio": 5.579,
+       "fim": 5.914
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

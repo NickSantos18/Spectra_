@@ -1,0 +1,106 @@
+{
+  "blog": {
+    "pronto": 3.76,
+    "video": 14.59,
+    "tocando": 15.94,
+    "fim": 25.91
+  },
+  "aprender": {
+    "pronto": 3.4,
+    "glossario": 28.27,
+    "fim": 29.48
+  },
+  "admin": {
+    "pronto": 3.47,
+    "usuarios": 7.75,
+    "blog": 17.15,
+    "desafixou": 27.49,
+    "registro": 33.92,
+    "fim": 36.53
+  },
+  "explorar": {
+    "pronto": 3.2,
+    "pix": 11.14,
+    "comentarios": 13.68,
+    "curtiu": 25.37,
+    "seguir": 28.42,
+    "sino": 29.55,
+    "fim": 32.75
+  },
+  "conversas": {
+    "pronto": 3.04,
+    "aberta": 5.61,
+    "enviou": 15,
+    "editando": 18.94,
+    "editada": 21.12,
+    "fim": 24.39
+  },
+  "jogo-marcar": {
+    "pronto": 6.96,
+    "jogo": 11.81,
+    "conferiu": 18.33,
+    "fim": 21.54
+  },
+  "jogo-classificar": {
+    "pronto": 2.74,
+    "jogo": 7.06,
+    "conferiu": 17.36,
+    "fim": 20.57
+  },
+  "jogo-ordem": {
+    "pronto": 2.82,
+    "jogo": 6.9,
+    "conferiu": 15.45,
+    "fim": 18.66
+  },
+  "jogo-combinar": {
+    "pronto": 3.19,
+    "jogo": 7.92,
+    "conferiu": 21.47,
+    "fim": 24.68
+  },
+  "jogo-apontar": {
+    "pronto": 3.13,
+    "jogo": 7.39,
+    "conferiu": 11.33,
+    "fim": 14.73
+  },
+  "jogo-catalogo": {
+    "pronto": 2.87,
+    "resumo": 7.12,
+    "fim": 12.97
+  },
+  "spec": {
+    "pronto": 3.26,
+    "periciando": 8.13,
+    "laudo": 9.47,
+    "copiloto": 14.77,
+    "perguntou": 18.34,
+    "respondeu": 57.8,
+    "fim": 115.78
+  },
+  "historico": {
+    "pronto": 3.2,
+    "filtro": 6.79,
+    "critico": 8.93,
+    "visao": 14.66,
+    "sinais": 23.49,
+    "fim": 26.1
+  },
+  "acessibilidade": {
+    "pronto": 2.83,
+    "perfil": 5.09,
+    "painel": 9.09,
+    "fonte": 12.68,
+    "contraste": 14.83,
+    "claro": 21.29,
+    "fim": 26.04
+  },
+  "publicar": {
+    "pronto": 3.32,
+    "texto": 10.76,
+    "foto": 12.15,
+    "publicou": 15.11,
+    "fim": 18.91
+  }
+}

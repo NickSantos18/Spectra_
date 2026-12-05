@@ -92,3 +92,61 @@ npx remotion render src/index.ts reel-01-link-falso output/reel-01-link-falso.mp
   pelas vozes neurais da Microsoft. O texto dos roteiros vai para esse serviço,
   então não coloque dados pessoais neles.
 - **Publicar:** Admin → Blog e avisos → Post do blog, com o MP4 como capa (limite de 40 MB).
+
+## Vídeo 2: Além do laudo (a plataforma)
+
+Segundo vídeo (2min37s, 1920×1080, 30 fps, MP4 H.264 + AAC), com **tudo o que vem
+depois do laudo**: Blog, Aprender, Explorar, Publicar, Conversas, os cinco Desafios,
+o Spec, Histórico e Visão geral, Perfil e acessibilidade, Administração e os créditos
+da equipe. Planejamento (briefing, roteiro, storyboard): [PROJECT-plataforma.md](PROJECT-plataforma.md).
+Saída: `output/spectra-alem-do-laudo.mp4` (77 MB) e uma cópia leve em 720p para mandar
+por mensagem, `output/spectra-alem-do-laudo-leve.mp4` (14 MB).
+
+| Ferramenta | Uso |
+|---|---|
+| **Playwright** + Edge | Semeia a demonstração pela API do site e grava as interações reais (`scripts/capture/*-plataforma.mjs`) |
+| **edge-tts** (Python) | Narração com voz neural e o tempo de cada palavra (`scripts/render/vozes-plataforma.py`) |
+| **Remotion 4** | Planos cortados no tempo da narração, zoom e pan nas capturas, legenda com a palavra falada em destaque (`src/plataforma/`) |
+| **Node** | Trilha própria por síntese, com volume que baixa sob a voz (`scripts/render/musica-plataforma.mjs`) |
+
+### Como refazer
+
+```powershell
+# 1. servidor de demonstração, isolado (porta 8012, banco dados/video.db)
+#    no app: launch "spectra-video"; ou na raiz do repositório:
+$env:SPECTRA_BD="dados/video.db"; .venv\Scripts\python.exe -m uvicorn spectra_link_guard.web.app:app --port 8012
+# 2. em audiovisual-production/
+npm run semear-plataforma        # contas fictícias, posts, blog com os reels, conversas e 8 análises reais
+npm run capturar-plataforma      # grava as 15 interações (≈ 10 min); "node ... blog spec" refaz só partes
+npm run vozes-plataforma         # narração (public/plataforma/voz) + tempos.json
+npm run musica-plataforma        # public/plataforma/trilha.wav
+npm run renderizar-plataforma    # output/spectra-alem-do-laudo.mp4
+npm run quadros-plataforma       # especificações, volume e quadros de cada cena para revisão
+# cópia leve (720p), com o ffmpeg que vem no Remotion:
+& "node_modules\@remotion\compositor-win32-x64-msvc\ffmpeg.exe" -i output\spectra-alem-do-laudo.mp4 -vf scale=1280:720 -c:v libx264 -preset slow -crf 24 -movflags +faststart -c:a aac -b:a 128k output\spectra-alem-do-laudo-leve.mp4
+```
+
+As capturas (`public/captures/plataforma/*.webm`, 224 MB) e a trilha `.wav` ficam fora do
+git: são refeitas pelos comandos acima. A narração (`public/plataforma/voz`) fica no git,
+porque depende de um serviço online.
+
+### Decisões e limitações
+
+- **Dados de demonstração:** sete contas fictícias (nomes inventados, e-mails
+  `@exemplo.com.br`, senhas aleatórias nunca impressas), num banco local isolado
+  (`dados/video.db`). O banco de produção não é tocado. As análises do histórico são
+  reais, feitas pelo servidor local com o código publicado.
+- **Spec:** a pergunta ao copiloto é repassada ao assistente do site publicado (rota
+  pública, sem cookie), então a resposta é real. Na gravação, ela levou ~40 s para chegar
+  (o Render estava acordando) e a espera do script estourou. O momento em que a resposta
+  aparece (57,8 s) foi medido pela diferença entre quadros e corrigido em `marcas.json`;
+  o corte vai direto da pergunta para a resposta.
+- **Cursor desenhado:** o navegador headless não mostra o cursor. Um cursor e um anel de
+  clique são injetados só no navegador da captura (`addInitScript`), para quem assiste ver
+  onde se clica. O site não é alterado.
+- **Bug encontrado e corrigido no site:** o filtro "Todos os vereditos" do Histórico não
+  abria quando se clicava no texto do botão (o rótulo era redesenhado ao abrir e o clique
+  contava como "fora"). Corrigido em `frontend/static/historico.js` e publicado.
+- **A câmera do site não é filmada** (o navegador da captura não tem câmera): o botão
+  aparece em destaque enquanto a narração cita o recurso.
+- **Créditos:** nomes e papéis da equipe em `src/plataforma/cenas-texto.tsx` (`EQUIPE`).

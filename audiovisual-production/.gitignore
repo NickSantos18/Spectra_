@@ -1,3 +1,6 @@
 node_modules/
 output/
 public/captures/_video/
+.sessoes/
+public/captures/plataforma/*.webm
+public/plataforma/trilha.wav

@@ -6,6 +6,8 @@ import { Reel } from "./reels/Reel";
 import { Avatar } from "./reels/Avatar";
 import { Card, POSTS_FEED } from "./reels/Card";
 import { REELS, linhaDoTempo } from "./reels/dados";
+import { Plataforma } from "./plataforma/Plataforma";
+import { LINHA as LINHA_PLATAFORMA } from "./plataforma/dados";
 
 export const Raiz: React.FC = () => (
   <>
@@ -13,6 +15,15 @@ export const Raiz: React.FC = () => (
       id="Spectra"
       component={Spectra}
       durationInFrames={DURACAO_SEGUNDOS * FPS}
+      fps={FPS}
+      width={LARGURA}
+      height={ALTURA}
+    />
+    {/* Vídeo 2: tudo o que vem depois do laudo (ver PROJECT-plataforma.md). */}
+    <Composition
+      id="Plataforma"
+      component={Plataforma}
+      durationInFrames={LINHA_PLATAFORMA.total}
       fps={FPS}
       width={LARGURA}
       height={ALTURA}
